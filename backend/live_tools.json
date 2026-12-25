@@ -1,0 +1,756 @@
+[
+  {
+    "type": "function",
+    "name": "sketch_diagram",
+    "description": "Draw a clean auto-laid-out horizontal (LR) or vertical (TB) flow diagram with boxes, arrows, and optional zones.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "LR",
+            "TB"
+          ],
+          "description": "LR for horizontal left-to-right (default), TB for vertical top-to-bottom."
+        },
+        "arrow_curve": {
+          "type": "string",
+          "enum": [
+            "curved",
+            "elbow",
+            "straight"
+          ],
+          "description": "Default arrow geometry for this diagram."
+        },
+        "boxes": {
+          "type": "array",
+          "description": "Boxes to draw.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Short 2-4 word label (optional \\n subtitle)."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "rectangle",
+                  "ellipse",
+                  "diamond",
+                  "sticky",
+                  "text"
+                ]
+              },
+              "color": {
+                "type": "string",
+                "description": "Semantic color: blue, purple, green, cyan, amber, red, or black."
+              }
+            },
+            "required": [
+              "label"
+            ]
+          }
+        },
+        "arrows": {
+          "type": "array",
+          "description": "Directed arrows matching box labels (unlabeled clean lines).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ]
+              },
+              "curve": {
+                "type": "string",
+                "enum": [
+                  "curved",
+                  "elbow",
+                  "straight"
+                ]
+              },
+              "color": {
+                "type": "string",
+                "description": "Semantic color: blue, purple, green, cyan, amber, red, or black."
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "zones": {
+          "type": "array",
+          "description": "Optional dashed grouping zones around named boxes.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "boxes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "boxes"
+            ]
+          }
+        },
+        "replace": {
+          "type": "boolean",
+          "description": "True to replace the existing board; false/omitted places cleanly below existing boxes."
+        }
+      },
+      "required": [
+        "boxes"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "update_diagram",
+    "description": "Free-flow edit anything on the board: add/insert, rename, restyle boxes or arrows, move, align, duplicate, layer, remove, connect/disconnect, flip arrows, or add/edit/remove zones. Target supports label, \"all\", \"selected\", \"unlabeled\", \"last\", or \"first/second <label>\".",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "array",
+          "description": "Boxes to add. Pass from+to to insert between two boxes, or near+position to place beside a box.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "near": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "above",
+                  "below",
+                  "left",
+                  "right"
+                ]
+              },
+              "color": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "rectangle",
+                  "ellipse",
+                  "diamond",
+                  "sticky",
+                  "text"
+                ]
+              }
+            },
+            "required": [
+              "label"
+            ]
+          }
+        },
+        "rename": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target",
+              "label"
+            ]
+          }
+        },
+        "style": {
+          "type": "array",
+          "description": "Restyle boxes (target=\"all\" or \"selected\" supported).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "rectangle",
+                  "ellipse",
+                  "diamond",
+                  "sticky",
+                  "text"
+                ]
+              },
+              "font": {
+                "type": "string",
+                "enum": [
+                  "hand",
+                  "sans",
+                  "code"
+                ]
+              },
+              "font_size": {
+                "type": "string",
+                "description": "S, M, L, XL, or pixel size."
+              },
+              "fill": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "hachure",
+                  "cross-hatch",
+                  "none"
+                ]
+              },
+              "stroke_width": {
+                "type": "string",
+                "description": "thin, bold, heavy, or number."
+              },
+              "stroke_style": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ]
+              },
+              "roughness": {
+                "type": "string",
+                "description": "clean, sketch, rough, or number."
+              }
+            },
+            "required": [
+              "target"
+            ]
+          }
+        },
+        "style_arrows": {
+          "type": "array",
+          "description": "Restyle existing arrows (by from, to, both, or target=\"all\" / \"selected\").",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "\"all\", \"selected\" or \"this\""
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ]
+              },
+              "curve": {
+                "type": "string",
+                "enum": [
+                  "curved",
+                  "elbow",
+                  "straight"
+                ]
+              },
+              "stroke_width": {
+                "type": "string",
+                "description": "thin, bold, heavy, or number."
+              },
+              "flow_enabled": {
+                "type": "boolean",
+                "description": "Toggle flow animation on this arrow."
+              }
+            }
+          }
+        },
+        "route_arrows": {
+          "type": "array",
+          "description": "Change the path of existing arrows. Arrows already go around boxes by themselves.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "description": "Box the arrow starts at."
+              },
+              "to": {
+                "type": "string",
+                "description": "Box the arrow points to."
+              },
+              "target": {
+                "type": "string",
+                "description": "\"this\" (selected or pointed at) or \"all\", instead of from/to."
+              },
+              "leave_side": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "right",
+                  "bottom",
+                  "left",
+                  "side",
+                  "auto"
+                ],
+                "description": "Side of the \"from\" box. \"side\" = left or right, whichever is nearer."
+              },
+              "enter_side": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "right",
+                  "bottom",
+                  "left",
+                  "side",
+                  "auto"
+                ],
+                "description": "Side of the \"to\" box."
+              },
+              "avoid": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Boxes this arrow must stay clear of."
+              },
+              "clean_up": {
+                "type": "boolean",
+                "description": "True for \"fix it\", \"messy\", \"do something about it\": finds a better path automatically."
+              }
+            }
+          }
+        },
+        "move": {
+          "type": "array",
+          "description": "Move a box (or \"selected\"/\"all\") relative to another box or nudge in a direction.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "relative_to": {
+                "type": "string",
+                "description": "Optional anchor box label."
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "above",
+                  "below",
+                  "left",
+                  "right"
+                ]
+              },
+              "distance": {
+                "type": "number",
+                "description": "Pixels. \"a bit\" or \"slightly\" = 40, \"a lot\" = 280. Leave out otherwise."
+              }
+            },
+            "required": [
+              "target",
+              "direction"
+            ]
+          }
+        },
+        "align": {
+          "type": "object",
+          "description": "Align or distribute boxes.",
+          "properties": {
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "top",
+                "middle",
+                "bottom",
+                "distribute_horizontal",
+                "distribute_vertical"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "duplicate": {
+          "type": "array",
+          "description": "Duplicate an existing box with optional new label.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "above",
+                  "below",
+                  "left",
+                  "right"
+                ]
+              }
+            },
+            "required": [
+              "target"
+            ]
+          }
+        },
+        "layer": {
+          "type": "array",
+          "description": "Reorder box z-layering.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "order": {
+                "type": "string",
+                "enum": [
+                  "front",
+                  "back",
+                  "forward",
+                  "backward"
+                ]
+              }
+            },
+            "required": [
+              "target",
+              "order"
+            ]
+          }
+        },
+        "remove": {
+          "type": "array",
+          "description": "Box labels, IDs, \"selected\", or \"unlabeled\" to delete.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connect": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ]
+              },
+              "curve": {
+                "type": "string",
+                "enum": [
+                  "curved",
+                  "elbow",
+                  "straight"
+                ]
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "disconnect": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "flip_arrows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "add_zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "boxes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "boxes"
+            ]
+          }
+        },
+        "update_zones": {
+          "type": "array",
+          "description": "Rename, recolor, or change member boxes of an existing zone.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "boxes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "target"
+            ]
+          }
+        },
+        "remove_zones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "control_canvas",
+    "description": "Control ExcaliFlow animation speed/style/on-off, dark/light theme, dot grid, global roughness, arrow curve geometry, zoom, tidy layout, undo/redo, clear canvas, or export/record video.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "flow_speed": {
+          "type": "string",
+          "description": "Animation speed: \"slower\", \"faster\", or sidebar presets \"0.6\" (slow), \"1\" (normal), \"1.8\" (fast). Only pass another number (0.2-5) if the user explicitly requests that exact value."
+        },
+        "flow_mode": {
+          "type": "string",
+          "enum": [
+            "comets",
+            "pulses",
+            "neon",
+            "dashed"
+          ],
+          "description": "Flow animation style (use \"dashed\" for Stream)."
+        },
+        "flow_enabled": {
+          "type": "boolean",
+          "description": "True to play flow animations, false to pause them."
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light"
+          ],
+          "description": "Switch canvas between Dark Black and Warm White."
+        },
+        "show_grid": {
+          "type": "boolean",
+          "description": "Show or hide the dot grid."
+        },
+        "roughness": {
+          "type": "string",
+          "enum": [
+            "clean",
+            "sketch",
+            "rough"
+          ],
+          "description": "Global line sloppiness: clean (architectural), sketch (hand-drawn), rough (cartoon)."
+        },
+        "arrow_curve": {
+          "type": "string",
+          "enum": [
+            "curved",
+            "elbow",
+            "straight"
+          ],
+          "description": "Switch all arrows and default geometry between curved, elbow, or straight."
+        },
+        "zoom": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out",
+            "fit",
+            "reset"
+          ],
+          "description": "Zoom camera control."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "tidy",
+            "undo",
+            "redo",
+            "clear"
+          ],
+          "description": "Canvas action: auto-layout tidy, undo, redo, or clear board."
+        },
+        "export": {
+          "type": "string",
+          "enum": [
+            "png",
+            "copy_png",
+            "svg",
+            "video",
+            "json"
+          ],
+          "description": "Export PNG, copy 2x PNG to clipboard, export animated SVG, record 60fps WebM video, or save JSON."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "pulse_flow",
+    "description": "Fire an animated pulse wave starting from a box, \"selected\", or \"all\".",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Box label/ID, \"selected\", \"all\", \"last\", \"leftmost\", etc."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short toast caption."
+        }
+      },
+      "required": [
+        "from"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "walk_through",
+    "description": "Guided tour of the board: the camera visits each box while you say one short sentence about it. Can save the tour as a video.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "boxes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only if the user names a part: the boxes to visit, in order. Leave out for the whole board."
+        },
+        "resume": {
+          "type": "boolean",
+          "description": "True to continue a tour that was interrupted."
+        },
+        "save_video": {
+          "type": "boolean",
+          "description": "True only if the user wants the tour or walkthrough as a video."
+        }
+      }
+    }
+  }
+]
