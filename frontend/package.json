@@ -1,0 +1,12 @@
+{
+  "name": "talkboard-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-client.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,130 @@
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet" />
+<style id="talkboard-skin">
+  /* Talkboard skin. Overrides the base styles in index.html, so it must load after them.
+     Foil marks what is live or primary: brand, active tool. Everything else stays quiet. */
+  :root {
+    --foil: linear-gradient(115deg, #ffd9a0, #ff9a76 24%, #ff7fa6 46%, #93d5ff 74%, #b9f5da);
+    --foil-ink: #1a1014;
+    --font-sans: 'Onest', system-ui, sans-serif;
+    --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
+  }
+  body, body[data-surface="#f3f4f7"] {
+    --panel-bg: rgba(255, 255, 255, 0.86);
+    --menu-bg: #fff;
+    --panel-border: rgba(24, 28, 44, 0.09);
+    --panel-shadow: 0 18px 44px -18px rgba(24, 28, 44, 0.28), 0 2px 6px rgba(24, 28, 44, 0.05), inset 0 1px 0 #fff;
+    --text-primary: #14161f;
+    --text-secondary: #4c5264;
+    --text-muted: #70778a;
+    --surface-subtle: rgba(24, 28, 44, 0.05);
+    --divider: rgba(24, 28, 44, 0.09);
+  }
+  body.dark-canvas, body[data-surface="#0b0c11"] {
+    --panel-bg: rgba(23, 25, 34, 0.84);
+    --menu-bg: #1b1d28;
+    --panel-border: rgba(205, 215, 255, 0.1);
+    --panel-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(225, 232, 255, 0.09);
+    --text-primary: #f0f2f8;
+    --text-secondary: #b0b7c9;
+    --text-muted: #7f879b;
+    --surface-subtle: rgba(205, 215, 255, 0.06);
+    --divider: rgba(205, 215, 255, 0.1);
+  }
+
+  .glass-panel { border-radius: 16px; backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); }
+  .ui-btn { border-radius: 10px; font-size: 12.5px; }
+  .ui-btn-icon { width: 32px; min-width: 32px; padding: 0; }
+  .v-divider { height: 18px; }
+
+  /* Top bar */
+  #topHeaderBar { top: 14px; left: 14px; right: 14px; flex-wrap: nowrap; }
+  .header-group { padding: 5px 7px; gap: 5px; }
+  .brand-badge { gap: 10px; padding: 2px 8px 2px 2px; font: 600 13px/1 var(--font-display); letter-spacing: -0.02em; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 11px; background: var(--foil); background-size: 220% 100%; color: var(--foil-ink); animation: foil 9s ease-in-out infinite alternate; }
+  .brand-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes foil { to { background-position: 100% 0; } }
+  #canvasSwitcherBtn { border-radius: 10px; }
+  #voiceToggle { min-width: 84px; }
+  #topHeaderBar .ui-btn.active, .switcher-count-badge { background: var(--surface-subtle); color: var(--text-primary); }
+  .flow-badge-meta { font-family: var(--font-sans); background: none; padding: 0 4px; color: var(--text-muted); }
+  .surface-picker { border-radius: 10px; padding: 5px 7px; gap: 7px; }
+  .surface-dot { width: 18px; height: 18px; }
+  .ui-btn.primary { background: var(--text-primary); color: var(--bg-canvas); padding: 0 14px; }
+  .ui-btn.primary:hover { background: var(--foil); color: var(--foil-ink); }
+  .dropdown-menu { padding: 7px; background: var(--menu-bg); } /* opaque: blur does not nest inside the blurred top bar */
+  .menu-item { height: 35px; border-radius: 10px; }
+
+  /* Tool rail */
+  #bottomToolDock {
+    position: fixed; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 52px; max-width: none; max-height: calc(100vh - 156px); margin: 0;
+    flex-direction: column; gap: 3px; padding: 6px; border-radius: 20px;
+    overflow: hidden auto; scrollbar-width: none;
+  }
+  #bottomToolDock::-webkit-scrollbar { display: none; }
+  #bottomToolDock .v-divider { width: 20px; height: 1px; margin: 3px 0; flex-shrink: 0; }
+  .dock-tool-btn { width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0; }
+  .dock-tool-btn svg { width: 19px; height: 19px; transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .dock-tool-btn:hover svg { transform: scale(1.14); }
+  .dock-tool-btn[data-tool].active { background: var(--foil); background-size: 220% 100%; color: var(--foil-ink); box-shadow: 0 6px 18px -6px rgba(255, 127, 120, 0.75); animation: foil 5s ease-in-out infinite alternate; }
+  .dock-key { bottom: 4px; right: 5px; opacity: 0.7; }
+  .dock-tool-btn:focus-visible, .seg-btn:focus-visible, .color-swatch:focus-visible, .surface-dot:focus-visible, .hud-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Inspector */
+  #leftSidebar { left: auto; right: 14px; top: 76px; width: 226px; max-height: calc(100vh - 146px); padding: 16px 14px; gap: 15px; scrollbar-width: none; }
+  #leftSidebar.collapsed { transform: translateX(256px); visibility: hidden; transition: transform 0.2s ease, opacity 0.16s ease, visibility 0s 0.2s; }
+  .sidebar-section { gap: 7px; }
+  .section-title { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .segmented-row { border: 0; border-radius: 11px; }
+  .seg-btn { height: 29px; border-radius: 8px; font-size: 12px; }
+  .grid-2x2 .seg-btn { background: var(--surface-subtle); height: 33px; border-radius: 10px; }
+  .seg-btn.active, .grid-2x2 .seg-btn.active { background: var(--text-primary); color: var(--bg-canvas); }
+  .color-swatch { width: 23px; height: 23px; border-radius: 50%; }
+  .hud-dot { width: 18px; height: 18px; border-radius: 50%; }
+
+  /* Floating bars */
+  #quickHud { padding: 6px 9px; border-radius: 18px; }
+  #bottomLeftBar { left: 14px; bottom: 16px; padding: 4px 6px; }
+  #zoomPill { right: 14px; bottom: 16px; padding: 4px 6px; }
+  #bottomCanvasDock { bottom: 16px; padding: 5px 7px; }
+  .canvas-tab-strip { border: 0; border-radius: 11px; padding: 3px; }
+  .canvas-tab-pill, .canvas-tab-pill.active { border-radius: 9px; border-color: transparent; box-shadow: none; }
+  .canvas-tab-pill.active, .canvas-tab-pill.active .tab-close { background: var(--text-primary); color: var(--bg-canvas); }
+  .canvas-tab-pill.active .tab-num-badge { background: rgba(128, 134, 155, 0.35); color: inherit; }
+  #studioToast { top: 78px; padding: 9px 18px; border-radius: 999px; font-size: 13px; }
+  dialog#aiSettingsModal { border-radius: 22px; padding: 22px; }
+
+  .voice-enabled :is(#btnAiSettings, #btnAiSettings + .menu-sep, #bottomCanvasDock) { display: none; }
+
+  @media (max-height: 700px) { .dock-tool-btn { width: 34px; height: 34px; border-radius: 12px; } #bottomToolDock { width: 46px; } }
+  @media (max-width: 1080px) { .flow-badge-meta { display: none; } }
+  @media (max-width: 840px) {
+    #topHeaderBar { top: 8px; left: 8px; right: 8px; }
+    #leftSidebar { top: 70px; right: 8px; max-height: calc(100vh - 190px); }
+    #bottomToolDock { left: 8px; max-height: calc(100vh - 200px); }
+    .brand-badge > span:last-child, #btnSavePng .btn-label-full, #flowStatusDot { display: none; }
+    #btnSavePng { padding: 0 10px; }
+    #voiceToggle { min-width: 74px; }
+  }
+  @media (max-width: 600px) {
+    #topHeaderBar { flex-wrap: wrap; row-gap: 6px; }
+    #topHeaderBar > .header-group:last-child { margin-left: 0; gap: 2px; padding-inline: 4px; }
+    #topHeaderBar .v-divider { display: none; }
+    #masterFlowPill { padding: 0; }
+    #masterFlowBtn, #voiceToggle { padding-inline: 6px; min-width: 0; }
+    #leftSidebar { top: 116px; max-height: calc(100vh - 240px); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* Gemini's pen */
+  #geminiPen { --pen: #d4471b; position: fixed; left: 0; top: 0; z-index: 15; pointer-events: none; opacity: 0; transition: opacity 180ms ease; will-change: transform; }
+  #geminiPen.visible { opacity: 1; }
+  #geminiPen.dark { --pen: #ffab8c; }
+  #geminiPen svg { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)); transform-origin: 2px 28px; transition: transform 120ms ease; }
+  #geminiPen.lifted svg { transform: rotate(-9deg); }
+  #geminiPen .body { fill: var(--pen); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+  #geminiPen .tip { fill: #1b1b1f; }
+  #geminiPen .band { stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.6; }
+  #geminiPen span { position: absolute; left: 31px; top: 12px; padding: 2px 7px; border-radius: 8px; background: var(--pen); color: #fff; font: 600 11px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  #geminiPen.dark span { color: #16151f; }
+</style>
