@@ -10,6 +10,7 @@ A whiteboard you talk to. Say what you want, and Gemini Live draws it, changes i
 
 - **Draws from speech.** Describe a process or a system and get a laid-out diagram with boxes, arrows and zones.
 - **Edits by voice.** Add, rename, recolour, move, connect or remove anything on the board. You can interrupt Gemini mid-sentence.
+- **Speaks or stays quiet.** Turn off Gemini's voice with the speaker button in the voice bar. It still does what you ask, and its replies appear as captions.
 - **Presents it.** Gemini can give a guided tour, moving the camera from box to box as it explains each one, and save the tour as a video.
 - **Works by hand too.** All the usual drawing tools are there, and they need no API key.
 - **Exports.** PNG, animated SVG, WebM video or JSON.
@@ -145,7 +146,8 @@ Python decides which boxes and arrows change. The browser works out automatic la
 | The microphone does not work at another address | Use `http://127.0.0.1:4188` or `http://localhost:4188`. The app does not run on a network address. |
 | "Gemini API quota reached" | Wait a moment and try again. |
 | "No answer from the Talkboard server" | Check that `uv run backend/server.py` is still running. |
-| Gemini seems to hear itself | Use headphones. |
+| Gemini seems to hear itself | Use headphones, or turn off its voice with the speaker button. |
+| You cannot hear Gemini | Check that the speaker button in the voice bar is not red. |
 | Port 4188 is taken | Set another `PORT` in `.env`. |
 
 ## Project layout
