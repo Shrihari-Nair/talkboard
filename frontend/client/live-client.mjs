@@ -18,6 +18,7 @@ const VISION_MAX_ANIM_RETRIES = 15; // longer than the longest drawing, so Gemin
 const DOCK_GAP_PX = 14;
 const DRAWING_FLASH_MS = 900;
 const VOICE_PREF = 'excaliflow_live_voice_enabled';
+const SILENT_PREF = 'talkboard_silent';
 const WORKSPACE_STORAGE_KEY = 'excaliflow_live_workspace_v1';
 const LEGACY_BOARD_STORAGE_KEY = 'excaliflow_live_board_v1';
 
@@ -47,6 +48,7 @@ const els = {
   muteBtn: document.getElementById('muteBtn'),
   muteOnIcon: document.getElementById('muteOnIcon'),
   muteOffIcon: document.getElementById('muteOffIcon'),
+  speakBtn: document.getElementById('speakBtn'),
   endBtn: document.getElementById('endBtn'),
   remoteAudio: document.getElementById('remoteAudio')
 };
@@ -243,6 +245,14 @@ function syncMuteUi() {
   els.muteBtn.title = label;
   els.muteBtn.setAttribute('aria-label', label);
   els.muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+}
+
+/** Only the loudspeaker goes quiet: captions, the walkthrough and its film still get Gemini's voice. */
+function setSilent(silent) {
+  els.remoteAudio.muted = silent;
+  els.speakBtn.classList.toggle('muted', silent);
+  els.speakBtn.title = silent ? 'Turn on Gemini’s voice' : 'Turn off Gemini’s voice';
+  els.speakBtn.setAttribute('aria-pressed', String(!silent));
 }
 
 function formatDuration(ms) {
@@ -494,7 +504,6 @@ async function startSession() {
   }
 
   try {
-    els.remoteAudio.muted = false;
     els.remoteAudio.play?.().catch(() => {});
   } catch {}
 
@@ -689,6 +698,11 @@ async function init() {
     voice.muted(state.muted);
     syncMuteUi();
     renderBar();
+  });
+  try { setSilent(localStorage.getItem(SILENT_PREF) === 'true'); } catch {}
+  els.speakBtn.addEventListener('click', () => {
+    setSilent(!els.remoteAudio.muted);
+    try { localStorage.setItem(SILENT_PREF, String(els.remoteAudio.muted)); } catch {}
   });
   els.dismissSetupBtn.addEventListener('click', () => {
     els.apiKeyBanner.classList.add('hidden');

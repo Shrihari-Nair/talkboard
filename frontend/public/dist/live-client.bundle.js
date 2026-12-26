@@ -1577,6 +1577,7 @@ var VISION_MAX_ANIM_RETRIES = 15;
 var DOCK_GAP_PX = 14;
 var DRAWING_FLASH_MS = 900;
 var VOICE_PREF = "excaliflow_live_voice_enabled";
+var SILENT_PREF = "talkboard_silent";
 var WORKSPACE_STORAGE_KEY = "excaliflow_live_workspace_v1";
 var LEGACY_BOARD_STORAGE_KEY = "excaliflow_live_board_v1";
 var els = {
@@ -1605,6 +1606,7 @@ var els = {
   muteBtn: document.getElementById("muteBtn"),
   muteOnIcon: document.getElementById("muteOnIcon"),
   muteOffIcon: document.getElementById("muteOffIcon"),
+  speakBtn: document.getElementById("speakBtn"),
   endBtn: document.getElementById("endBtn"),
   remoteAudio: document.getElementById("remoteAudio")
 };
@@ -1774,6 +1776,12 @@ function syncMuteUi() {
   els.muteBtn.title = label;
   els.muteBtn.setAttribute("aria-label", label);
   els.muteBtn.setAttribute("aria-pressed", state.muted ? "true" : "false");
+}
+function setSilent(silent) {
+  els.remoteAudio.muted = silent;
+  els.speakBtn.classList.toggle("muted", silent);
+  els.speakBtn.title = silent ? "Turn on Gemini\u2019s voice" : "Turn off Gemini\u2019s voice";
+  els.speakBtn.setAttribute("aria-pressed", String(!silent));
 }
 function formatDuration(ms) {
   const sec = Math.max(0, Math.floor(ms / 1e3));
@@ -2005,7 +2013,6 @@ async function startSession() {
     return;
   }
   try {
-    els.remoteAudio.muted = false;
     els.remoteAudio.play?.().catch(() => {
     });
   } catch {
@@ -2179,6 +2186,17 @@ async function init() {
     voice.muted(state.muted);
     syncMuteUi();
     renderBar();
+  });
+  try {
+    setSilent(localStorage.getItem(SILENT_PREF) === "true");
+  } catch {
+  }
+  els.speakBtn.addEventListener("click", () => {
+    setSilent(!els.remoteAudio.muted);
+    try {
+      localStorage.setItem(SILENT_PREF, String(els.remoteAudio.muted));
+    } catch {
+    }
   });
   els.dismissSetupBtn.addEventListener("click", () => {
     els.apiKeyBanner.classList.add("hidden");

@@ -413,6 +413,11 @@ body:has(.voice-pill.live)::after {
   background: var(--danger-bg);
 }
 
+#speakBtn[aria-pressed="true"] .when-off,
+#speakBtn[aria-pressed="false"] .when-on {
+  display: none;
+}
+
 .end-btn {
   height: 34px;
   flex-shrink: 0;
