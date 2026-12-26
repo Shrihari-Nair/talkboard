@@ -14,6 +14,8 @@ A whiteboard you talk to. Say what you want, and Gemini Live draws it, changes i
 - **Works by hand too.** All the usual drawing tools are there, and they need no API key.
 - **Exports.** PNG, animated SVG, WebM video or JSON.
 
+**Built with** Python, FastAPI and the Google Gen AI SDK on the server, and plain JavaScript in the browser.
+
 ## Quick start
 
 You need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), and a [Gemini API key](https://aistudio.google.com/) with access to `gemini-live-1`.
@@ -65,17 +67,53 @@ These go in `.env`. Restart the server after changing them.
 
 ## How it works
 
+Talkboard is a voice call with a whiteboard attached. Gemini listens and decides what should change. It never edits the board itself: it calls a tool, and Talkboard's own code makes the change.
+
 ```mermaid
 flowchart LR
     B["Browser<br/>microphone, speaker, canvas"] <-->|"WebSocket /ws/live"| P["Python server<br/>conversation loop and tools"]
     P <-->|"Gemini Live API"| G["Gemini Live"]
 ```
 
-1. The browser sends your voice to the Python server, which passes it on to Gemini.
-2. Gemini answers with speech, and calls a tool when the board should change.
-3. Python runs the tool: it reads the board, works out the change, and tells the canvas what to draw.
+### One request, from voice to drawing
 
-Gemini has five tools:
+```mermaid
+sequenceDiagram
+    actor You
+    participant B as Browser
+    participant P as Python
+    participant G as Gemini Live
+    You->>B: "Add a fraud check between checkout and payment"
+    B->>P: sound, in 40 ms pieces
+    P->>G: the same sound
+    G->>P: call update_diagram
+    P->>B: what is on the board?
+    B-->>P: boxes and arrows
+    P->>B: apply the change
+    B-->>You: the board animates
+    P->>G: result and the new board
+    G->>P: spoken reply
+    P->>B: sound
+    B-->>You: Gemini's voice
+```
+
+Gemini gets the result of every tool call, including errors. That lets it tell you what changed, or that there is no box with that name.
+
+### The conversation loop
+
+Three loops in [`agent.py`](backend/agent.py) run at the same time, so Gemini can still hear you while it draws or speaks:
+
+| Loop | What it does |
+| --- | --- |
+| `listen()` | Takes everything from the browser: your voice goes to Gemini, the canvas's answers go to the tools |
+| `converse()` | Takes everything from Gemini: its voice goes to the browser, tool calls go into a queue |
+| `work()` | Runs the queued tool calls one at a time and sends Gemini the results |
+
+- **Interrupting:** when you talk over Gemini, the browser drops any speech it has not played yet.
+- **Knowing the board:** when you edit by hand or select something, Python sends Gemini a silent note. That is how "make this red" works.
+- **Dropped connections:** Python rejoins the same conversation, so Gemini keeps the context.
+
+### The tools
 
 | Tool | What it does |
 | --- | --- |
@@ -85,12 +123,30 @@ Gemini has five tools:
 | `pulse_flow` | Sends an animated pulse along the arrows |
 | `walk_through` | Gives the guided tour |
 
+Python decides which boxes and arrows change. The browser works out automatic layout and arrow paths, with the same code that drawing by hand uses.
+
 ## Privacy and limits
 
 - Your API key stays on the server and is never sent to the browser. `.env` is ignored by git.
-- During a call, your voice and the board details Gemini needs are sent to Google. Boards are saved in your browser.
+- During a call, your voice, the contents of the board and pictures of it are sent to Google.
+- Boards are saved in your browser, not on the server.
 - The server is built to run on your own computer. It listens on `127.0.0.1` only, and has no login.
-- It allows up to 20 new calls a minute. If the connection drops, it tries to reconnect up to three times.
+- Calls use your Gemini quota. The server allows up to 20 new calls a minute.
+- If the connection to Gemini drops, it tries to reconnect up to three times.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| The voice controls are missing | Click **Voice** in the toolbar. |
+| "GEMINI_API_KEY is missing" | Add the key to `.env` and restart the server. |
+| "Authentication failed" or the model was not found | Check the key, and that it has access to `gemini-live-1`. |
+| "Microphone access was blocked" | Allow the microphone in your browser's site settings, then click **Talk & Sketch** again. |
+| The microphone does not work at another address | Use `http://127.0.0.1:4188` or `http://localhost:4188`. The app does not run on a network address. |
+| "Gemini API quota reached" | Wait a moment and try again. |
+| "No answer from the Talkboard server" | Check that `uv run backend/server.py` is still running. |
+| Gemini seems to hear itself | Use headphones. |
+| Port 4188 is taken | Set another `PORT` in `.env`. |
 
 ## Project layout
 
@@ -112,9 +168,13 @@ tests/                backend tests
 
 ## Develop
 
+Run the backend tests. They use a stand-in for Gemini, so they need no API key:
+
 ```sh
 uv run pytest
 ```
+
+Restart the server after changing anything in `backend/`.
 
 The built browser code is included, so you only need Node after editing `frontend/client/` or `frontend/src/`:
 
@@ -123,6 +183,11 @@ cd frontend
 npm install
 npm run build
 ```
+
+To change how Gemini behaves:
+
+- **Its instructions** are in [`system_prompt.txt`](backend/system_prompt.txt).
+- **A new tool** needs a description in [`live_tools.json`](backend/live_tools.json), and a function in [`tools.py`](backend/tools.py) added to `TOOLS`. If it needs something new from the canvas, add that to [`board-ops.mjs`](frontend/client/board-ops.mjs).
 
 ## Licence
 
