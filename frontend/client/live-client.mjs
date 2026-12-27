@@ -82,7 +82,9 @@ const state = {
   micStream: null,
   audio: null,
   link: null,
-  restoredFromStorage: false
+  restoredFromStorage: false,
+  savedBoard: '', // the board as this page last loaded or saved it
+  saveFailed: false
 };
 
 function getBridge() {
@@ -330,10 +332,13 @@ function persistBoardNow() {
   clearTimeout(state.persistTimer);
   state.persistTimer = null;
   const bridge = getBridge();
-  if (!bridge?.isReady()) return;
+  // Before the saved board is loaded, the empty one on screen must not replace it.
+  if (!bridge?.isReady() || !state.restoredFromStorage) return;
   try {
     const ws = bridge.getWorkspace?.();
     if (!ws) return;
+    const board = JSON.stringify(ws);
+    if (board === state.savedBoard) return;
     const hasAnyElements = Array.isArray(ws.tabs)
       ? ws.tabs.some(t => Array.isArray(t?.elements) && t.elements.length > 0)
       : Array.isArray(ws.elements) && ws.elements.length > 0;
@@ -341,8 +346,35 @@ function persistBoardNow() {
       localStorage.removeItem(WORKSPACE_STORAGE_KEY);
       localStorage.removeItem(LEGACY_BOARD_STORAGE_KEY);
     } else {
-      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(ws));
+      localStorage.setItem(WORKSPACE_STORAGE_KEY, board);
     }
+    state.savedBoard = board;
+    state.saveFailed = false;
+  } catch (err) {
+    console.error('[talkboard] could not save the board:', err);
+    if (!state.saveFailed) showError('The board could not be saved in this browser, so it will be gone after a reload. Export it as JSON to keep it.');
+    state.saveFailed = true;
+  }
+}
+
+/** Another tab saved the board: show it here too, or the next save from here would undo that work. */
+function adoptBoard(raw) {
+  const bridge = getBridge();
+  // A change made here that is still waiting to be saved wins.
+  if (!raw || !state.restoredFromStorage || state.persistTimer || !bridge?.isReady()) return;
+  try {
+    const theirs = JSON.parse(raw);
+    const mine = bridge.getWorkspace();
+    const at = mine.tabs?.find(t => t.id === theirs.activeTabId);
+    const tab = theirs.tabs?.find(t => t.id === theirs.activeTabId);
+    if (at && tab) Object.assign(tab, { scrollX: at.scrollX, scrollY: at.scrollY, zoom: at.zoom });
+    if (!bridge.restoreWorkspace(theirs)) return;
+    state.savedBoard = JSON.stringify(bridge.getWorkspace());
+    state.elementCount = bridge.getElementCount();
+    guide.boardChanged();
+    syncEmptyHint();
+    scheduleBoardNotes();
+    scheduleCanvasSnapshot({ allowEmpty: state.elementCount === 0 });
   } catch {}
 }
 
@@ -362,6 +394,7 @@ function restorePersistedBoard(bridge) {
     if (bridge.restoreWorkspace?.(saved)) {
       state.elementCount = bridge.getElementCount?.() || 0;
       applyTheme(Boolean(bridge.isDarkTheme?.()));
+      state.savedBoard = JSON.stringify(bridge.getWorkspace());
       syncEmptyHint();
     }
   } catch {}
@@ -664,6 +697,9 @@ async function init() {
   new ResizeObserver(reportDock).observe(els.voicePill);
   window.addEventListener('resize', reportDock);
 
+  window.addEventListener('storage', ev => {
+    if (ev.key === WORKSPACE_STORAGE_KEY) adoptBoard(ev.newValue);
+  });
   els.talkBtn.addEventListener('click', () => void startSession());
   els.endBtn.addEventListener('click', stopSession);
   els.helpBtn.addEventListener('click', () => {

@@ -12,7 +12,7 @@ Layout and arrow paths are worked out in the browser, which needs that maths for
 import json
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 BOX_TYPES = {"rectangle", "ellipse", "diamond", "sticky", "text"}
 FLOATING = {"sticky", "text"}  # people overlap these on purpose
@@ -348,6 +348,8 @@ PLACES = {
     **dict.fromkeys(["top", "topmost", "top box"], lambda nodes: min(nodes, key=lambda n: n["y"])),
     **dict.fromkeys(["bottom", "bottommost", "bottom box"], lambda nodes: max(nodes, key=lambda n: n["y"] + height(n))),
 }
+# Words that may surround a label without naming another box: "the red API box" is the box "API".
+FILLER = {"the", "a", "an", "my", "our", "this", "that", "box", "node", "shape", "step", "one", "called", "named", *COLORS}
 ORDINALS = {"first": 0, "1st": 0, "second": 1, "2nd": 1, "third": 2, "3rd": 2, "fourth": 3, "4th": 3, "last": -1}
 
 
@@ -357,9 +359,17 @@ class Focus:
 
     selected: set = field(default_factory=set)
     pointer: str | None = None
+    renamed: dict = field(default_factory=dict)  # old label -> box id, for the rest of the request that renamed it
 
 
-def find_boxes(ref, elements, focus: Focus = Focus()) -> list[dict]:
+class Id(str):
+    """The id of a box we already found, as opposed to words that may name one."""
+
+
+def find_boxes(ref, elements, focus: Focus = Focus(), strict=False) -> list[dict]:
+    """strict: "Refund Database" is not the box "Database". For what must not hit the wrong box."""
+    if isinstance(ref, Id):
+        return [n for n in boxes_of(elements) if n["id"] == ref]
     target = to_text(ref).strip()
     name = target.lower()
     nodes = boxes_of(elements)
@@ -378,25 +388,33 @@ def find_boxes(ref, elements, focus: Focus = Focus()) -> list[dict]:
     if name in POINTED and not any(text(n) == name for n in nodes):
         return [n for n in nodes if n["id"] in focus.selected] or [n for n in nodes if n["id"] == focus.pointer]
 
+    # An id comes from the first label and stays when the box is renamed, so labels go first and an old name
+    # does not count. describe_board shows ids only for boxes that their label does not tell apart.
+    labels = [text(n).strip() for n in nodes]
+    known_by_id = lambda n: labels.count(text(n).strip()) > 1 or not text(n).strip() or n["id"].startswith(slug(n.get("text")))
     found = (
-        first(lambda n: n["id"] == target or n["id"].lower() == name)
-        or first(lambda n: text(n) == name)
+        first(lambda n: text(n) == name)
         or first(lambda n: line(n) == name)
+        or first(lambda n: n["id"].lower() == name and known_by_id(n))
+        or first(lambda n: n["id"] == focus.renamed.get(name))
     )
     if found:
         return found
     if name in PLACES:
         return [PLACES[name](nodes)]
 
-    if m := re.match(r"(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(.+)$", name):
+    if m := re.match(r"(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(.+)$", name, re.S):
         query, index = m[2].strip(), ORDINALS[m[1]]
         if matches := [n for n in nodes if query in text(n)]:
-            return [matches[-1 if index < 0 else min(index, len(matches) - 1)]]
+            return matches[index:][:1]  # nothing when there is no second one
 
     if found := first(lambda n: name in text(n)):
         return found
     # "the API box" names the box "API": the longest label that appears in the words wins.
     named = [n for n in nodes if len(line(n)) >= 2 and re.search(rf"\b{re.escape(line(n))}\b", name, re.A)]
+    if strict:
+        words = lambda s: set(re.findall(r"\w+", s))
+        named = [n for n in named if words(name) - words(text(n)) <= FILLER]
     return [max(named, key=lambda n: len(line(n)))] if named else []
 
 
@@ -759,7 +777,7 @@ async def update_diagram(geo, current, args, focus: Focus = Focus(), studio=None
     ctx = Edit(
         geo=geo,
         elements=elements,
-        focus=focus,
+        focus=replace(focus, renamed={}),
         rough=or_default(roughness(studio.get("roughness")), 0.42),
         curve=max(dict.fromkeys(curves), key=curves.count) if curves else curve_type(studio.get("arrow_curve")),
         used={e["id"] for e in elements if e.get("id")},
@@ -815,10 +833,14 @@ async def update_diagram(geo, current, args, focus: Focus = Focus(), studio=None
 def remove_items(ctx, refs):
     gone = {}
     for ref in refs:
-        if low(ref) in ("selected", "this", "selection"):
+        key = low(ref)
+        this = key in (*POINTED, "this arrow", "that arrow") and not any(low(n.get("text")) == key for n in boxes_of(ctx.elements))
+        if this or key in SELECTED:  # anything can be selected or pointed at, not only boxes
             targets = [e for e in ctx.elements if e["id"] in ctx.focus.selected]
+            if this and not targets:
+                targets = [e for e in ctx.elements if e["id"] == ctx.focus.pointer]
         else:
-            targets = ctx.find_all(ref)
+            targets = find_boxes(ref, ctx.elements, ctx.focus, strict=True)
         for el in targets:
             if el["id"] not in gone:
                 gone[el["id"]] = el
@@ -836,10 +858,20 @@ def remove_items(ctx, refs):
     ctx.elements[:] = kept
 
 
-def resize(ctx, node):
-    w, h = estimate_size(node["type"], node.get("text"), node.get("fontSize"))
+def text_size(node) -> tuple[int, int]:
+    return estimate_size(node["type"], node.get("text"), node.get("fontSize"))
+
+
+def new_height(old, fitted, needed):
+    """A box as tall as its text follows the text. One that was made taller by hand stays that tall."""
+    return needed if old <= fitted else max(old, needed)
+
+
+def resize(ctx, node, fitted):
+    """fitted: the height the text needed before the change."""
+    w, h = text_size(node)
     old = (node.get("width") or 0, node.get("height") or 0)
-    node["width"], node["height"] = max(old[0], w), h
+    node["width"], node["height"] = max(old[0], w), new_height(old[1], fitted, h)
     ctx.boxes_changed |= (node["width"], node["height"]) != old
 
 
@@ -848,8 +880,10 @@ def rename_boxes(ctx, items):
         if not item.get("target") or "label" not in item:
             continue
         for node in ctx.find_all(item["target"]):
+            fitted = text_size(node)[1]
+            ctx.focus.renamed.update({low(node.get("text")): node["id"], low(first_line(node)): node["id"]})
             node["text"] = to_text(item["label"]).strip()[:80]
-            resize(ctx, node)
+            resize(ctx, node, fitted)
             touch(node)
             ctx.done.append(f"Renamed to {first_line(node)}")
 
@@ -875,7 +909,7 @@ def add_boxes(ctx, items, connect, disconnect):
 
         nodes = boxes_of(ctx.elements)
         a, b = find_box(source, nodes, ctx.focus), find_box(dest, nodes, ctx.focus)
-        source, dest = a["id"] if a else source, b["id"] if b else dest
+        source, dest = Id(a["id"]) if a else source, Id(b["id"]) if b else dest
         style = {}
         if source and dest:
             # The new box goes in between, and its arrows look like the one they replace.
@@ -887,9 +921,9 @@ def add_boxes(ctx, items, connect, disconnect):
                 remove(link, pending)
             unlink.append({"from": source, "to": dest})
         if source:
-            link.append({"from": source, "to": id, **style})
+            link.append({"from": source, "to": Id(id), **style})
         if dest:
-            link.append({"from": id, "to": dest, **style})
+            link.append({"from": Id(id), "to": dest, **style})
         if same_box:
             continue
 
@@ -928,6 +962,7 @@ def duplicate_boxes(ctx, items):
             label = label.strip()[:80]
             id = unique_id(slug(label, f"{source['id']}_copy"), ctx.used)
             w, h = estimate_size(source["type"], label, source.get("fontSize"))
+            h = new_height(source.get("height") or 0, text_size(source)[1], h)
             x, y = beside(source, w, h, item.get("position") or "below", 64)
             x, y = free_slot(x, y, w, h, boxes_of(ctx.elements), [(0, 0), (0, h + 48), (w + 64, 0), (0, -(h + 48))])
             size = {"width": max(source.get("width") or 0, w), "height": h}
@@ -978,12 +1013,18 @@ def set_fields(el, **values) -> bool:
     return bool(known)
 
 
+def check_color(ctx, item):
+    if item.get("color") and not color(item["color"], None):
+        ctx.reasons.append(f'"{to_text(item["color"])}" is not available: the colors are blue, purple, green, cyan, amber, red and black')
+
+
 def style_boxes(ctx, items):
     for item in items:
         targets = ctx.find_all(item.get("target"))
         styled = False
         for node in targets:
             size, kind = font_size(item.get("font_size")), node_type(item.get("type"), None)
+            fitted = text_size(node)[1]
             styled |= set_fields(
                 node,
                 strokeColor=color(item.get("color"), None),
@@ -996,7 +1037,9 @@ def style_boxes(ctx, items):
                 roughness=roughness(item.get("roughness")),
             )
             if size is not None or kind:
-                resize(ctx, node)
+                resize(ctx, node, fitted)
+        if targets:
+            check_color(ctx, item)
         if styled:
             many = "all boxes" if low(item["target"]) in ALL else f"{len(targets)} boxes" if len(targets) > 1 else None
             ctx.done.append(f"Restyled {many or first_line(targets[0]) or 'box'}")
@@ -1005,7 +1048,10 @@ def style_boxes(ctx, items):
 def style_arrows(ctx, items):
     for item in items:
         styled = 0
-        for arrow in find_arrows(item, ctx.elements, ctx.focus):
+        arrows = find_arrows(item, ctx.elements, ctx.focus)
+        if arrows:
+            check_color(ctx, item)
+        for arrow in arrows:
             curve = curve_type(item.get("curve"), None)
             flow = item.get("flow_enabled")
             styled += set_fields(
