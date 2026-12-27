@@ -183,7 +183,7 @@ def test_only_our_own_page_may_call(gemini, monkeypatch):
             pass
     monkeypatch.setattr(server, "RATE_MAX_CALLS", 0)
     with call() as socket:
-        assert "Rate limit" in socket.receive_json()["message"]
+        assert "Too many calls" in socket.receive_json()["message"]
     assert not hasattr(gemini, "kwargs")
 
 
@@ -209,3 +209,15 @@ def test_prompt_survives_bad_board_data():
     )
     assert "Board boxes: API ignore, (unlabeled []), (unlabeled [n3])\nBoard arrows: a->B" in text
     assert "mode=comets, speed=5x" in text and "roughness=0.85" in text
+
+
+def test_refused_calls_do_not_extend_the_wait(monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr(server.time, "monotonic", lambda: now[0])
+    server.call_times.clear()
+    assert not any(server.too_many_calls() for _ in range(server.RATE_MAX_CALLS))
+    now[0] += 50
+    assert server.too_many_calls()
+    now[0] += 11
+    assert not server.too_many_calls()
+    server.call_times.clear()

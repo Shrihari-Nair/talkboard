@@ -7237,18 +7237,20 @@
       return svg;
     }
 
+    /** Resolves to whether the picture is on the clipboard. */
     async function copy2xPng() {
       closeAllDropdowns();
       const offCanvas = renderCroppedOffscreenCanvas(2);
-      offCanvas.toBlob(async blob => {
-        if (!blob) return;
-        try {
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-          showToast('Copied 2x Retina PNG to Clipboard');
-        } catch (err) {
-          showToast('Clipboard write unavailable in this context');
-        }
-      }, 'image/png');
+      try {
+        const blob = await new Promise(resolve => offCanvas.toBlob(resolve, 'image/png'));
+        window.focus(); // a page without the focus may not copy, and a voice command comes without a click here
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Copied 2x Retina PNG to Clipboard');
+        return true;
+      } catch (err) {
+        showToast('Clipboard write unavailable in this context');
+        return false;
+      }
     }
 
     function recordWebmVideo() {
@@ -8504,6 +8506,8 @@
         ta.addEventListener('blur', () => commitInlineEditor());
       }
 
+      // Space still types in fields and still presses a button that was reached with the keyboard.
+      const isEditableTarget = el => Boolean(el?.isContentEditable || el?.matches?.('input, textarea, select, button:focus-visible, a:focus-visible'));
       window.addEventListener('keydown', e => {
         if (e.code === 'Space' && !state.editingId && !isEditableTarget(e.target)) {
           e.preventDefault?.();

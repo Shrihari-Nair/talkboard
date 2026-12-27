@@ -345,6 +345,7 @@
     let boardChanged = false;
     let studioChanged = false;
     let historyPushed = false;
+    let copying = null;
 
     // 1. Flow speed
     if (cmd.flow_speed !== undefined && cmd.flow_speed !== null && cmd.flow_speed !== '') {
@@ -565,10 +566,8 @@
         if (btn) { btn.click(); applied.push('Exported PNG'); }
         else errors.push('PNG export unavailable');
       } else if (exp === 'copy_png' || exp === 'copy') {
-        const btn = document.getElementById('btnCopyPng');
-        if (btn && navigator.clipboard?.write) {
-          btn.click();
-          applied.push('Requested PNG copy');
+        if (window.copy2xPng && navigator.clipboard?.write) {
+          copying = window.copy2xPng();
         } else {
           errors.push('Clipboard image copy is unavailable in this browser context');
         }
@@ -610,23 +609,26 @@
       postToParent({ type: 'STUDIO_CHANGED' });
     }
 
-    if (applied.length === 0) {
-      return {
+    const result = () => (applied.length === 0 ? {
         ok: false,
         error: errors.join('; ') || 'No studio setting changed',
         applied,
         historyPushed,
         studio: getStudioState()
-      };
-    }
-
-    return {
-      ok: true,
-      applied,
-      historyPushed,
-      warnings: errors.length > 0 ? errors : undefined,
-      studio: getStudioState()
-    };
+      } : {
+        ok: true,
+        applied,
+        historyPushed,
+        warnings: errors.length > 0 ? errors : undefined,
+        studio: getStudioState()
+      });
+    if (!copying) return result();
+    // Only the browser knows whether it let us copy, and it says so a moment later.
+    return copying.then(copied => {
+      if (copied) applied.push('Copied PNG');
+      else errors.push('The browser did not allow copying. Click the board and use Copy 2x PNG in the export menu, or export a PNG file');
+      return result();
+    });
   }
 
   /** Jumps a running Tidy glide to its end so edits never start from half-moved boxes. */

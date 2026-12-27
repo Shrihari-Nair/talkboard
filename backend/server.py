@@ -91,8 +91,10 @@ def too_many_calls() -> bool:
     now = time.monotonic()
     while call_times and now - call_times[0] > RATE_WINDOW_S:
         call_times.popleft()
+    if len(call_times) >= RATE_MAX_CALLS:
+        return True
     call_times.append(now)
-    return len(call_times) > RATE_MAX_CALLS
+    return False
 
 
 @app.websocket("/ws/live")
@@ -105,7 +107,7 @@ async def live(socket: WebSocket):
     await socket.accept()
     try:
         if too_many_calls():
-            await socket.send_json({"type": "error", "message": "Rate limit exceeded (429)."})
+            await socket.send_json({"type": "error", "message": "Too many calls in a short time. Wait a minute and try again."})
         else:
             await Agent(socket).run()
         await socket.close()
