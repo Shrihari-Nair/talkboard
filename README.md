@@ -1,12 +1,22 @@
 # Talkboard
 
-A whiteboard you talk to. Say what you want, and Gemini Live draws it, changes it and walks you through it.
+Say what you want, and Talkboard makes it. The home page asks what you need, and there are three boards to choose from:
+
+| Board | For | Address |
+| --- | --- | --- |
+| **Canvas** | Diagrams and sketches, by voice or by hand | `/canvas` |
+| **Screens** | App screens built from real components, by voice, typing or hand, exported as React code | `/ui` |
+| **Posters** | Posters with big type and drawn pictures, by voice, typing or hand, exported as PNG or SVG | `/poster` |
+
+## The canvas
+
+A whiteboard you talk to. Gemini Live draws, changes things and walks you through them.
 
 ![Talkboard demo: a spoken request becomes an order process diagram, a fraud check is added between checkout and payment, and the delivery box turns red](docs/demo.gif)
 
 *A real call to Gemini, with captions showing what was said. The speaker is a computer-generated voice, and short waits are trimmed.*
 
-## What it does
+### What it does
 
 - **Draws from speech.** Describe a process or a system and get a laid-out diagram with boxes, arrows and zones.
 - **Edits by voice.** Add, rename, recolour, move, connect or remove anything on the board. You can interrupt Gemini mid-sentence.
@@ -15,7 +25,20 @@ A whiteboard you talk to. Say what you want, and Gemini Live draws it, changes i
 - **Works by hand too.** All the usual drawing tools are there, and they need no API key.
 - **Exports.** PNG, animated SVG, WebM video or JSON.
 
-**Built with** Python, FastAPI and the Google Gen AI SDK on the server, and plain JavaScript in the browser.
+## Screens and posters
+
+Click **Talk** and say what you need, or type it. You can also start from a template or an empty sheet. The design builds up step by step while the assistant works, and you can keep editing meanwhile: if you both change the same thing, your version stays.
+
+- **Talk and type in the same call.** Select a part and say "Make this bigger", or type it. What you say and what Gemini answers also appear in the chat. You can mute the microphone, turn off Gemini's voice, or interrupt it.
+- **Edit everything by hand.** Drag parts around, change any setting in the panel, or use the keyboard. On a poster you can also draw freehand.
+- **One undo per request.** Undo takes back everything the assistant did for one request, spoken or typed.
+- **Built-in checks.** Talkboard points out text that is hard to read, small buttons, missing labels, overlapping text and more. Many problems have a one-click fix.
+- **Not limited to ready-made shapes.** The assistant draws poster artwork as free-form paths, so it can make a lighthouse or a swimmer, not only circles.
+- **Clean exports.** Screens become TypeScript React components that need nothing but React. Posters become PNG, also in print size, or SVG with the fonts inside.
+
+Without an API key, everything here works except talking and the chat.
+
+**Built with** Python, FastAPI and the Google Gen AI SDK on the server. The canvas is plain JavaScript; the other two boards use React, [A2UI](https://a2ui.org/) and [AG-UI](https://docs.ag-ui.com/).
 
 ## Quick start
 
@@ -28,9 +51,9 @@ cp .env.example .env      # then paste your key after GEMINI_API_KEY=
 uv run backend/server.py
 ```
 
-Open http://127.0.0.1:4188, click **Talk & Sketch** and allow the microphone. If the voice controls are hidden, click **Voice** in the toolbar.
+Open http://127.0.0.1:4188 and choose a board. On the canvas, click **Talk & Sketch** and allow the microphone. On the other two boards, click **Talk**. If the canvas's voice controls are hidden, click **Voice** in the toolbar.
 
-## Things to say
+## Things to say on the canvas
 
 | To | Say |
 | --- | --- |
@@ -45,7 +68,7 @@ Open http://127.0.0.1:4188, click **Talk & Sketch** and allow the microphone. If
 
 You can also select a box and say "Make this red".
 
-## Drawing by hand
+## Drawing by hand on the canvas
 
 | Tool | Keys | Tool | Keys |
 | --- | --- | --- | --- |
@@ -64,11 +87,13 @@ These go in `.env`. Restart the server after changing them.
 | --- | --- | --- |
 | `GEMINI_API_KEY` | none | Your Gemini key. `GOOGLE_API_KEY` also works. |
 | `PORT` | `4188` | The port the app runs on. |
-| `EXCALIFLOW_LIVE_MODEL` | `gemini-live-1` | The Gemini Live model to use. |
+| `EXCALIFLOW_LIVE_MODEL` | `gemini-live-1` | The Gemini Live model for voice calls, on all boards. |
+| `STUDIO_MODEL` | `gemini-4-hydrogen` | The Gemini model for typed requests on screens and posters, outside a call. |
+| `STUDIO_DATA` | `data` | The folder where screens, posters and uploaded pictures are saved. |
 
-## How it works
+## How the canvas works
 
-Talkboard is a voice call with a whiteboard attached. Gemini listens and decides what should change. It never edits the board itself: it calls a tool, and Talkboard's own code makes the change.
+The canvas is a voice call with a whiteboard attached. Gemini listens and decides what should change. It never edits the board itself: it calls a tool, and Talkboard's own code makes the change.
 
 ```mermaid
 flowchart LR
@@ -126,11 +151,31 @@ Three loops in [`agent.py`](backend/agent.py) run at the same time, so Gemini ca
 
 Python decides which boxes and arrows change. The browser works out automatic layout and arrow paths, with the same code that drawing by hand uses.
 
+## How screens and posters work
+
+The model only turns words into operations, such as "add a button here" or "set this color". Everything after that is ordinary, tested code.
+
+```mermaid
+flowchart LR
+    C["Voice or chat"] --> M["Gemini"] --> O["Batch of operations"]
+    H["Dragging, panel, keys"] --> O
+    O --> E["Engine<br/>check, apply, log"]
+    E --> V["Live board"]
+    E --> L["Checks and fixes"]
+    E --> X["React, PNG or SVG"]
+```
+
+- A design changes in one place only: [`apply_batch()`](backend/studio/engine/ops.py). It applies a whole batch or none of it, and can always take it back.
+- The model can only use what is in [`catalog/`](catalog): the components, their settings, colors and sizes. The panel, the checks and the model's instructions are all made from the same files.
+- A voice call runs the same conversation loop as the canvas ([`live.py`](backend/studio/live.py) builds on [`agent.py`](backend/agent.py)), with the tools of the chat plus undo and redo. While it is open, typed messages go into the call.
+- [`docs/decisions.md`](docs/decisions.md) records the design choices and where they differ from the [spec](documentation.md).
+
 ## Privacy and limits
 
 - Your API key stays on the server and is never sent to the browser. `.env` is ignored by git.
-- During a call, your voice, the contents of the board and pictures of it are sent to Google.
-- Boards are saved in your browser, not on the server.
+- During a call, your voice and the contents of the board are sent to Google. On the canvas, pictures of the board are sent too.
+- When you use the chat for a screen or poster, your messages and the text of that design are sent to Google. Uploaded pictures are not.
+- Canvas boards are saved in your browser. Screens, posters and uploaded pictures are saved on your computer, in `data/`, which is ignored by git.
 - The server is built to run on your own computer. It listens on `127.0.0.1` only, and has no login.
 - Calls use your Gemini quota. The server allows up to 20 new calls a minute.
 - If the connection to Gemini drops, it tries to reconnect up to three times.
@@ -139,10 +184,10 @@ Python decides which boxes and arrows change. The browser works out automatic la
 
 | Problem | What to do |
 | --- | --- |
-| The voice controls are missing | Click **Voice** in the toolbar. |
+| The voice controls are missing | On the canvas, click **Voice** in the toolbar. On the other boards, add a key to `.env` and restart the server. |
 | "GEMINI_API_KEY is missing" | Add the key to `.env` and restart the server. |
 | "Authentication failed" or the model was not found | Check the key, and that it has access to `gemini-live-1`. |
-| "Microphone access was blocked" | Allow the microphone in your browser's site settings, then click **Talk & Sketch** again. |
+| "Microphone access was blocked" | Allow the microphone in your browser's site settings, then start the call again. |
 | The microphone does not work at another address | Use `http://127.0.0.1:4188` or `http://localhost:4188`. The app does not run on a network address. |
 | "Gemini API quota reached" | Wait a moment and try again. |
 | "No answer from the Talkboard server" | Check that `uv run backend/server.py` is still running. |
@@ -161,11 +206,19 @@ backend/              Python: the server and the voice agent
   diagram.py          builds and edits diagrams
   tour.py             plans the guided tours
   prompts.py          what Gemini is told, with system_prompt.txt
+  studio/             screens and posters
+    engine/           documents, operations, undo, checks and export: no network, no model
+    llm/              the assistant and what it is told
+    adapters/         A2UI and AG-UI messages
+    live.py           voice calls about a design
+    api.py            the HTTP interface, with storage.py and templates.py
+catalog/              the components, colors, fonts and icons a design can use
 frontend/             JavaScript: what has to run in the browser
   client/, src/       sound, voice bar, drawing animation, tours, layout
   canvas/             the whiteboard engine and the Talkboard look
-  public/             the page, its styles and the built bundles
-tests/                backend tests
+  studio/             the React app for screens and posters
+  public/             the home page, the canvas page, styles and the built bundles
+tests/                backend tests, with those for screens and posters in studio/
 ```
 
 ## Develop
@@ -186,11 +239,23 @@ npm install
 npm run build
 ```
 
-To change how Gemini behaves:
+For the screen and poster boards, after editing `frontend/studio/`:
+
+```sh
+cd frontend/studio
+npm ci
+npm run build
+npm test
+npm run e2e       # a real browser and no API key; needs Google Chrome
+```
+
+After `npm ci`, `uv run pytest` also compiles 20 exported designs with TypeScript and checks messages against the A2UI schemas. Without it, those two checks are skipped.
+
+To change how Gemini behaves on the canvas:
 
 - **Its instructions** are in [`system_prompt.txt`](backend/system_prompt.txt).
 - **A new tool** needs a description in [`live_tools.json`](backend/live_tools.json), and a function in [`tools.py`](backend/tools.py) added to `TOOLS`. If it needs something new from the canvas, add that to [`board-ops.mjs`](frontend/client/board-ops.mjs).
 
 ## Licence
 
-[Apache 2.0](LICENSE)
+[Apache 2.0](LICENSE). The bundled fonts are under the SIL Open Font License, and the icons are from [Lucide](https://lucide.dev) (ISC).

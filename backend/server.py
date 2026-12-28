@@ -10,12 +10,14 @@ from urllib.parse import urlsplit
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request, WebSocket
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.websockets import WebSocketDisconnect
 
 from agent import Agent, api_key, live_model
+from studio.api import create_router, new_store
+from studio.live import StudioAgent
 
 BACKEND = Path(__file__).parent
 FRONTEND = BACKEND.parent / "frontend"
@@ -97,8 +99,7 @@ def too_many_calls() -> bool:
     return False
 
 
-@app.websocket("/ws/live")
-async def live(socket: WebSocket):
+async def take_call(socket: WebSocket, make_agent):
     """One voice call. It spends the user's key, so only our own page may open it."""
     host, origin = socket.headers.get("host", ""), socket.headers.get("origin")
     if not is_local_url(f"http://{host}") or (origin and urlsplit(origin).netloc != host):
@@ -108,11 +109,27 @@ async def live(socket: WebSocket):
     try:
         if too_many_calls():
             await socket.send_json({"type": "error", "message": "Too many calls in a short time. Wait a minute and try again."})
+        elif agent := make_agent():
+            await agent.run()
         else:
-            await Agent(socket).run()
+            await socket.send_json({"type": "error", "message": "This design does not exist (any more)"})
         await socket.close()
     except (RuntimeError, WebSocketDisconnect, TimeoutError):
         pass  # the page is already gone, or never said a word
+
+
+@app.websocket("/ws/live")
+async def live(socket: WebSocket):
+    await take_call(socket, lambda: Agent(socket))
+
+
+@app.websocket("/ws/studio/{id}")
+async def studio_live(socket: WebSocket, id: str):
+    def make_agent():
+        board = new_store().board(id)
+        return board and StudioAgent(socket, board)
+
+    await take_call(socket, make_agent)
 
 
 def inject_before_last(html: str, tag: str, snippet: str) -> str:
@@ -130,6 +147,18 @@ def canvas():
     return HTMLResponse(inject_before_last(html, "</body>", BRIDGE_TAGS))
 
 
+PAGES = {"/": "home.html", "/canvas": "index.html", "/ui": "studio/index.html", "/poster": "studio/index.html"}
+
+
+@app.get("/")
+@app.get("/canvas")
+@app.get("/ui")
+@app.get("/poster")
+def page(request: Request):
+    return FileResponse(FRONTEND / "public" / PAGES[request.url.path])
+
+
+app.include_router(create_router(api_key))
 app.mount("/", StaticFiles(directory=FRONTEND / "public", html=True))
 
 if __name__ == "__main__":
