@@ -107,17 +107,19 @@ class Agent:
                 await self.send({"event_type": "input.audio.append", "data": base64.b64encode(sound).decode()}, wait=False)
                 continue
             data = json.loads(message["text"])
-            kind = data["type"]
-            if kind == "stop":
+            if data["type"] == "stop":
                 return
-            if kind == "reply":
-                self._answer(data)
-            elif kind == "changed":
-                self._start(self.send_notes())
-            elif kind == "frame":
-                await self.send_frame(data["data"])
-            elif kind == "tour_ask" and 0 <= data["at"] < len(self.tour_stops):
-                self._start(self.send(stop_message(self.tour_stops, data["at"])))
+            await self.hear(data["type"], data)
+
+    async def hear(self, kind, data):
+        if kind == "reply":
+            self._answer(data)
+        elif kind == "changed":
+            self._start(self.send_notes())
+        elif kind == "frame":
+            await self.send_frame(data["data"])
+        elif kind == "tour_ask" and 0 <= data["at"] < len(self.tour_stops):
+            self._start(self.send(stop_message(self.tour_stops, data["at"])))
 
     def _answer(self, data):
         reply = self.replies.get(data["id"])
@@ -173,16 +175,22 @@ class Agent:
         self.session = await interactions().connect(self.interaction_id)
         self.online.set()
 
+    def setup(self, state) -> dict:
+        """What Gemini is told and may do on this board."""
+        return {
+            "system_instruction": build_system_instruction(summarize(state["elements"]), state["studio"]),
+            "tools": LIVE_TOOLS,
+            "generation_config": {"thinking_level": THINKING_LEVEL, "speech_config": [VOICE]},
+        }
+
     async def open(self, state):
         """Starts the call. The interaction costs money until it is ended, so its id is always kept."""
         creating = asyncio.ensure_future(
             interactions().create(
                 model=live_model(),
                 store=False,
-                system_instruction=build_system_instruction(summarize(state["elements"]), state["studio"]),
-                tools=LIVE_TOOLS,
-                generation_config={"thinking_level": THINKING_LEVEL, "speech_config": [VOICE]},
                 automatic_continuation=False,
+                **self.setup(state),
             )
         )
         try:

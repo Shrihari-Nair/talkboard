@@ -931,7 +931,7 @@ function createBoardOps({ getBridge: getBridge2, guide: guide2, say }) {
 
 // client/live-link.mjs
 var NO_SERVER = "No answer from the Talkboard server. Is it still running?";
-function openLink({ audio, mic, element, hello, ops: ops2, on }) {
+function openLink({ path = "/ws/live", audio, mic, element, hello, ops: ops2, on }) {
   let socket = null;
   let closing = false;
   const send = (message) => {
@@ -969,7 +969,7 @@ function openLink({ audio, mic, element, hello, ops: ops2, on }) {
     let rate = 24e3;
     let live = false;
     let problem = "";
-    socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/live`);
+    socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${path}`);
     socket.binaryType = "arraybuffer";
     await new Promise((resolve, reject) => {
       const heard = {

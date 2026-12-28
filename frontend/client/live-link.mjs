@@ -1,4 +1,5 @@
 // The page's end of a voice call: a WebSocket to the agent (backend/agent.py), the microphone and the speaker.
+// Used by the canvas and, with another path, by the studio (studio/src/voice.ts).
 // Sound travels as binary messages, everything else as JSON.
 
 const NO_SERVER = 'No answer from the Talkboard server. Is it still running?';
@@ -9,7 +10,7 @@ const NO_SERVER = 'No answer from the Talkboard server. Is it still running?';
  * on: { event(ev), toolDone(drew), reconnecting(on), closed(message) }. closed() is not called after close().
  * Returns { ready, send, close }. ready resolves when Gemini is on the line.
  */
-export function openLink({ audio, mic, element, hello, ops, on }) {
+export function openLink({ path = '/ws/live', audio, mic, element, hello, ops, on }) {
   let socket = null;
   let closing = false;
   const send = message => {
@@ -49,7 +50,7 @@ export function openLink({ audio, mic, element, hello, ops, on }) {
     let rate = 24000;
     let live = false;
     let problem = '';
-    socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/live`);
+    socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}`);
     socket.binaryType = 'arraybuffer';
     await new Promise((resolve, reject) => {
       const heard = {
