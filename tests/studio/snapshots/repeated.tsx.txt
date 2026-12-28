@@ -1,0 +1,32 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { Card, type CardProps } from "./kit/Card";
+import { Column } from "./kit/Column";
+import { Text } from "./kit/Text";
+
+type CardItemProps = {
+  elevation: CardProps["elevation"];
+  text: string;
+  text2: string;
+};
+
+function CardItem({ elevation, text, text2 }: CardItemProps) {
+  return (
+    <Card elevation={elevation}>
+      <Text text={text} variant="heading" />
+      <Text text={text2} />
+    </Card>
+  );
+}
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <CardItem elevation="low" text="One" text2="first" />
+        <CardItem elevation="low" text={"Two & a half"} text2="second" />
+        <CardItem elevation="high" text="Three" text2="third" />
+      </Column>
+    </main>
+  );
+}

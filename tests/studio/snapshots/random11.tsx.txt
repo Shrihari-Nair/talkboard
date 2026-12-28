@@ -1,0 +1,57 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Button icon="type" accessibleLabel={"`${x}` \\ \u2028 \n two"} />
+        <Button label={"{process.exit()}"} accessibleLabel="Plain words" />
+        <Checkbox label={"{process.exit()}"} checked size="sm" />
+        <Image src={"https://example.com/a.png?b=1&c=2"} />
+        <ListItem title={"{process.exit()}"} icon="shopping-bag" size="sm" />
+        <Row justify="center" background="accent">
+          <Icon name="frame" size="lg" color="onPrimary" />
+          <Column align="center" background="text">
+            <Button />
+            <AppBar title="🙂 Ünï" leading="heart" trailing="chevron-left" />
+          </Column>
+          <Checkbox label={"\"><script>alert(1)</script>"} checked />
+          <AppBar title={"`${x}` \\ \u2028 \n two"} leading="triangle-alert" background="onPrimary" />
+          <AppBar title="" leading="bike" />
+        </Row>
+        <Card padding="lg" radius="sm" background="text">
+          <AppBar leading="mouse-pointer-click" trailing="list" background="border" />
+          <AppBar leading="frame" background="accent" />
+          <Divider color="danger" />
+          <ListItem icon="calendar" size="xl" />
+          <Column padding="lg" align="start" />
+          <Divider spacing="xl" />
+          <Button label={"{process.exit()}"} icon="search" fullWidth />
+          <Checkbox label={"`${x}` \\ \u2028 \n two"} size="xl" />
+        </Card>
+        <Column gap="xxl" justify="center" background="border">
+          <Checkbox label={"*/ </style> //"} checked />
+          <Text align="center" />
+          <Image src={"https://example.com/a.png?b=1&c=2"} alt={"{process.exit()}"} radius="none" />
+        </Column>
+        <Column padding="sm" align="end" background="background">
+          <Button fullWidth accessibleLabel="🙂 Ünï" />
+          <Checkbox />
+        </Column>
+        <Text variant="display" color="onPrimary" />
+      </Column>
+    </main>
+  );
+}

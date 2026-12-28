@@ -1,0 +1,11 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { Column } from "./kit/Column";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background" />
+    </main>
+  );
+}

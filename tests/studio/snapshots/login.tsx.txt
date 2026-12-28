@@ -1,0 +1,30 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { Button } from "./kit/Button";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Icon } from "./kit/Icon";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="lg" padding="lg" justify="center" background="background">
+        <Column gap="sm" align="center">
+          <Icon name="leaf" size="xl" color="primary" />
+          <Text text="Welcome back" variant="title" align="center" />
+          <Text text="Sign in to see how your garden is doing." color="muted" align="center" />
+        </Column>
+        <Column gap="sm">
+          <TextField label="Email" placeholder="you@example.com" kind="email" />
+          <TextField label="Password" kind="password" />
+          <Checkbox label="Keep me signed in" checked />
+          <Button label="Sign in" size="lg" fullWidth />
+          <Button label="Continue with Google" variant="outline" icon="google" fullWidth />
+          <Button label="Forgot your password?" variant="ghost" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

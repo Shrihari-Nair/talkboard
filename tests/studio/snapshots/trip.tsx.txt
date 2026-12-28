@@ -1,0 +1,49 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Column } from "./kit/Column";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+
+type CardItemProps = {
+  text: string;
+  text2: string;
+};
+
+function CardItem({ text, text2 }: CardItemProps) {
+  return (
+    <Card gap="xs">
+      <Text text={text} variant="title" />
+      <Text text={text2} variant="caption" color="muted" />
+    </Card>
+  );
+}
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Lisbon, 3 days" leading="arrow-left" trailing="share-2" />
+        <Column gap="lg" padding="md">
+          <Image alt="The harbour of Lisbon at sunset" radius="lg" />
+          <Row>
+            <CardItem text="3" text2="days" />
+            <CardItem text="12" text2="stops" />
+            <CardItem text="18 km" text2="on foot" />
+          </Row>
+          <Column gap="none">
+            <Text text="Today" variant="heading" />
+            <ListItem title="Tram 28 to Graça" subtitle="9:30, starts at Martim Moniz" icon="train-front" />
+            <ListItem title="Lunch at the market" subtitle="12:30, table for two" icon="pizza" />
+            <ListItem title="Miradouro da Senhora do Monte" subtitle="18:45, for the sunset" icon="camera" />
+          </Column>
+          <Button label="Add a stop" icon="plus" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

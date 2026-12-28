@@ -1,0 +1,59 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Checkbox checked size="xl" />
+        <Image alt={"a & b &amp; 'c'"} radius="full" />
+        <AppBar />
+        <Icon name="search" size="xl" />
+        <Divider spacing="xs" />
+        <Row align="end" justify="center">
+          <ListItem title={"*/ </style> //"} subtitle={"{process.exit()}"} icon="sparkles" />
+          <ListItem title="" subtitle={"*/ </style> //"} icon="sparkles" size="xl" />
+          <Column padding="xxl" align="end" background="muted">
+            <Icon size="xl" color="muted" />
+            <Row gap="xs" align="end" background="text">
+              <Divider />
+              <TextField label={"{process.exit()}"} size="sm" />
+              <Button fullWidth accessibleLabel={"\"><script>alert(1)</script>"} />
+              <Button size="lg" />
+              <Card />
+            </Row>
+            <Text variant="display" color="onPrimary" align="center" />
+          </Column>
+          <AppBar title="" trailing="triangle-alert" background="text" />
+          <AppBar leading="minus" trailing="sparkles" background="muted" />
+        </Row>
+        <Divider spacing="md" color="danger" />
+        <Divider color="subtle" />
+        <Row background="accent">
+          <Button label={"*/ </style> //"} variant="ghost" />
+          <ListItem title={"a & b &amp; 'c'"} trailing="ellipsis" size="md" />
+        </Row>
+        <TextField label="" />
+        <ListItem title="Plain words" icon="upload" />
+        <Card gap="xxl" />
+        <Card radius="lg" background="danger">
+          <Card gap="xs" background="danger">
+            <AppBar background="muted" />
+          </Card>
+        </Card>
+      </Column>
+    </main>
+  );
+}

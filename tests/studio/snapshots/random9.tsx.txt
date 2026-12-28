@@ -1,0 +1,69 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Button variant="secondary" icon="smile" accessibleLabel={"\"><script>alert(1)</script>"} />
+        <Card padding="xl" radius="sm" elevation="none" background="danger">
+          <Divider spacing="xl" />
+          <Row padding="xxl" align="start">
+            <Text color="onPrimary" />
+            <Column gap="xl" padding="xs" align="start">
+              <Icon size="xl" color="primary" />
+              <Text text={"{process.exit()}"} variant="heading" color="background" align="end" />
+              <Card radius="none" background="danger">
+                <AppBar title="Plain words" trailing="mouse-pointer-click" />
+              </Card>
+              <Card gap="xl" padding="none" radius="none" background="primary">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon="badge"
+                  accessibleLabel={"\"><script>alert(1)</script>"}
+                />
+              </Card>
+              <Icon color="accent" />
+            </Column>
+            <Button label={"a & b &amp; 'c'"} icon="flame" />
+            <Checkbox label={"\"><script>alert(1)</script>"} checked size="sm" />
+            <Card padding="lg" elevation="none">
+              <TextField label={"{process.exit()}"} />
+            </Card>
+            <Icon size="sm" />
+            <Row background="text" />
+          </Row>
+        </Card>
+        <AppBar trailing="search" />
+        <Icon name="chevron-left" size="sm" />
+        <Icon color="surface" />
+        <TextField placeholder={"*/ </style> //"} size="sm" />
+        <Checkbox />
+        <Checkbox label={"a & b &amp; 'c'"} />
+        <Card padding="xxl" elevation="none" background="subtle">
+          <Icon name="google" />
+        </Card>
+        <Text text="" variant="display" />
+        <TextField
+          label={"{process.exit()}"}
+          placeholder={"a & b &amp; 'c'"}
+          helper="Plain words"
+          size="xl"
+        />
+        <ListItem subtitle={"{process.exit()}"} icon="gift" />
+      </Column>
+    </main>
+  );
+}

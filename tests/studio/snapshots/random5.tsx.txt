@@ -1,0 +1,59 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Checkbox label="🙂 Ünï" />
+        <Button icon="graduation-cap" accessibleLabel={"{process.exit()}"} />
+        <Column padding="xs" background="background">
+          <Card background="accent">
+            <Card padding="sm" radius="full">
+              <Button label={"\"><script>alert(1)</script>"} variant="danger" icon="credit-card" />
+              <Checkbox size="sm" />
+              <Card radius="sm" background="muted" />
+            </Card>
+            <Text variant="heading" align="center" />
+            <Icon size="lg" />
+            <Card gap="xl" elevation="none">
+              <Card padding="xxl" radius="lg" elevation="none" />
+            </Card>
+            <Text text="" color="onPrimary" />
+          </Card>
+          <Icon size="sm" />
+          <ListItem title={"\"><script>alert(1)</script>"} size="md" />
+          <Card gap="xs" radius="lg">
+            <Icon color="muted" />
+            <Image src={"https://example.com/a.png?b=1&c=2"} alt="🙂 Ünï" height="lg" />
+            <ListItem title={"\"><script>alert(1)</script>"} icon="share-2" trailing="smile" />
+            <Image src={"https://example.com/a.png?b=1&c=2"} />
+          </Card>
+          <Card gap="xs" padding="xs" radius="full" background="success" />
+        </Column>
+        <Checkbox checked />
+        <AppBar leading="lock" trailing="map-pin" />
+        <Image src={"https://example.com/a.png?b=1&c=2"} height="lg" radius="lg" />
+        <Row justify="end" background="text">
+          <Divider spacing="sm" />
+          <Icon name="panel-top" />
+        </Row>
+        <Checkbox />
+        <Divider color="text" />
+        <TextField label="Plain words" kind="password" helper={"*/ </style> //"} />
+      </Column>
+    </main>
+  );
+}

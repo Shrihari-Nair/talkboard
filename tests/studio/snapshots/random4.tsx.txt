@@ -1,0 +1,61 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <AppBar title={"*/ </style> //"} leading="search" trailing="flame" />
+        <Column gap="lg" padding="xxl" align="start">
+          <Card padding="xxl" background="onPrimary">
+            <Column padding="lg" justify="end">
+              <Checkbox label={"a & b &amp; 'c'"} checked size="sm" />
+              <ListItem trailing="search" size="md" />
+              <Icon name="rows" color="subtle" />
+            </Column>
+            <Text color="onPrimary" />
+            <Checkbox label={"\"><script>alert(1)</script>"} checked />
+            <Card>
+              <TextField label={"a & b &amp; 'c'"} size="sm" />
+              <TextField label={"a & b &amp; 'c'"} kind="email" />
+            </Card>
+          </Card>
+          <AppBar trailing="zap" />
+          <Card gap="none" />
+        </Column>
+        <Text text="" variant="heading" color="danger" align="center" />
+        <TextField label={"*/ </style> //"} kind="email" />
+        <Row gap="xl" background="danger">
+          <Column gap="lg" padding="md" justify="center" background="accent">
+            <Row gap="lg" align="stretch" justify="between" background="primary" />
+          </Column>
+          <Column padding="md" background="primary">
+            <Text />
+          </Column>
+          <Card background="background">
+            <Divider color="onPrimary" />
+            <Button icon="pencil" fullWidth />
+          </Card>
+          <Card padding="xxl" elevation="none" />
+        </Row>
+        <Row gap="xs" justify="end" background="onPrimary" />
+        <Button label="🙂 Ünï" />
+        <Image src={"https://example.com/a.png?b=1&c=2"} radius="full" />
+        <Text color="danger" align="center" />
+        <Card padding="lg" elevation="high" />
+      </Column>
+    </main>
+  );
+}

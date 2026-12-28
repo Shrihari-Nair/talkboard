@@ -1,0 +1,40 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Checkout" leading="x" />
+        <Column padding="md">
+          <Card>
+            <ListItem title="Speckled mug" subtitle="1 × €18" icon="coffee" trailing="none" />
+            <Divider />
+            <ListItem title="House beans, 500 g" subtitle="2 × €14" icon="leaf" trailing="none" />
+          </Card>
+          <Card>
+            <Text text="Deliver to" variant="heading" />
+            <TextField label="Street and number" />
+            <TextField label="City" />
+            <Checkbox label="Wrap it as a gift" />
+          </Card>
+          <Row justify="between">
+            <Text text="Total" variant="heading" />
+            <Text text="€46.00" variant="heading" />
+          </Row>
+          <Button label="Pay €46.00" size="lg" icon="lock" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

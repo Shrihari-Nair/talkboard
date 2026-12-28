@@ -1,0 +1,61 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Text text={"`${x}` \\ \u2028 \n two"} />
+        <Card gap="xxl" padding="sm" radius="sm">
+          <Text text={"a & b &amp; 'c'"} variant="caption" align="center" />
+          <Button variant="secondary" fullWidth />
+          <Row gap="xl" align="stretch" wrap>
+            <Card padding="sm">
+              <Icon name="log-out" size="sm" color="border" />
+            </Card>
+            <TextField label={"\"><script>alert(1)</script>"} placeholder="🙂 Ünï" kind="search" />
+          </Row>
+          <ListItem title={"*/ </style> //"} icon="headphones" trailing="frame" size="md" />
+          <Image radius="full" />
+          <Icon color="danger" />
+          <Icon size="sm" color="subtle" />
+          <AppBar />
+        </Card>
+        <Text variant="heading" />
+        <ListItem title={"{process.exit()}"} />
+        <Card>
+          <AppBar leading="chevron-right" trailing="phone" />
+        </Card>
+        <Divider spacing="xxl" />
+        <Row gap="lg" justify="between">
+          <Column padding="xxl" justify="between" background="primary">
+            <Row gap="none" align="end">
+              <Icon name="message-circle" color="background" />
+            </Row>
+            <Card elevation="none" background="onPrimary" />
+            <Column padding="xs" justify="end" background="text" />
+          </Column>
+          <Text text={"*/ </style> //"} variant="heading" color="accent" align="end" />
+          <Checkbox label="🙂 Ünï" size="lg" />
+        </Row>
+        <Image height="lg" />
+        <Card background="accent">
+          <Image src={"https://example.com/a.png?b=1&c=2"} />
+        </Card>
+        <Text text="Plain words" />
+      </Column>
+    </main>
+  );
+}

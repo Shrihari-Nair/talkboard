@@ -1,0 +1,64 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Button label="🙂 Ünï" icon="badge" />
+        <TextField label={"`${x}` \\ \u2028 \n two"} kind="password" />
+        <TextField placeholder={"*/ </style> //"} helper={"\"><script>alert(1)</script>"} />
+        <Row padding="md" align="stretch">
+          <Icon color="danger" />
+          <TextField label={"{process.exit()}"} size="lg" />
+          <Icon name="headphones" />
+          <Image src={"https://example.com/a.png?b=1&c=2"} alt="Plain words" />
+          <TextField label={"a & b &amp; 'c'"} kind="search" />
+        </Row>
+        <Divider />
+        <ListItem title="" subtitle="🙂 Ünï" icon="square" />
+        <Icon size="sm" />
+        <Icon name="text-cursor-input" color="onPrimary" />
+        <Card gap="none" radius="none">
+          <Column background="muted">
+            <Button label="🙂 Ünï" variant="ghost" icon="upload" accessibleLabel="🙂 Ünï" />
+            <TextField helper={"\"><script>alert(1)</script>"} size="sm" />
+            <Row justify="center">
+              <ListItem
+                title={"`${x}` \\ \u2028 \n two"}
+                subtitle={"`${x}` \\ \u2028 \n two"}
+                icon="chevron-left"
+                trailing="video"
+              />
+            </Row>
+          </Column>
+          <Divider />
+          <Button variant="danger" accessibleLabel="🙂 Ünï" />
+          <Image src={"https://example.com/a.png?b=1&c=2"} alt="Plain words" height="sm" />
+          <Row padding="sm" background="success" />
+        </Card>
+        <Column align="end" justify="center" background="text">
+          <Row background="primary">
+            <Checkbox size="xl" />
+          </Row>
+        </Column>
+        <AppBar leading="sun" background="surface" />
+        <Divider />
+        <Card padding="lg">
+          <AppBar title={"*/ </style> //"} trailing="chevron-down" />
+        </Card>
+      </Column>
+    </main>
+  );
+}

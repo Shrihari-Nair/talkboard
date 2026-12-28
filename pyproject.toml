@@ -3,6 +3,7 @@ name = "talkboard"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "ag-ui-protocol==1.0.0",
     "fastapi>=0.168.4",
     "google-genai>=3.12.0",
     "python-dotenv>=1.2.4",
@@ -11,9 +12,13 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "httpx==0.29.0",
+    "hypothesis==6.179.0",
+    "jsonpatch==1.49",
+    "jsonschema==4.26.0",
     "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["backend"]
+pythonpath = ["backend", "tests"]
 testpaths = ["tests"]

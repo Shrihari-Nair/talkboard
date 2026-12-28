@@ -1,0 +1,62 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <AppBar leading="text-cursor-input" trailing="panel-top" />
+        <Text />
+        <ListItem subtitle={"`${x}` \\ \u2028 \n two"} />
+        <Card radius="none" background="danger">
+          <Divider color="danger" />
+          <Card padding="xs" background="success">
+            <Checkbox />
+            <Divider />
+            <TextField
+              label={"\"><script>alert(1)</script>"}
+              placeholder={"{process.exit()}"}
+              kind="search"
+              helper={"a & b &amp; 'c'"}
+            />
+            <Icon name="info" size="sm" />
+            <Text />
+            <Column gap="lg" align="end" justify="end">
+              <Row justify="center" />
+            </Column>
+            <Image src={"https://example.com/a.png?b=1&c=2"} alt="🙂 Ünï" />
+            <Text text={"{process.exit()}"} variant="title" color="danger" align="center" />
+          </Card>
+          <Icon size="lg" />
+          <Checkbox label="🙂 Ünï" />
+          <Checkbox label={"a & b &amp; 'c'"} />
+          <Text text="Plain words" />
+          <Card gap="md" elevation="high">
+            <Icon />
+            <Row justify="center" background="border">
+              <ListItem title="🙂 Ünï" icon="info" />
+            </Row>
+            <Icon name="columns" size="xl" color="background" />
+          </Card>
+          <Checkbox label={"\"><script>alert(1)</script>"} size="lg" />
+          <Text variant="display" />
+          <Checkbox />
+          <Column background="onPrimary" />
+        </Card>
+        <Divider spacing="lg" color="success" />
+        <Text color="accent" align="center" />
+      </Column>
+    </main>
+  );
+}

@@ -1,0 +1,56 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { Row } from "./kit/Row";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Icon size="lg" />
+        <Icon />
+        <Checkbox checked size="sm" />
+        <TextField helper={"{process.exit()}"} />
+        <Button variant="outline" />
+        <TextField placeholder={"*/ </style> //"} />
+        <Image src={"https://example.com/a.png?b=1&c=2"} alt={"{process.exit()}"} radius="sm" />
+        <Row justify="end">
+          <Card>
+            <Card padding="xxl" />
+            <TextField kind="password" helper={"\"><script>alert(1)</script>"} size="sm" />
+            <Divider spacing="sm" color="muted" />
+            <Column gap="sm" />
+          </Card>
+          <AppBar />
+          <Card elevation="high" background="accent">
+            <AppBar title="Plain words" leading="sparkles" background="accent" />
+          </Card>
+        </Row>
+        <TextField label="" placeholder={"*/ </style> //"} kind="email" helper={"a & b &amp; 'c'"} />
+        <Checkbox checked />
+        <Divider />
+        <Button accessibleLabel="🙂 Ünï" />
+        <AppBar title="" leading="shopping-cart" trailing="lock" />
+        <Row gap="xl" padding="xxl" justify="end" background="border">
+          <TextField label={"{process.exit()}"} kind="password" helper="Plain words" />
+          <Checkbox size="xl" />
+          <Checkbox label="🙂 Ünï" />
+        </Row>
+        <AppBar leading="house" trailing="x" />
+        <TextField label={"{process.exit()}"} />
+        <Card padding="xxl" radius="sm" background="onPrimary">
+          <Divider />
+        </Card>
+        <Column gap="none" padding="xs" />
+      </Column>
+    </main>
+  );
+}

@@ -1,0 +1,57 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Icon } from "./kit/Icon";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Checkbox label="Plain words" size="xl" />
+        <ListItem subtitle="Plain words" icon="tag" />
+        <Column gap="xs" align="end" background="surface">
+          <Image alt="Plain words" height="lg" />
+          <Card radius="none" elevation="none">
+            <Row gap="md" align="stretch">
+              <Button variant="ghost" accessibleLabel={"*/ </style> //"} />
+              <Button icon="send" />
+              <Checkbox />
+              <AppBar title={"*/ </style> //"} background="onPrimary" />
+            </Row>
+          </Card>
+          <Icon name="palette" />
+          <Column gap="none">
+            <Image radius="none" />
+            <Row justify="between">
+              <Text variant="display" color="danger" align="center" />
+            </Row>
+            <Icon color="onPrimary" />
+          </Column>
+          <Text text="Plain words" variant="caption" color="primary" />
+          <Divider spacing="xl" />
+          <Divider color="text" />
+          <Checkbox label="🙂 Ünï" checked />
+          <Card gap="lg" elevation="high" background="text" />
+        </Column>
+        <ListItem title="Plain words" />
+        <Checkbox label={"`${x}` \\ \u2028 \n two"} />
+        <AppBar title="Plain words" leading="text-cursor-input" />
+        <Button label={"`${x}` \\ \u2028 \n two"} size="lg" icon="shopping-cart" accessibleLabel="🙂 Ünï" />
+        <Divider spacing="md" color="text" />
+        <AppBar trailing="wifi" />
+        <Button variant="ghost" icon="share-2" fullWidth accessibleLabel="Plain words" />
+        <Checkbox size="lg" />
+        <Checkbox />
+      </Column>
+    </main>
+  );
+}

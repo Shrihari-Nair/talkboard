@@ -1,0 +1,301 @@
+"""Draws a poster as SVG. The board shows exactly what is exported, because both come from here."""
+
+import base64
+import math
+from html import escape
+from pathlib import Path
+
+from ..catalog import FONTS, ICONS, catalog
+from ..model import ROOT, Document, Node
+from .text import face, fit, height, tight, width, wrap
+
+FONT_FOLDER = Path(__file__).parents[4] / "frontend" / "public" / "fonts"
+LEADING = 1.42
+ANCHOR = {"start": "start", "center": "middle", "end": "end"}
+INNER = {"burst": (0.62, 0.5), "circle": (0.72, 0.56), "pill": (0.78, 0.5), "tag": (0.7, 0.56), "ticket": (0.62, 0.6)}
+
+
+def sheet(doc: Document) -> tuple[int, int]:
+    known = catalog("poster")
+    size = known.data["formats"][known.props(doc.nodes[ROOT])["format"]]
+    return size["w"], size["h"]
+
+
+def area(doc: Document, p: dict) -> tuple[float, float, float, float]:
+    """x, y, width and height in the units of the drawing."""
+    (w, h), grid = sheet(doc), catalog("poster").data["grid"]
+    return p["x"] * w / grid, p["y"] * h / grid, p["w"] * w / grid, p["h"] * h / grid
+
+
+def n(value: float) -> str:
+    return f"{value:.2f}".rstrip("0").rstrip(".") if value else "0"
+
+
+# ---- text
+
+
+def headline(doc: Document, p: dict) -> dict:
+    x, y, w, h = area(doc, p)
+    text = p["text"].upper() if p.get("case") == "upper" else p["text"]
+    if "shape" in p:  # a badge: the text sits inside the stamp
+        kx, ky = INNER[p["shape"]]
+        if p["shape"] in ("burst", "circle"):
+            side = min(w, h)
+            x, y, w, h = x + (w - side) / 2, y + (h - side) / 2, side, side
+        x, y, w, h = x + w * (1 - kx) / 2, y + h * (1 - ky) / 2, w * kx, h * ky
+    type_ = face(p["font"])
+    size, lines = fit(text or " ", type_, w, h)
+    return {"box": (x, y, w, h), "size": size, "lines": lines, "face": type_, "leading": tight(type_), "tall": height(lines, type_, tight(type_)) * size}
+
+
+def paragraph(doc: Document, p: dict) -> dict:
+    x, y, w, h = area(doc, p)
+    size = catalog("poster").data["tokens"]["textSize"][p["size"]] * min(sheet(doc)) / 1000
+    type_ = face(p["font"], p["bold"])
+    lines = wrap(p["text"], type_, w / size)
+    tall = height(lines, type_, LEADING) * size if lines else math.inf
+    return {"box": (x, y, w, h), "size": size, "lines": lines or p["text"].split("\n"), "face": type_, "leading": LEADING, "tall": tall, "fits": tall <= h + 0.5}
+
+
+def _set(doc: Document, node: Node) -> tuple[dict, dict]:
+    p = catalog("poster").props(node)
+    return p, paragraph(doc, p) if "size" in p else headline(doc, p)
+
+
+def text_size(doc: Document, node: Node) -> float:
+    return _set(doc, node)[1]["size"]
+
+
+def text_area(doc: Document, node: Node) -> tuple[float, float, float, float]:
+    """Left, top, right and bottom of the letters themselves, or of the whole stamp for a badge."""
+    p, t = _set(doc, node)
+    if "shape" in p:
+        x, y, w, h = area(doc, p)
+        return x, y, x + w, y + h
+    x, y, w, h = t["box"]
+    wide = min(max(width(line, t["face"]) for line in t["lines"]) * t["size"], w)
+    left, top = _start(p, x, w, wide), _start_y(p, y, h, min(t["tall"], h))
+    return left, top, left + wide, top + min(t["tall"], h)
+
+
+def _start(p, x, w, wide):
+    return {"start": x, "center": x + (w - wide) / 2, "end": x + w - wide}[p.get("align", "center")]
+
+
+def _start_y(p, y, h, tall):
+    return {"start": y, "center": y + (h - tall) / 2, "end": y + h - tall}[p.get("valign", "center")]
+
+
+def _text(p: dict, t: dict, color: str) -> str:
+    x, y, w, h = t["box"]
+    align, size = p.get("align", "center"), t["size"]
+    at = {"start": x, "center": x + w / 2, "end": x + w}[align]
+    base = _start_y(p, y, h, min(t["tall"], h)) + t["face"]["cap"] * size
+    paint = f'fill="none" stroke="{color}" stroke-width="{n(size * 0.022)}" stroke-linejoin="round"' if p.get("style") == "outline" else f'fill="{color}"'
+    lines = "".join(f'<tspan x="{n(at)}" y="{n(base + i * t["leading"] * size)}">{escape(line)}</tspan>' for i, line in enumerate(t["lines"]) if line)
+    return (
+        f'<text font-family="{escape(p["font"])}, sans-serif" font-weight="{t["face"]["weight"]}" font-size="{n(size)}" '
+        f'text-anchor="{ANCHOR[align]}" {paint} style="font-kerning:none;font-variant-ligatures:none">{lines}</text>'
+    )
+
+
+# ---- shapes: each returns SVG for a box from 0,0 to w,h
+
+
+def _points(points) -> str:
+    return "M" + "L".join(f"{n(x)} {n(y)}" for x, y in points) + "Z"
+
+
+def _spikes(count, inner, outer=0.5, turn=0.0):
+    for i in range(count * 2):
+        angle, r = math.pi * i / count - math.pi / 2 + turn, outer if i % 2 == 0 else inner
+        yield 0.5 + r * math.cos(angle), 0.5 + r * math.sin(angle)
+
+
+BLOB = "M0.52 0.02C0.74 -0.03 0.93 0.12 0.97 0.34C1.02 0.58 0.95 0.83 0.74 0.95C0.52 1.06 0.24 0.98 0.1 0.8C-0.04 0.62 0.01 0.42 0.13 0.27C0.24 0.13 0.34 0.06 0.52 0.02Z"
+ARCH = "M0 1V0.5A0.5 0.5 0 0 1 1 0.5V1Z"
+UNIT = {  # in a box of 1 by 1. The first group keeps its proportions, the second one stretches.
+    "circle": "M0 0.5A0.5 0.5 0 1 1 1 0.5A0.5 0.5 0 1 1 0 0.5Z",
+    "ring": "M0 0.5A0.5 0.5 0 1 1 1 0.5A0.5 0.5 0 1 1 0 0.5ZM0.2 0.5A0.3 0.3 0 1 0 0.8 0.5A0.3 0.3 0 1 0 0.2 0.5Z",
+    "star": _points(_spikes(5, 0.2)),
+    "sunburst": _points(_spikes(18, 0.36)),
+    "burst": _points(_spikes(14, 0.42)),
+    "flower": "".join(
+        f"M{n(0.5 + 0.3 * math.cos(a) - 0.2)} {n(0.5 + 0.3 * math.sin(a))}a0.2 0.2 0 1 1 0.4 0a0.2 0.2 0 1 1 -0.4 0Z" for a in (i * math.pi / 4 for i in range(8))
+    )
+    + "M0.2 0.5A0.3 0.3 0 1 1 0.8 0.5A0.3 0.3 0 1 1 0.2 0.5Z",
+    "cross": "M0.34 0H0.66V0.34H1V0.66H0.66V1H0.34V0.66H0V0.34H0.34Z",
+    "rectangle": "M0 0H1V1H0Z",
+    "half": "M0 1A0.5 1 0 0 1 1 1Z",
+    "quarter": "M0 1V0A1 1 0 0 1 1 1Z",
+    "triangle": "M0.5 0L1 1H0Z",
+    "arch": ARCH,
+    "blob": BLOB,
+    "wave": "M0 0.35C0.125 0.02 0.25 0.02 0.375 0.35S0.625 0.68 0.75 0.35S0.95 0.1 1 0.2V1H0Z",
+    "arrow": "M0 0.32H0.58V0L1 0.5L0.58 1V0.68H0Z",
+    "diamond": "M0.5 0L1 0.5L0.5 1L0 0.5Z",
+    "tag": "M0.16 0H1V1H0.16L0 0.5Z",
+}  # fmt: skip
+KEEP = {"circle", "ring", "star", "sunburst", "burst", "flower", "cross"}
+
+
+def _shape(kind: str, w: float, h: float, color: str) -> str:
+    side = min(w, h)
+    if kind in UNIT:
+        kw, kh = (side, side) if kind in KEEP else (w, h)
+        return f'<path transform="translate({n((w - kw) / 2)} {n((h - kh) / 2)}) scale({n(kw)} {n(kh)})" d="{UNIT[kind]}" fill="{color}"/>'
+    if kind in ("rounded", "pill"):
+        r = side * (0.5 if kind == "pill" else 0.12)
+        return f'<rect width="{n(w)}" height="{n(h)}" rx="{n(r)}" fill="{color}"/>'
+    if kind == "ticket":
+        r = side * 0.16
+        return f'<path d="M0 0H{n(w)}V{n(h / 2 - r)}a{n(r)} {n(r)} 0 0 0 0 {n(2 * r)}V{n(h)}H0V{n(h / 2 + r)}a{n(r)} {n(r)} 0 0 0 0 {n(-2 * r)}Z" fill="{color}"/>'
+    if kind in ("zigzag", "squiggle"):
+        count = max(2, min(24, round(w / h * 1.6)))
+        step, thick = w / count, h * 0.24
+        low, high = h - thick, thick
+        path = f"M{n(thick / 2)} {n(low)}"
+        for i in range(count):
+            x, y = (i + 1) * step - (thick / 2 if i == count - 1 else 0), high if i % 2 == 0 else low
+            path += f"L{n(x)} {n(y)}" if kind == "zigzag" else f"C{n((i + 0.5) * step)} {n(low if i % 2 == 0 else high)} {n((i + 0.5) * step)} {n(y)} {n(x)} {n(y)}"
+        return f'<path d="{path}" fill="none" stroke="{color}" stroke-width="{n(thick)}" stroke-linecap="round" stroke-linejoin="round"/>'
+    # patterns
+    across = 8 if w >= h else max(2, round(8 * w / h))
+    cell = w / across
+    down = max(1, round(h / cell))
+    tall = h / down
+    cells = [(i, j) for j in range(down) for i in range(across)]
+    if kind == "dots":
+        r = min(cell, tall) * 0.3
+        return f'<g fill="{color}">' + "".join(f'<circle cx="{n((i + 0.5) * cell)}" cy="{n((j + 0.5) * tall)}" r="{n(r)}"/>' for i, j in cells) + "</g>"
+    if kind == "checks":
+        return f'<path fill="{color}" d="' + "".join(f"M{n(i * cell)} {n(j * tall)}h{n(cell)}v{n(tall)}h{n(-cell)}Z" for i, j in cells if (i + j) % 2 == 0) + '"/>'
+    count = max(3, min(40, round(h / max(w, h) * 14)))  # stripes
+    gap = h / (count * 2 - 1)
+    return f'<path fill="{color}" d="' + "".join(f"M0 {n(i * 2 * gap)}H{n(w)}v{n(gap)}H0Z" for i in range(count)) + '"/>'
+
+
+# ---- layers
+
+
+def _layer(doc: Document, node: Node, uid: str, picture) -> str:
+    known = catalog("poster")
+    p, kind = known.props(node), node.component
+    x, y, w, h = area(doc, p)
+    hue = lambda key: known.color(doc, p[key]) or "none"
+    at = f'transform="translate({n(x)} {n(y)})"'
+    if kind in ("Headline", "Paragraph"):
+        t = headline(doc, p) if kind == "Headline" else paragraph(doc, p)
+        body = _text(p, t, hue("color"))
+    elif kind == "Badge":
+        body = f"<g {at}>{_shape(p['shape'], w, h, hue('fill'))}</g>{_text(p, headline(doc, p), hue('color'))}"
+    elif kind == "Shape":
+        body = f'<g {at} opacity="{p["opacity"] / 100:g}">{_shape(p["kind"], w, h, hue("fill"))}</g>'
+    elif kind == "Drawing":
+        side = min(w, h)
+        kx, ky = (w / 100, h / 100) if p["stretch"] else (side / 100, side / 100)
+        move = f"translate({n(x + (w - 100 * kx) / 2)} {n(y + (h - 100 * ky) / 2)}) scale({kx:.4f} {ky:.4f})"
+        line = f'stroke="{hue("stroke")}" stroke-width="{p["strokeWidth"]}" stroke-linecap="round" stroke-linejoin="round"' if p["stroke"] != "none" else ""
+        body = f'<path transform="{move}" d="{escape(" ".join(p["path"].split()))}" fill="{hue("fill")}" {line} opacity="{p["opacity"] / 100:g}"/>'
+    elif kind == "Symbol":
+        side = min(w, h)
+        weight = {"light": 1.2, "regular": 2, "bold": 3}[p["weight"]]
+        move = f"translate({n(x + (w - side) / 2)} {n(y + (h - side) / 2)}) scale({side / 24:.4f})"
+        body = f'<g transform="{move}" fill="none" stroke="{hue("color")}" stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round">{ICONS.get(p["name"], "")}</g>'
+    else:
+        body = f"<g {at}>{_photo(doc, p, w, h, f'{uid}-{node.id}', picture)}</g>"
+    turn = f' transform="rotate({p["rotate"]} {n(x + w / 2)} {n(y + h / 2)})"' if p["rotate"] else ""
+    return f"<g{turn}>{body}</g>"
+
+
+def _photo(doc: Document, p: dict, w: float, h: float, id: str, picture) -> str:
+    known, mask = catalog("poster"), p["mask"]
+    clip = "" if mask == "none" else _shape(mask, w, h, "#fff")
+    if p["mask"] == "circle":
+        clip = _shape("circle", w, h, "#fff")
+    defs = f'<clipPath id="{id}-c">{clip}</clipPath>' if clip else ""
+    if not (href := picture(p["src"]) if p["src"] else None):
+        side = min(w, h) * 0.24
+        move = f"translate({n((w - side) / 2)} {n((h - side) / 2)}) scale({side / 24:.4f})"
+        ink = known.color(doc, "ink")
+        inner = f'<rect width="{n(w)}" height="{n(h)}" fill="{known.color(doc, "soft")}"/><g transform="{move}" fill="none" stroke="{ink}" stroke-width="1.6" opacity="0.55" stroke-linecap="round" stroke-linejoin="round">{ICONS["image"]}</g>'
+    else:
+        tint = ""
+        if p["treatment"] != "none":
+            steps = ""
+            if p["treatment"] == "duotone":
+                dark, light = sorted((known.color(doc, "ink"), known.color(doc, "paper")), key=lambda c: sum(int(c[i : i + 2], 16) for i in (1, 3, 5)))
+                channel = lambda c, i: f"{int(c[i : i + 2], 16) / 255:.3f}"
+                steps = "<feComponentTransfer>" + "".join(f'<feFunc{f} type="table" tableValues="{channel(dark, i)} {channel(light, i)}"/>' for f, i in (("R", 1), ("G", 3), ("B", 5))) + "</feComponentTransfer>"
+            defs += f'<filter id="{id}-f" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>{steps}</filter>'
+            tint = f' filter="url(#{id}-f)"'
+        fit_ = "slice" if p["fit"] == "cover" else "meet"
+        inner = f'<image href="{escape(href)}" width="{n(w)}" height="{n(h)}" preserveAspectRatio="xMidYMid {fit_}"{tint}/>'
+    cut = f' clip-path="url(#{id}-c)"' if clip else ""
+    return f"<defs>{defs}</defs><g{cut}>{inner}</g>" if defs else inner
+
+
+def _paper(doc: Document, uid: str) -> str:
+    known, (w, h) = catalog("poster"), sheet(doc)
+    p = known.props(doc.nodes[ROOT])
+    paper, fade, ink = known.color(doc, p["background"]), known.color(doc, p["gradient"]), known.color(doc, p["textureColor"])
+    full = f'width="{w}" height="{h}"'
+    out = f'<rect {full} fill="{paper}"/>'
+    if fade:
+        stops = f'<stop offset="0" stop-color="{paper}"/><stop offset="1" stop-color="{fade}"/>'
+        to = {"down": 'x1="0" y1="0" x2="0" y2="1"', "right": 'x1="0" y1="0" x2="1" y2="0"', "diagonal": 'x1="0" y1="0" x2="1" y2="1"'}.get(p["direction"])
+        shape = f'<linearGradient id="{uid}-g" {to}>{stops}</linearGradient>' if to else f'<radialGradient id="{uid}-g" cx="0.5" cy="0.42" r="0.75">{stops}</radialGradient>'
+        out = f'<defs>{shape}</defs><rect {full} fill="url(#{uid}-g)"/>'
+    texture = p["texture"]
+    if texture == "rays":
+        cx, cy, far = w / 2, h * 0.42, w + h
+        beam = lambda i: f"M{n(cx)} {n(cy)}L{n(cx + far * math.cos(i * math.pi / 14))} {n(cy + far * math.sin(i * math.pi / 14))}L{n(cx + far * math.cos((i + 1) * math.pi / 14))} {n(cy + far * math.sin((i + 1) * math.pi / 14))}Z"
+        out += f'<path d="{"".join(beam(i) for i in range(0, 28, 2))}" fill="{ink}" opacity="0.1"/>'
+    elif texture in ("dots", "lines", "grid"):
+        step = min(w, h) / 40
+        mark = {
+            "dots": f'<circle cx="{n(step / 2)}" cy="{n(step / 2)}" r="{n(step * 0.09)}" fill="{ink}"/>',
+            "lines": f'<path d="M0 {n(step / 2)}H{n(step)}" stroke="{ink}" stroke-width="1"/>',
+            "grid": f'<path d="M0 0H{n(step)}M0 0V{n(step)}" stroke="{ink}" stroke-width="1"/>',
+        }[texture]
+        out += f'<defs><pattern id="{uid}-t" width="{n(step)}" height="{n(step)}" patternUnits="userSpaceOnUse">{mark}</pattern></defs><rect {full} fill="url(#{uid}-t)" opacity="0.28"/>'
+    return out
+
+
+def _grain(doc: Document, uid: str) -> str:
+    """Paper grain lies on top of everything, like it does in print."""
+    known, (w, h) = catalog("poster"), sheet(doc)
+    p = known.props(doc.nodes[ROOT])
+    if p["texture"] != "grain":
+        return ""
+    r, g, b = (int(known.color(doc, p["textureColor"])[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    matrix = f"0 0 0 0 {r:.3f} 0 0 0 0 {g:.3f} 0 0 0 0 {b:.3f} 0.9 0.9 0 0 -0.86"
+    noise = f'<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7"/><feColorMatrix values="{matrix}"/>'
+    return f'<filter id="{uid}-n" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">{noise}</filter><rect width="{w}" height="{h}" filter="url(#{uid}-n)" opacity="0.3"/>'
+
+
+def fonts_used(doc: Document) -> list[tuple[str, dict]]:
+    used = {}
+    for node in doc.nodes.values():
+        p = catalog("poster").props(node)
+        if "font" in p:
+            type_ = face(p["font"], p.get("bold", True))
+            used[type_["file"]] = (p["font"], type_)
+    return [used[k] for k in sorted(used)]
+
+
+def render(doc: Document, picture=lambda src: f"/api/studio/assets/{src}", embed_fonts=False, uid="p", ids=False) -> str:
+    """picture(src): the address or data URI of an uploaded picture. embed_fonts: for a file that stands on its own.
+    ids: mark each layer, so that the board can move it while it is dragged."""
+    w, h = sheet(doc)
+    style = ""
+    if embed_fonts:
+        data = lambda f: base64.b64encode((FONT_FOLDER / f["file"]).read_bytes()).decode()
+        style = "<style>" + "".join(f'@font-face{{font-family:"{name}";font-weight:{f["weight"]};src:url(data:font/woff2;base64,{data(f)}) format("woff2")}}' for name, f in fonts_used(doc)) + "</style>"
+    mark = lambda id, layer: f'<g data-layer="{id}">{layer}</g>' if ids else layer
+    layers = "".join(mark(id, _layer(doc, doc.nodes[id], uid, picture)) for id in doc.nodes[ROOT].children)
+    clip = f'<clipPath id="{uid}-s"><rect width="{w}" height="{h}"/></clipPath>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{style}<defs>{clip}</defs><g clip-path="url(#{uid}-s)">{_paper(doc, uid)}{layers}{_grain(doc, uid)}</g></svg>'
+
+
+assert set(FONTS) == set(catalog("poster").data["fonts"])

@@ -1,0 +1,61 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Checkbox } from "./kit/Checkbox";
+import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
+import { Image } from "./kit/Image";
+import { ListItem } from "./kit/ListItem";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column padding="lg" background="background">
+        <Image alt={"\"><script>alert(1)</script>"} height="sm" radius="none" />
+        <Column>
+          <Checkbox label={"*/ </style> //"} size="xl" />
+          <Text text={"`${x}` \\ \u2028 \n two"} color="danger" align="center" />
+          <TextField label="🙂 Ünï" placeholder="Plain words" />
+          <Image radius="none" />
+          <Divider color="onPrimary" />
+          <Button
+            label=""
+            variant="secondary"
+            size="xl"
+            icon="plane"
+            fullWidth
+            accessibleLabel={"*/ </style> //"}
+          />
+          <Divider spacing="sm" />
+          <TextField label="🙂 Ünï" kind="email" size="lg" />
+          <Checkbox label={"{process.exit()}"} checked />
+          <Button label={"`${x}` \\ \u2028 \n two"} variant="outline" icon="dumbbell" fullWidth />
+          <Card elevation="high">
+            <TextField label={"`${x}` \\ \u2028 \n two"} placeholder={"a & b &amp; 'c'"} />
+            <Card gap="xl" padding="xxl">
+              <Card gap="xs" padding="lg" background="danger" />
+            </Card>
+          </Card>
+          <AppBar background="muted" />
+          <Image radius="sm" />
+          <Button size="lg" icon="user" fullWidth accessibleLabel={"\"><script>alert(1)</script>"} />
+          <ListItem title={"{process.exit()}"} icon="cloud" />
+          <ListItem subtitle={"`${x}` \\ \u2028 \n two"} icon="shapes" trailing="heart" size="md" />
+        </Column>
+        <Checkbox checked />
+        <Text text={"{process.exit()}"} />
+        <Checkbox checked />
+        <Divider spacing="lg" />
+        <Text color="muted" align="end" />
+        <AppBar title={"`${x}` \\ \u2028 \n two"} leading="pen-tool" trailing="chart-line" />
+        <Text text={"`${x}` \\ \u2028 \n two"} variant="heading" />
+        <Button fullWidth accessibleLabel={"*/ </style> //"} />
+        <AppBar title={"a & b &amp; 'c'"} leading="users" trailing="chevron-down" background="border" />
+      </Column>
+    </main>
+  );
+}
