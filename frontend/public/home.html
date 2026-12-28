@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talkboard</title>
+<meta name="description" content="Draw a diagram, design a screen or make a poster by saying what you want.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><linearGradient id='a' x2='1' y2='.4'><stop stop-color='%23ffd9a0'/><stop offset='.3' stop-color='%23ff9a76'/><stop offset='.5' stop-color='%23ff7fa6'/><stop offset='.8' stop-color='%2393d5ff'/></linearGradient><rect width='32' height='32' rx='10' fill='url(%23a)'/></svg>">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root { --ink: #14161f; --foil-ink: #1a1014; --foil: linear-gradient(115deg, #ffd9a0, #ff9a76 24%, #ff7fa6 46%, #93d5ff 74%, #b9f5da); --ease: cubic-bezier(.2, .8, .2, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #f3f4f7; color: var(--ink); font: 17px/1.45 "Onest", system-ui, sans-serif; }
+  header { padding: 24px clamp(20px, 3vw, 44px) 0; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 16px "Unbounded", sans-serif; }
+  .brand i { width: 28px; height: 28px; border-radius: 10px; background: var(--foil); }
+  h1 { margin: clamp(28px, 6vh, 68px) 0 clamp(24px, 4.5vh, 48px); font: 800 clamp(36px, 6.6vw, 104px)/.98 "Unbounded", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+
+  /* Three doors in one sheet of foil: each shows its own third of the same gradient. */
+  main { flex: 1; display: flex; gap: 12px; min-height: 430px; padding: 0 clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px); }
+  .door { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 34px; color: var(--foil-ink); text-decoration: none; background: linear-gradient(100deg, #ffd9a0, #ff9a76 24%, #ff7fa6 46%, #93d5ff 76%, #b9f5da) 0 0 / 300% 100%; transition: flex-grow .6s var(--ease); }
+  .door:nth-child(2) { background-position: 50% 0; }
+  .door:nth-child(3) { background-position: 100% 0; }
+  .door:hover, .door:focus-visible { flex-grow: 1.28; }
+  .door:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .words { padding: 28px 30px 0; }
+  .words b { display: block; font: 800 clamp(24px, 2.3vw, 38px)/1.1 "Unbounded", sans-serif; letter-spacing: -.03em; }
+  .words span { display: block; max-width: 30ch; margin-top: 10px; }
+  .scene { position: relative; flex: 1; min-height: 250px; margin-top: 22px; }
+
+  /* the canvas */
+  .paper { position: absolute; inset: 0 -30px -30px 30px; border-radius: 26px 0 0 0; background: radial-gradient(#d3d7e3 1.1px, transparent 1.4px) 0 0 / 20px 20px #fff; box-shadow: 0 20px 60px rgb(120 40 20 / .22); transition: transform .6s var(--ease); }
+  .door:hover .paper { transform: translate(-10px, -8px); }
+  .paper svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .paper text { fill: var(--ink); stroke: none; font: 24px "Caveat Brush", cursive; text-anchor: middle; }
+  .draw { stroke-dasharray: 1; animation: draw 9s var(--d, 0s) infinite both; }
+  .write { animation: write 9s var(--d, 0s) infinite both; }
+  @keyframes draw { 0% { stroke-dashoffset: 1; } 12%, 88% { stroke-dashoffset: 0; opacity: 1; } 94%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes write { 0%, 6% { opacity: 0; } 12%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+  /* the screen */
+  .phone { position: absolute; left: 50%; top: 4px; width: min(262px, 74%); height: 540px; translate: -50%; rotate: -5deg; padding: 9px; border-radius: 42px; background: #14161f; box-shadow: 0 30px 70px rgb(90 20 60 / .35); transition: rotate .6s var(--ease), translate .6s var(--ease); }
+  .door:hover .phone { rotate: 0deg; translate: -50% -8px; }
+  .glass { display: grid; align-content: start; gap: 11px; height: 100%; padding: 30px 20px; border-radius: 34px; background: #f6f7fb; }
+  .glass svg { width: 34px; margin: 0 auto; fill: none; stroke: #3b3bdb; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .glass strong { text-align: center; font-size: 20px; }
+  .glass i { display: flex; align-items: center; height: 40px; padding: 0 13px; border: 1px solid #d5d9e5; border-radius: 9px; background: #fff; color: #5d6478; font-style: normal; font-size: 14px; }
+  .glass em { position: relative; display: grid; place-items: center; height: 40px; border-radius: 13px; background: #3b3bdb; color: #fff; font-style: normal; font-weight: 600; font-size: 15px; animation: grow 7s 1s var(--ease) infinite; }
+  .glass em::after { content: ""; position: absolute; inset: -4px; border: 2px solid #d61f69; border-radius: 16px; animation: pick 7s 1s infinite both; }
+  @keyframes grow { 0%, 28% { height: 40px; font-size: 15px; } 38%, 88% { height: 56px; font-size: 18px; } 98%, 100% { height: 40px; font-size: 15px; } }
+  @keyframes pick { 0%, 14% { opacity: 0; } 18%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
+  .said { position: absolute; z-index: 1; right: 5%; bottom: 40px; padding: 10px 16px; border-radius: 18px 18px 4px 18px; background: var(--ink); color: #fff; font-size: 15px; box-shadow: 0 12px 30px rgb(20 22 31 / .3); }
+  .phone + .said { animation: said 7s 1s var(--ease) infinite both; }
+  @keyframes said { 0%, 4% { opacity: 0; transform: translateY(12px); } 11%, 82% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+
+  /* the posters */
+  .stack img { position: absolute; left: 50%; top: 8px; width: min(250px, 62%); translate: -50%; border-radius: 3px; box-shadow: 0 18px 50px rgb(10 40 60 / .32); transition: transform .7s var(--ease); }
+  .stack img:nth-child(1) { transform: translate(-44%, 34px) rotate(-11deg); }
+  .stack img:nth-child(2) { transform: translate(46%, 26px) rotate(9deg); }
+  .stack img:nth-child(3) { transform: rotate(-2deg); }
+  .door:hover .stack img:nth-child(1) { transform: translate(-62%, 26px) rotate(-15deg); }
+  .door:hover .stack img:nth-child(2) { transform: translate(64%, 16px) rotate(13deg); }
+  .door:hover .stack img:nth-child(3) { transform: translateY(-8px) rotate(1deg); }
+
+  @media (max-width: 860px) {
+    main { flex-direction: column; }
+    .door { flex: none; min-height: 370px; }
+    .words { padding: 24px 24px 0; }
+    .paper { left: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>Talkboard</div>
+  <h1>What are we making?</h1>
+</header>
+<main>
+  <a class="door" href="/canvas">
+    <div class="words"><b>A diagram</b><span>Talk, and the canvas draws flows, maps and sketches with you.</span></div>
+    <div class="scene" aria-hidden="true">
+      <div class="paper">
+        <svg viewBox="0 0 420 400" preserveAspectRatio="xMidYMin meet">
+          <path class="draw" pathLength="1" d="M52 42C90 38 140 40 172 43C175 62 174 82 171 98C130 102 88 101 50 97C47 78 48 58 52 42Z"/>
+          <text class="write" x="111" y="79">Order</text>
+          <path class="draw" style="--d:.5s" pathLength="1" d="M180 71C206 66 226 70 248 71M236 60L249 71L237 82"/>
+          <path class="draw" style="--d:.9s" pathLength="1" d="M316 22C336 38 356 54 372 72C354 90 336 106 316 122C296 106 276 90 258 71C276 54 296 38 316 22Z"/>
+          <text class="write" style="--d:.9s" x="315" y="79">Paid?</text>
+          <path class="draw" style="--d:1.5s" pathLength="1" d="M316 130C313 154 317 172 316 196M304 184L316 198L328 184"/>
+          <text class="write" style="--d:1.5s" x="342" y="168">yes</text>
+          <path class="draw" style="--d:2s" pathLength="1" d="M256 208C296 204 340 205 378 209C381 228 380 248 377 264C336 268 294 267 254 263C251 244 252 224 256 208Z"/>
+          <text class="write" style="--d:2s" x="316" y="245">Pack it</text>
+          <path class="draw" style="--d:2.6s" pathLength="1" d="M246 236C216 240 196 234 172 237M185 225L171 237L185 249"/>
+          <path class="draw" style="--d:3s" pathLength="1" d="M108 188C142 186 164 208 163 236C162 266 138 286 108 285C76 284 54 264 55 236C56 208 76 189 108 188Z"/>
+          <text class="write" style="--d:3s" x="109" y="244">Send</text>
+        </svg>
+      </div>
+    </div>
+  </a>
+  <a class="door" href="/ui">
+    <div class="words"><b>A screen</b><span>Design an app screen from real components and take the React code.</span></div>
+    <div class="scene" aria-hidden="true">
+      <div class="phone"><div class="glass">
+        <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <strong>Welcome back</strong><i>you@example.com</i><i>••••••••</i><em>Sign in</em>
+      </div></div>
+      <div class="said">Make the button bigger</div>
+    </div>
+  </a>
+  <a class="door" href="/poster">
+    <div class="words"><b>A poster</b><span>Big type, drawn pictures, any format. Save it for print or sharing.</span></div>
+    <div class="scene stack" aria-hidden="true">
+      <img src="/api/studio/templates/poster/show.svg" alt="">
+      <img src="/api/studio/templates/poster/jazz.svg" alt="">
+      <img src="/api/studio/templates/poster/market.svg" alt="">
+    </div>
+  </a>
+</main>
+</body>
+</html>
