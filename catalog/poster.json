@@ -1,0 +1,795 @@
+{
+ "id": "talkboard.local/catalogs/poster/v1",
+ "type": "poster",
+ "root": "Poster",
+ "rootProps": {},
+ "grid": 24,
+ "tokens": {
+  "textSize": {
+   "xs": 13,
+   "sm": 17,
+   "md": 22,
+   "lg": 30,
+   "xl": 42
+  }
+ },
+ "formats": {
+  "portrait": {
+   "label": "Print portrait",
+   "w": 1000,
+   "h": 1414
+  },
+  "tall": {
+   "label": "Story 9:16",
+   "w": 1000,
+   "h": 1778
+  },
+  "square": {
+   "label": "Square",
+   "w": 1000,
+   "h": 1000
+  },
+  "landscape": {
+   "label": "Landscape 16:9",
+   "w": 1600,
+   "h": 900
+  },
+  "post": {
+   "label": "Post 4:5",
+   "w": 1000,
+   "h": 1250
+  }
+ },
+ "colors": [
+  "paper",
+  "ink",
+  "accent",
+  "second",
+  "third",
+  "soft"
+ ],
+ "themes": {
+  "riso": {
+   "label": "Riso",
+   "colors": {
+    "paper": "#f4efe4",
+    "ink": "#1d2a5b",
+    "accent": "#ff5a48",
+    "second": "#1f8f80",
+    "third": "#ffc533",
+    "soft": "#f3cfc4"
+   }
+  },
+  "nightshift": {
+   "label": "Night shift",
+   "colors": {
+    "paper": "#12122b",
+    "ink": "#fdf3e1",
+    "accent": "#ff7f50",
+    "second": "#7b6cff",
+    "third": "#31d0aa",
+    "soft": "#2a2a57"
+   }
+  },
+  "orchard": {
+   "label": "Orchard",
+   "colors": {
+    "paper": "#e8f0d8",
+    "ink": "#20371f",
+    "accent": "#d3431f",
+    "second": "#44702e",
+    "third": "#f2b632",
+    "soft": "#c6d9a8"
+   }
+  },
+  "newsprint": {
+   "label": "Newsprint",
+   "colors": {
+    "paper": "#ededea",
+    "ink": "#111111",
+    "accent": "#d7261e",
+    "second": "#5b5b57",
+    "third": "#a9a9a2",
+    "soft": "#d3d3cd"
+   }
+  },
+  "candy": {
+   "label": "Candy",
+   "colors": {
+    "paper": "#ffe0ec",
+    "ink": "#4a0d3a",
+    "accent": "#f0357b",
+    "second": "#5b5bf0",
+    "third": "#ffb400",
+    "soft": "#ffc2d9"
+   }
+  },
+  "tide": {
+   "label": "Tide",
+   "colors": {
+    "paper": "#dcf0f4",
+    "ink": "#0a2f45",
+    "accent": "#ef6a3a",
+    "second": "#0e7c98",
+    "third": "#f7cf5c",
+    "soft": "#a9dbe5"
+   }
+  },
+  "kiln": {
+   "label": "Kiln",
+   "colors": {
+    "paper": "#b8391f",
+    "ink": "#fff0da",
+    "accent": "#ffc15e",
+    "second": "#4d1410",
+    "third": "#f58a5b",
+    "soft": "#cf5636"
+   }
+  },
+  "ultra": {
+   "label": "Ultra",
+   "colors": {
+    "paper": "#2a1be0",
+    "ink": "#ffffff",
+    "accent": "#d8ff3e",
+    "second": "#ff6ad5",
+    "third": "#7ff0ff",
+    "soft": "#4a3df0"
+   }
+  }
+ },
+ "components": {
+  "Poster": {
+   "description": "The sheet itself. Its children are layers: the first is at the back, the last in front.",
+   "container": true,
+   "rootOnly": true,
+   "group": "Sheet",
+   "icon": "frame",
+   "props": {
+    "format": {
+     "type": "token",
+     "label": "Format",
+     "group": "formats",
+     "default": "portrait"
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "paper"
+    },
+    "gradient": {
+     "type": "color",
+     "label": "Fade to",
+     "default": "none",
+     "none": true
+    },
+    "direction": {
+     "type": "enum",
+     "label": "Fade direction",
+     "default": "down",
+     "values": [
+      "down",
+      "right",
+      "diagonal",
+      "radial"
+     ]
+    },
+    "texture": {
+     "type": "enum",
+     "label": "Texture",
+     "default": "none",
+     "values": [
+      "none",
+      "grain",
+      "dots",
+      "lines",
+      "grid",
+      "rays"
+     ]
+    },
+    "textureColor": {
+     "type": "color",
+     "label": "Texture color",
+     "default": "ink"
+    }
+   }
+  },
+  "Headline": {
+   "description": "Big display text. It always grows or shrinks to fill its box, so its box sets its size. Line breaks in the text are kept.",
+   "group": "Text",
+   "icon": "type",
+   "lint": {
+    "text": "display",
+    "fill": null
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "Say it big",
+     "max": 160,
+     "multiline": true
+    },
+    "font": {
+     "type": "font",
+     "label": "Font",
+     "default": "Anton"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "ink"
+    },
+    "align": {
+     "type": "enum",
+     "label": "Align",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end"
+     ]
+    },
+    "valign": {
+     "type": "enum",
+     "label": "Vertical",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end"
+     ]
+    },
+    "case": {
+     "type": "enum",
+     "label": "Case",
+     "default": "as-typed",
+     "values": [
+      "as-typed",
+      "upper"
+     ]
+    },
+    "style": {
+     "type": "enum",
+     "label": "Look",
+     "default": "solid",
+     "values": [
+      "solid",
+      "outline"
+     ]
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 2,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 2,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 20,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 8,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Paragraph": {
+   "description": "Running text at a set size, wrapped inside its box.",
+   "group": "Text",
+   "icon": "align-left",
+   "lint": {
+    "text": "body"
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "Add the details here.",
+     "max": 900,
+     "multiline": true
+    },
+    "font": {
+     "type": "font",
+     "label": "Font",
+     "default": "Onest"
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "textSize",
+     "default": "md"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "ink"
+    },
+    "align": {
+     "type": "enum",
+     "label": "Align",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end"
+     ]
+    },
+    "valign": {
+     "type": "enum",
+     "label": "Vertical",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end"
+     ]
+    },
+    "bold": {
+     "type": "bool",
+     "label": "Bold",
+     "default": false
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 2,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 14,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 12,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 4,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Badge": {
+   "description": "Short text on a colored stamp, for a price, a date or a call to action.",
+   "group": "Text",
+   "icon": "badge",
+   "lint": {
+    "text": "display",
+    "on": "fill"
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "New",
+     "max": 40,
+     "multiline": true
+    },
+    "font": {
+     "type": "font",
+     "label": "Font",
+     "default": "Archivo Black"
+    },
+    "shape": {
+     "type": "enum",
+     "label": "Shape",
+     "default": "burst",
+     "values": [
+      "burst",
+      "circle",
+      "pill",
+      "tag",
+      "ticket"
+     ]
+    },
+    "fill": {
+     "type": "color",
+     "label": "Fill",
+     "default": "accent"
+    },
+    "color": {
+     "type": "color",
+     "label": "Text color",
+     "default": "paper"
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 16,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 3,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 6,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 5,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Photo": {
+   "description": "An uploaded picture. Without one it shows a placeholder.",
+   "group": "Picture",
+   "icon": "image",
+   "lint": {
+    "label": "alt",
+    "fill": null
+   },
+   "props": {
+    "src": {
+     "type": "asset",
+     "label": "Picture",
+     "default": ""
+    },
+    "alt": {
+     "type": "string",
+     "label": "Description",
+     "default": "",
+     "max": 160
+    },
+    "mask": {
+     "type": "enum",
+     "label": "Cut-out",
+     "default": "none",
+     "values": [
+      "none",
+      "rounded",
+      "circle",
+      "arch",
+      "blob",
+      "diamond"
+     ]
+    },
+    "treatment": {
+     "type": "enum",
+     "label": "Treatment",
+     "default": "none",
+     "values": [
+      "none",
+      "mono",
+      "duotone"
+     ]
+    },
+    "fit": {
+     "type": "enum",
+     "label": "Fit",
+     "default": "cover",
+     "values": [
+      "cover",
+      "contain"
+     ]
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 3,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 8,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 18,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 11,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Shape": {
+   "description": "A ready-made shape or pattern that fills its box.",
+   "group": "Picture",
+   "icon": "shapes",
+   "lint": {
+    "covers": "fill"
+   },
+   "props": {
+    "kind": {
+     "type": "enum",
+     "label": "Kind",
+     "default": "circle",
+     "values": [
+      "circle",
+      "rectangle",
+      "rounded",
+      "ring",
+      "half",
+      "quarter",
+      "triangle",
+      "arch",
+      "blob",
+      "star",
+      "sunburst",
+      "flower",
+      "wave",
+      "zigzag",
+      "squiggle",
+      "cross",
+      "dots",
+      "stripes",
+      "checks",
+      "arrow"
+     ]
+    },
+    "fill": {
+     "type": "color",
+     "label": "Color",
+     "default": "accent"
+    },
+    "opacity": {
+     "type": "int",
+     "label": "Opacity",
+     "default": 100,
+     "min": 5,
+     "max": 100
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 6,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 6,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 12,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 12,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Drawing": {
+   "description": "Free-form artwork: any outline at all, given as SVG path data inside a 100 by 100 box. Use several Drawings on top of each other for a picture in several colors.",
+   "group": "Picture",
+   "icon": "pen-tool",
+   "props": {
+    "path": {
+     "type": "path",
+     "label": "Path",
+     "default": "M10 80 C 20 10 40 10 50 50 S 80 90 90 20"
+    },
+    "fill": {
+     "type": "color",
+     "label": "Fill",
+     "default": "none",
+     "none": true
+    },
+    "stroke": {
+     "type": "color",
+     "label": "Line color",
+     "default": "ink",
+     "none": true
+    },
+    "strokeWidth": {
+     "type": "int",
+     "label": "Line width",
+     "default": 3,
+     "min": 1,
+     "max": 20
+    },
+    "stretch": {
+     "type": "bool",
+     "label": "Stretch to the box",
+     "default": false
+    },
+    "opacity": {
+     "type": "int",
+     "label": "Opacity",
+     "default": 100,
+     "min": 5,
+     "max": 100
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 6,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 6,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 12,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 12,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  },
+  "Symbol": {
+   "description": "An icon in any size.",
+   "group": "Picture",
+   "icon": "star",
+   "props": {
+    "name": {
+     "type": "icon",
+     "label": "Symbol",
+     "default": "star"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "accent"
+    },
+    "weight": {
+     "type": "enum",
+     "label": "Weight",
+     "default": "regular",
+     "values": [
+      "light",
+      "regular",
+      "bold"
+     ]
+    },
+    "x": {
+     "type": "int",
+     "label": "Left",
+     "default": 4,
+     "min": -16,
+     "max": 28
+    },
+    "y": {
+     "type": "int",
+     "label": "Top",
+     "default": 4,
+     "min": -16,
+     "max": 28
+    },
+    "w": {
+     "type": "int",
+     "label": "Width",
+     "default": 5,
+     "min": 1,
+     "max": 48
+    },
+    "h": {
+     "type": "int",
+     "label": "Height",
+     "default": 4,
+     "min": 1,
+     "max": 48
+    },
+    "rotate": {
+     "type": "int",
+     "label": "Rotate",
+     "default": 0,
+     "min": -180,
+     "max": 180
+    }
+   }
+  }
+ },
+ "fonts": [
+  "Anton",
+  "Archivo Black",
+  "Unbounded",
+  "Playfair Display",
+  "DM Serif Display",
+  "Space Grotesk",
+  "Onest",
+  "Caveat Brush"
+ ]
+}

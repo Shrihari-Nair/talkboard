@@ -1,0 +1,588 @@
+{
+ "id": "talkboard.local/catalogs/ui/v1",
+ "type": "ui",
+ "root": "Column",
+ "rootProps": {
+  "padding": "lg",
+  "gap": "md",
+  "background": "background"
+ },
+ "tokens": {
+  "spacing": {
+   "none": 0,
+   "xs": 4,
+   "sm": 8,
+   "md": 16,
+   "lg": 24,
+   "xl": 32,
+   "xxl": 48
+  },
+  "radius": {
+   "none": 0,
+   "sm": 8,
+   "md": 14,
+   "lg": 22,
+   "full": 999
+  },
+  "imageHeight": {
+   "sm": 96,
+   "md": 160,
+   "lg": 220,
+   "xl": 300
+  },
+  "controlHeight": {
+   "sm": 36,
+   "md": 46,
+   "lg": 54, "xl": 64
+  },
+  "iconSize": {
+   "sm": 18,
+   "md": 24,
+   "lg": 32,
+   "xl": 48
+  }
+ },
+ "typeScale": {
+  "display": {
+   "size": 36,
+   "weight": 700
+  },
+  "title": {
+   "size": 26,
+   "weight": 700
+  },
+  "heading": {
+   "size": 19,
+   "weight": 600
+  },
+  "body": {
+   "size": 16,
+   "weight": 400
+  },
+  "caption": {
+   "size": 13,
+   "weight": 400
+  }
+ },
+ "colors": [
+  "background",
+  "surface",
+  "subtle",
+  "primary",
+  "onPrimary",
+  "accent",
+  "text",
+  "muted",
+  "border",
+  "danger",
+  "success"
+ ],
+ "themes": {
+  "light": {
+   "label": "Light",
+   "colors": {
+    "background": "#f6f7fb",
+    "surface": "#ffffff",
+    "subtle": "#e9ecf5",
+    "primary": "#3b3bdb",
+    "onPrimary": "#ffffff",
+    "accent": "#b3261e",
+    "text": "#14161f",
+    "muted": "#5d6478",
+    "border": "#d5d9e5",
+    "danger": "#b91c1c",
+    "success": "#0b6b43"
+   }
+  },
+  "dark": {
+   "label": "Dark",
+   "colors": {
+    "background": "#0e1017",
+    "surface": "#191c27",
+    "subtle": "#262a39",
+    "primary": "#a9b4ff",
+    "onPrimary": "#10132b",
+    "accent": "#ffb199",
+    "text": "#f0f2f8",
+    "muted": "#a3abc0",
+    "border": "#343a4d",
+    "danger": "#ff9a94",
+    "success": "#7fe0b0"
+   }
+  }
+ },
+ "components": {
+  "Column": {
+   "description": "Stacks its children from top to bottom.",
+   "container": true,
+   "group": "Layout",
+   "icon": "rows",
+   "props": {
+    "gap": {
+     "type": "token",
+     "label": "Gap",
+     "group": "spacing",
+     "default": "md"
+    },
+    "padding": {
+     "type": "token",
+     "label": "Padding",
+     "group": "spacing",
+     "default": "none"
+    },
+    "align": {
+     "type": "enum",
+     "label": "Align",
+     "default": "stretch",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "stretch"
+     ]
+    },
+    "justify": {
+     "type": "enum",
+     "label": "Distribute",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "between"
+     ]
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "none",
+     "none": true
+    }
+   }
+  },
+  "Row": {
+   "description": "Places its children side by side.",
+   "container": true,
+   "group": "Layout",
+   "icon": "columns",
+   "props": {
+    "gap": {
+     "type": "token",
+     "label": "Gap",
+     "group": "spacing",
+     "default": "sm"
+    },
+    "padding": {
+     "type": "token",
+     "label": "Padding",
+     "group": "spacing",
+     "default": "none"
+    },
+    "align": {
+     "type": "enum",
+     "label": "Align",
+     "default": "center",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "stretch"
+     ]
+    },
+    "justify": {
+     "type": "enum",
+     "label": "Distribute",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "between"
+     ]
+    },
+    "wrap": {
+     "type": "bool",
+     "label": "Wrap",
+     "default": false
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "none",
+     "none": true
+    }
+   }
+  },
+  "Card": {
+   "description": "A raised panel that groups related content.",
+   "container": true,
+   "group": "Layout",
+   "icon": "square",
+   "props": {
+    "gap": {
+     "type": "token",
+     "label": "Gap",
+     "group": "spacing",
+     "default": "sm"
+    },
+    "padding": {
+     "type": "token",
+     "label": "Padding",
+     "group": "spacing",
+     "default": "md"
+    },
+    "radius": {
+     "type": "token",
+     "label": "Corners",
+     "group": "radius",
+     "default": "md"
+    },
+    "elevation": {
+     "type": "enum",
+     "label": "Shadow",
+     "default": "low",
+     "values": [
+      "none",
+      "low",
+      "high"
+     ]
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "surface"
+    }
+   }
+  },
+  "AppBar": {
+   "description": "The bar at the top of a screen: a title and up to two icon buttons.",
+   "group": "Navigation",
+   "icon": "panel-top",
+   "lint": {
+    "label": null
+   },
+   "props": {
+    "title": {
+     "type": "string",
+     "label": "Title",
+     "default": "Title",
+     "max": 60
+    },
+    "leading": {
+     "type": "icon",
+     "label": "Left icon",
+     "default": "none"
+    },
+    "trailing": {
+     "type": "icon",
+     "label": "Right icon",
+     "default": "none"
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "none",
+     "none": true
+    }
+   }
+  },
+  "Text": {
+   "description": "Any text: headings, paragraphs, captions.",
+   "group": "Content",
+   "icon": "type",
+   "lint": {
+    "text": true
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "Text",
+     "max": 600,
+     "multiline": true
+    },
+    "variant": {
+     "type": "enum",
+     "label": "Style",
+     "default": "body",
+     "values": [
+      "display",
+      "title",
+      "heading",
+      "body",
+      "caption"
+     ]
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "text"
+    },
+    "align": {
+     "type": "enum",
+     "label": "Align",
+     "default": "start",
+     "values": [
+      "start",
+      "center",
+      "end"
+     ]
+    }
+   }
+  },
+  "Image": {
+   "description": "A picture from an https address. Without one it shows a placeholder.",
+   "group": "Content",
+   "icon": "image",
+   "lint": {
+    "label": "alt"
+   },
+   "props": {
+    "src": {
+     "type": "url",
+     "label": "Address (https)",
+     "default": ""
+    },
+    "alt": {
+     "type": "string",
+     "label": "Description",
+     "default": "",
+     "max": 160
+    },
+    "height": {
+     "type": "token",
+     "label": "Height",
+     "group": "imageHeight",
+     "default": "md"
+    },
+    "radius": {
+     "type": "token",
+     "label": "Corners",
+     "group": "radius",
+     "default": "md"
+    },
+    "fit": {
+     "type": "enum",
+     "label": "Fit",
+     "default": "cover",
+     "values": [
+      "cover",
+      "contain"
+     ]
+    }
+   }
+  },
+  "Icon": {
+   "description": "A small symbol.",
+   "group": "Content",
+   "icon": "smile",
+   "props": {
+    "name": {
+     "type": "icon",
+     "label": "Symbol",
+     "default": "star"
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "iconSize",
+     "default": "md"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "text"
+    }
+   }
+  },
+  "Button": {
+   "description": "Starts an action. With an icon and an empty label it is an icon button and needs accessibleLabel.",
+   "group": "Input",
+   "icon": "mouse-pointer-click",
+   "lint": {
+    "interactive": "size",
+    "primary": {
+     "variant": "primary"
+    },
+    "label": [
+     "label",
+     "accessibleLabel"
+    ]
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Button",
+     "max": 60
+    },
+    "variant": {
+     "type": "enum",
+     "label": "Style",
+     "default": "primary",
+     "values": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "danger"
+     ]
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
+    },
+    "icon": {
+     "type": "icon",
+     "label": "Icon",
+     "default": "none"
+    },
+    "fullWidth": {
+     "type": "bool",
+     "label": "Full width",
+     "default": false
+    },
+    "accessibleLabel": {
+     "type": "string",
+     "label": "Accessible label",
+     "default": "",
+     "max": 80
+    }
+   }
+  },
+  "TextField": {
+   "description": "A box to type in.",
+   "group": "Input",
+   "icon": "text-cursor-input",
+   "lint": {
+    "interactive": "size",
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Label",
+     "max": 60
+    },
+    "placeholder": {
+     "type": "string",
+     "label": "Placeholder",
+     "default": "",
+     "max": 80
+    },
+    "kind": {
+     "type": "enum",
+     "label": "Type",
+     "default": "text",
+     "values": [
+      "text",
+      "email",
+      "password",
+      "number",
+      "search"
+     ]
+    },
+    "helper": {
+     "type": "string",
+     "label": "Helper text",
+     "default": "",
+     "max": 120
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
+    }
+   }
+  },
+  "Checkbox": {
+   "description": "A choice that is on or off.",
+   "group": "Input",
+   "icon": "square-check",
+   "lint": {
+    "interactive": "size",
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Option",
+     "max": 120
+    },
+    "checked": {
+     "type": "bool",
+     "label": "Checked",
+     "default": false
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
+    }
+   }
+  },
+  "ListItem": {
+   "description": "A row in a list: title, optional subtitle and icons.",
+   "group": "Content",
+   "icon": "list",
+   "lint": {
+    "interactive": "size",
+    "label": "title"
+   },
+   "props": {
+    "title": {
+     "type": "string",
+     "label": "Title",
+     "default": "List item",
+     "max": 80
+    },
+    "subtitle": {
+     "type": "string",
+     "label": "Subtitle",
+     "default": "",
+     "max": 120
+    },
+    "icon": {
+     "type": "icon",
+     "label": "Icon",
+     "default": "none"
+    },
+    "trailing": {
+     "type": "icon",
+     "label": "Right icon",
+     "default": "chevron-right"
+    },
+    "size": {
+     "type": "token",
+     "label": "Height",
+     "group": "controlHeight",
+     "default": "lg"
+    }
+   }
+  },
+  "Divider": {
+   "description": "A thin line between groups.",
+   "group": "Layout",
+   "icon": "minus",
+   "props": {
+    "spacing": {
+     "type": "token",
+     "label": "Space around",
+     "group": "spacing",
+     "default": "none"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "border"
+    }
+   }
+  }
+ }
+}

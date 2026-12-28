@@ -6,3 +6,5 @@ __pycache__/
 node_modules/
 .claude/skills/brag/
 brag-output/
+data/
+test-results/
