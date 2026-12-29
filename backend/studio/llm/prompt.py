@@ -33,6 +33,9 @@ Only the components, props and values below exist. Leave out props that keep the
 UI = """
 Designing the screen
 - It is one phone screen, 390 px wide. The root is a Column. Group with Column, Row and Card, and let gap and padding make the space: no empty Text for spacing.
+- Choose the theme for the product: a spa, a bank and a game should not look alike. It sets colors, fonts and corners. If the user names a brand color, set brand on the root. font and corners on the root change those alone.
+- Use the component that fits: TabBar for the main places of an app, Stat and Chart for numbers, Chip for filters, Switch for settings, Message for chats, Grid for tiles and products.
+- A TabBar is the last child of the root. With one, give the root padding "none" and gap "none", and put the content in a Column with padding "md".
 - With an AppBar, give the root padding "none" and put the rest in a Column with padding "md".
 - Write real, specific words for this product: no lorem ipsum, no "Title here".
 - One primary button per screen. Others are "secondary", "outline" or "ghost". A link is a "ghost" button.
@@ -60,22 +63,27 @@ Designing the poster
 
 @cache
 def system_prompt(type: str) -> str:
-    known, lines = catalog(type), []
+    known, lines, lists = catalog(type), [], {}  # long lists of values are written once, under a name
     for name, spec in known.components.items():
         lines.append(f"\n{name}{' (root only)' if spec.get('rootOnly') else ''}{' (can have children)' if spec.get('container') else ''}: {spec['description']}")
         for key, p in spec["props"].items():
             choices = known.choices(p)
             if p["type"] == "icon":
                 allowed = "an icon name"
+            elif p["type"] in ("color", "font"):
+                lists[f"{p['type']}s"] = known.choices({"type": p["type"]})
+                allowed = f"one of the {p['type']}s" + (" | none" if p.get("none") else "")
             elif choices:
                 allowed = " | ".join(choices)
             else:
-                allowed = {"bool": "true | false", "int": f"{p.get('min')} to {p.get('max')}", "path": "SVG path data", "asset": "an uploaded picture", "url": "https address"}.get(p["type"], "text")
+                allowed = {"bool": "true | false", "int": f"{p.get('min')} to {p.get('max')}", "path": "SVG path data", "asset": "an uploaded picture", "hex": "a color such as #1a7f5a, or empty for the theme's own", "url": "https address"}.get(p["type"], "text")
+            allowed += " (root node only)" if p.get("root") else ""
             lines.append(f"  {key}: {allowed} (default {p['default']!r})" if p["type"] != "bool" else f"  {key}: {allowed} (default {str(p['default']).lower()})")
-    icons = known.choices({"type": "icon"})
-    themes = "\n".join(f"  {k}: " + ", ".join(f"{c} {v}" for c, v in t["colors"].items()) for k, t in known.themes.items())
+    lists["icon names"] = known.choices({"type": "icon"})
+    names = "\n".join(f"{name.capitalize()}: {', '.join(values)}" for name, values in lists.items())
+    themes = "\n".join(f"  {k}: " + (t["mood"] if type == "ui" else ", ".join(f"{c} {v}" for c, v in t["colors"].items())) for k, t in known.themes.items())
     guide = UI if type == "ui" else POSTER
-    return f"{COMMON}{guide}\nComponents\n{''.join(chr(10) + x for x in lines)}\n\nIcon names: {', '.join(icons)}\n\nThemes, with their colors\n{themes}\n"
+    return f"{COMMON}{guide}\nComponents\n{''.join(chr(10) + x for x in lines)}\n\n{names}\n\nThemes\n{themes}\n"
 
 
 def outline(doc: Document) -> str:

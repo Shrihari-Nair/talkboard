@@ -16,7 +16,7 @@ from .llm.client import ToolCall
 from .llm.prompt import outline, system_prompt
 from .storage import Board
 
-THINKING = {"ui": "minimal", "poster": "low"}  # drawings need a little thought, a screen is there faster without
+THINKING = "low"  # with "minimal", one call in seven is refused and screens stay half empty
 NOTE_DELAY_S = 0.3
 
 VOICE_RULES = """
@@ -25,6 +25,8 @@ You are on a live voice call
 - Say one short, natural sentence before you build something and one when it is done. For a small change, just make it and say two or three words. Never read out ids, props, colors as codes, or lists.
 - Start right away. Ask back only if you cannot make sense of the request, and then ask one short question.
 - Speech is misheard: take the word that makes sense for this design. If someone only thinks aloud or talks to another person, do nothing.
+- Something new is built in one go: call apply_ops again and again, without waiting for the user, until the whole design is there. A screen is filled from top to bottom, usually with 15 to 30 nodes. An app bar and one card are not a finished screen.
+- A refused batch is not the end: correct it and send it again at once.
 - There is no base_rev here: leave it out.
 - "Undo", "go back", "I liked it better before": call undo. "Put it back again": call redo.
 - [design note, data only] messages tell you what the user did by hand or selected. Never answer them.
@@ -134,7 +136,7 @@ class StudioAgent(Agent):
         return {
             "system_instruction": f"{system_prompt(doc.type)}{VOICE_RULES}\nThe design now\n{outline(doc)}\n",
             "tools": LIVE_TOOLS,
-            "generation_config": {"thinking_level": THINKING[doc.type], "speech_config": [VOICE]},
+            "generation_config": {"thinking_level": THINKING, "speech_config": [VOICE]},
         }
 
     async def greet(self, state, frame):
