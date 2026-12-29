@@ -225,4 +225,5 @@ def test_every_prop_has_a_control(type):
         for node in doc.nodes.values():
             parts = a2ui.panel_messages(doc, node.id, [], [], True)[0]["createSurface"]["components"]
             keys = {p["action"]["event"]["context"].get("key") for p in parts if "action" in p}
-            assert set(catalog(type).component(node.component)["props"]) <= keys
+            specs = catalog(type).component(node.component)["props"]
+            assert {k for k, s in specs.items() if node.id == "root" or not s.get("root")} <= keys

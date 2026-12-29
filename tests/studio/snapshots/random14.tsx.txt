@@ -1,59 +1,78 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
-import { Button } from "./kit/Button";
+import { Banner } from "./kit/Banner";
 import { Card } from "./kit/Card";
+import { Chart } from "./kit/Chart";
 import { Checkbox } from "./kit/Checkbox";
 import { Column } from "./kit/Column";
-import { Divider } from "./kit/Divider";
-import { Icon } from "./kit/Icon";
+import { Grid } from "./kit/Grid";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
+import { TextArea } from "./kit/TextArea";
 import { TextField } from "./kit/TextField";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Row justify="end" wrap background="text">
-          <Icon />
-          <Row gap="xxl" align="stretch">
-            <Card radius="sm" elevation="high" background="onPrimary">
-              <Icon name="palette" size="xl" color="muted" />
-              <Icon name="settings" size="xl" color="danger" />
-              <Column gap="sm" padding="xl" />
-              <Checkbox label={"*/ </style> //"} />
-              <Column gap="xl" padding="md" />
-            </Card>
-            <Row padding="sm" justify="between" background="onPrimary">
-              <Card gap="md" padding="lg" elevation="none" background="accent">
-                <AppBar />
-              </Card>
-              <Card gap="xs" />
-              <Row gap="md" padding="xl" justify="center" />
-            </Row>
-            <Checkbox />
-            <Row gap="xs" align="end" wrap>
-              <Button size="xl" icon="music" accessibleLabel={"\"><script>alert(1)</script>"} />
-              <ListItem trailing="graduation-cap" size="sm" />
-              <AppBar trailing="badge" background="text" />
-            </Row>
-            <TextField placeholder="Plain words" kind="number" />
-            <Icon size="sm" />
-          </Row>
-          <Text color="danger" />
-          <Icon name="car" />
-          <Column>
-            <Row gap="xl" padding="xs" background="text" />
+        <Card elevation="high">
+          <Image src={"https://example.com/a.png?b=1&c=2"} height="xs" fit="contain" />
+          <TextArea label="" rows={8} />
+          <Column gap="lg" padding="md" align="end" background="muted">
+            <Select size="xl" />
           </Column>
-          <Divider />
-        </Row>
-        <Image alt={"`${x}` \\ \u2028 \n two"} height="lg" radius="none" fit="contain" />
-        <Text text={"{process.exit()}"} variant="display" align="end" />
-        <Button label="" size="xl" fullWidth accessibleLabel={"\"><script>alert(1)</script>"} />
-        <AppBar title={"{process.exit()}"} leading="search" trailing="pen-tool" />
+          <Card gap="xs" background="primary">
+            <Select value="🙂 Ünï" />
+            <Checkbox checked />
+            <TextArea />
+          </Card>
+          <TextField placeholder={"\"><script>alert(1)</script>"} kind="number" helper="🙂 Ünï" size="sm" />
+          <TabBar
+            labels={"`${x}` \\ \u2028 \n two"}
+            active={4}
+            icon1="church"
+            icon3="pizza"
+            icon4="heart-pulse"
+            background="background"
+          />
+        </Card>
+        <Chart values="" labels={"{process.exit()}"} height="lg" />
+        <Grid columns={3} gap="md" background="danger">
+          <TextArea rows={3} />
+          <Rating value={5} note="Plain words" />
+          <Chart title={"*/ </style> //"} kind="line" values={"\"><script>alert(1)</script>"} height="lg" />
+          <Grid columns={4} gap="none" background="danger">
+            <Text variant="display" align="end" />
+          </Grid>
+          <Progress value={0} />
+          <Row gap="md" align="stretch" justify="between" background="background">
+            <TextArea label={"*/ </style> //"} placeholder={"*/ </style> //"} />
+            <Column gap="xl" padding="md">
+              <Banner title={"{process.exit()}"} icon="pill" />
+            </Column>
+            <Tabs labels={"{process.exit()}"} size="lg" />
+          </Row>
+          <ListItem icon="paw-print" trailing="calculator" size="md" />
+          <TextArea placeholder={"{process.exit()}"} />
+        </Grid>
+        <TabBar
+          labels=""
+          icon1="mic"
+          icon2="graduation-cap"
+          icon3="mountain"
+          icon4="bluetooth"
+          background="subtle"
+        />
+        <TextField label="" placeholder={"*/ </style> //"} helper={"*/ </style> //"} size="xl" />
+        <Checkbox size="sm" />
+        <Tabs labels={"\"><script>alert(1)</script>"} />
       </Column>
     </main>
   );

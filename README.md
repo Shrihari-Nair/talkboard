@@ -30,6 +30,8 @@ A whiteboard you talk to. Gemini Live draws, changes things and walks you throug
 Click **Talk** and say what you need, or type it. You can also start from a template or an empty sheet. The design builds up step by step while the assistant works, and you can keep editing meanwhile: if you both change the same thing, your version stays.
 
 - **Talk and type in the same call.** Select a part and say "Make this bigger", or type it. What you say and what Gemini answers also appear in the chat. You can mute the microphone, turn off Gemini's voice, or interrupt it.
+- **Many looks.** Screens have 22 themes, each with its own colors, fonts and corners, and 28 components, from tab bars and charts to chat bubbles. Posters have 24 themes, 21 fonts and 10 formats, from print to story and banner.
+- **Your brand color.** Pick it in the panel or just say it. Text and buttons stay readable on it.
 - **Edit everything by hand.** Drag parts around, change any setting in the panel, or use the keyboard. On a poster you can also draw freehand.
 - **One undo per request.** Undo takes back everything the assistant did for one request, spoken or typed.
 - **Built-in checks.** Talkboard points out text that is hard to read, small buttons, missing labels, overlapping text and more. Many problems have a one-click fix.

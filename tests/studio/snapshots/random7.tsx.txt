@@ -1,60 +1,63 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
-import { Button } from "./kit/Button";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Card } from "./kit/Card";
+import { Chart } from "./kit/Chart";
 import { Checkbox } from "./kit/Checkbox";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
-import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
+import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
 import { Text } from "./kit/Text";
-import { TextField } from "./kit/TextField";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Image alt={"\"><script>alert(1)</script>"} height="sm" radius="none" />
-        <Column>
-          <Checkbox label={"*/ </style> //"} size="xl" />
-          <Text text={"`${x}` \\ \u2028 \n two"} color="danger" align="center" />
-          <TextField label="🙂 Ünï" placeholder="Plain words" />
-          <Image radius="none" />
-          <Divider color="onPrimary" />
-          <Button
-            label=""
-            variant="secondary"
-            size="xl"
-            icon="plane"
-            fullWidth
-            accessibleLabel={"*/ </style> //"}
-          />
-          <Divider spacing="sm" />
-          <TextField label="🙂 Ünï" kind="email" size="lg" />
-          <Checkbox label={"{process.exit()}"} checked />
-          <Button label={"`${x}` \\ \u2028 \n two"} variant="outline" icon="dumbbell" fullWidth />
-          <Card elevation="high">
-            <TextField label={"`${x}` \\ \u2028 \n two"} placeholder={"a & b &amp; 'c'"} />
-            <Card gap="xl" padding="xxl">
-              <Card gap="xs" padding="lg" background="danger" />
-            </Card>
-          </Card>
-          <AppBar background="muted" />
-          <Image radius="sm" />
-          <Button size="lg" icon="user" fullWidth accessibleLabel={"\"><script>alert(1)</script>"} />
-          <ListItem title={"{process.exit()}"} icon="cloud" />
-          <ListItem subtitle={"`${x}` \\ \u2028 \n two"} icon="shapes" trailing="heart" size="md" />
-        </Column>
-        <Checkbox checked />
-        <Text text={"{process.exit()}"} />
-        <Checkbox checked />
-        <Divider spacing="lg" />
-        <Text color="muted" align="end" />
-        <AppBar title={"`${x}` \\ \u2028 \n two"} leading="pen-tool" trailing="chart-line" />
-        <Text text={"`${x}` \\ \u2028 \n two"} variant="heading" />
-        <Button fullWidth accessibleLabel={"*/ </style> //"} />
-        <AppBar title={"a & b &amp; 'c'"} leading="users" trailing="chevron-down" background="border" />
+        <Icon size="sm" color="border" />
+        <ListItem icon="headphones" trailing="share-2" size="xl" />
+        <Progress />
+        <TextArea placeholder={"a & b &amp; 'c'"} />
+        <Badge text={"{process.exit()}"} />
+        <Card radius="full">
+          <Message side="me" time="Plain words" />
+          <Image src={"https://example.com/a.png?b=1&c=2"} alt={"a & b &amp; 'c'"} />
+          <Image alt={"*/ </style> //"} radius="lg" />
+          <Icon />
+          <Grid padding="xl" background="success">
+            <Checkbox size="xl" />
+            <Avatar src={"https://example.com/a.png?b=1&c=2"} size="xl" />
+            <Message side="me" time={"*/ </style> //"} />
+            <ListItem subtitle={"`${x}` \\ \u2028 \n two"} />
+            <Chip />
+            <Grid padding="lg" />
+          </Grid>
+          <ListItem title="Plain words" subtitle={"{process.exit()}"} icon="file-text" size="md" />
+          <Text align="center" />
+          <Banner title="🙂 Ünï" tone="danger" icon="flame" />
+          <Select label={"a & b &amp; 'c'"} size="lg" />
+          <Select label={"{process.exit()}"} value="Plain words" />
+          <Message text={"{process.exit()}"} side="me" />
+          <Rating value={2} />
+          <Chart title={"*/ </style> //"} values="Plain words" labels={"\"><script>alert(1)</script>"} />
+          <Message text="🙂 Ünï" side="me" />
+        </Card>
+        <Switch />
+        <Slider label={"*/ </style> //"} note={"*/ </style> //"} size="sm" />
+        <Progress kind="ring" />
+        <Stat label="🙂 Ünï" />
       </Column>
     </main>
   );

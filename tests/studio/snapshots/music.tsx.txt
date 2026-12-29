@@ -1,0 +1,35 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Button } from "./kit/Button";
+import { Column } from "./kit/Column";
+import { Image } from "./kit/Image";
+import { Row } from "./kit/Row";
+import { Slider } from "./kit/Slider";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Now playing" leading="chevron-down" trailing="ellipsis" />
+        <Column gap="lg" padding="lg">
+          <Image alt="Album cover of Night Swim" height="xl" radius="lg" />
+          <Row justify="between">
+            <Column gap="none">
+              <Text text="Night swim" variant="title" />
+              <Text text="Paper Lanterns" color="muted" />
+            </Column>
+            <Button label="" variant="ghost" icon="heart" accessibleLabel="Like this song" />
+          </Row>
+          <Slider label="1:24" value={38} note="3:41" />
+          <Row justify="center">
+            <Button label="" variant="secondary" icon="skip-back" accessibleLabel="Previous song" />
+            <Button label="" size="lg" icon="play" accessibleLabel="Play" />
+            <Button label="" variant="secondary" icon="skip-forward" accessibleLabel="Next song" />
+          </Row>
+        </Column>
+      </Column>
+    </main>
+  );
+}

@@ -1,60 +1,68 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
-import { Card } from "./kit/Card";
-import { Checkbox } from "./kit/Checkbox";
+import { Chart } from "./kit/Chart";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
 import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
 import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
-import { Row } from "./kit/Row";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
-import { TextField } from "./kit/TextField";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
         <Text text={"`${x}` \\ \u2028 \n two"} />
-        <Card gap="xxl" padding="sm" radius="sm">
-          <Text text={"a & b &amp; 'c'"} variant="caption" align="center" />
-          <Button variant="secondary" fullWidth />
-          <Row gap="xl" align="stretch" wrap>
-            <Card padding="sm">
-              <Icon name="log-out" size="sm" color="border" />
-            </Card>
-            <TextField label={"\"><script>alert(1)</script>"} placeholder="🙂 Ünï" kind="search" />
-          </Row>
-          <ListItem title={"*/ </style> //"} icon="headphones" trailing="frame" size="md" />
-          <Image radius="full" />
-          <Icon color="danger" />
-          <Icon size="sm" color="subtle" />
-          <AppBar />
-        </Card>
-        <Text variant="heading" />
-        <ListItem title={"{process.exit()}"} />
-        <Card>
-          <AppBar leading="chevron-right" trailing="phone" />
-        </Card>
-        <Divider spacing="xxl" />
-        <Row gap="lg" justify="between">
-          <Column padding="xxl" justify="between" background="primary">
-            <Row gap="none" align="end">
-              <Icon name="message-circle" color="background" />
-            </Row>
-            <Card elevation="none" background="onPrimary" />
-            <Column padding="xs" justify="end" background="text" />
-          </Column>
-          <Text text={"*/ </style> //"} variant="heading" color="accent" align="end" />
-          <Checkbox label="🙂 Ünï" size="lg" />
-        </Row>
-        <Image height="lg" />
-        <Card background="accent">
-          <Image src={"https://example.com/a.png?b=1&c=2"} />
-        </Card>
-        <Text text="Plain words" />
+        <Divider spacing="xxl" color="onPrimary" />
+        <Badge text={"\"><script>alert(1)</script>"} />
+        <Rating />
+        <Progress label={"*/ </style> //"} />
+        <ListItem subtitle={"*/ </style> //"} />
+        <ListItem />
+        <Banner text={"`${x}` \\ \u2028 \n two"} tone="neutral" />
+        <ListItem title="" subtitle={"`${x}` \\ \u2028 \n two"} />
+        <Chip label={"{process.exit()}"} icon="menu" />
+        <Tabs labels="Plain words" variant="underline" />
+        <Stat value="🙂 Ünï" />
+        <Slider label={"\"><script>alert(1)</script>"} size="lg" />
+        <Image src={"https://example.com/a.png?b=1&c=2"} fit="contain" />
+        <Banner icon="wrench" />
+        <Badge text="" />
+        <Button
+          label={"\"><script>alert(1)</script>"}
+          variant="outline"
+          size="xl"
+          icon="external-link"
+          fullWidth
+        />
+        <Slider label={"*/ </style> //"} />
+        <Stat label="" value="🙂 Ünï" change="🙂 Ünï" />
+        <Stat label={"\"><script>alert(1)</script>"} change="Plain words" trend="flat" />
+        <Icon name="code" color="background" />
+        <ListItem trailing="fish" />
+        <Banner tone="accent" />
+        <Chart title={"`${x}` \\ \u2028 \n two"} labels={"\"><script>alert(1)</script>"} />
+        <Grid columns={3} background="success">
+          <Select label="🙂 Ünï" size="lg" />
+          <Grid gap="none" padding="xl" background="background">
+            <Avatar name={"`${x}` \\ \u2028 \n two"} src={"https://example.com/a.png?b=1&c=2"} size="sm" />
+          </Grid>
+          <Chart kind="area" labels={"{process.exit()}"} height="xl" />
+        </Grid>
+        <Switch note="Plain words" size="sm" />
       </Column>
     </main>
   );

@@ -1,58 +1,59 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
-import { Checkbox } from "./kit/Checkbox";
+import { Card } from "./kit/Card";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
-import { Divider } from "./kit/Divider";
-import { Icon } from "./kit/Icon";
-import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
-import { Row } from "./kit/Row";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Switch } from "./kit/Switch";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
+import { TextArea } from "./kit/TextArea";
 import { TextField } from "./kit/TextField";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Column gap="sm" background="border">
-          <Checkbox label={"`${x}` \\ \u2028 \n two"} />
-          <TextField size="lg" />
-          <Icon color="muted" />
-          <ListItem icon="columns" />
-          <Button />
-          <AppBar title={"\"><script>alert(1)</script>"} leading="square-check" />
-          <Button variant="outline" icon="bell" />
-          <AppBar title="Plain words" leading="check" />
-          <AppBar title={"\"><script>alert(1)</script>"} leading="shopping-bag" trailing="arrow-right" />
-          <Row background="onPrimary">
-            <Image src={"https://example.com/a.png?b=1&c=2"} height="xl" />
-          </Row>
+        <Rating note={"{process.exit()}"} />
+        <Progress label="" value={27} />
+        <Badge />
+        <TextField size="lg" />
+        <Badge />
+        <Tabs labels="🙂 Ünï" active={5} />
+        <Banner />
+        <ListItem icon="ship" size="md" />
+        <Text align="center" />
+        <ListItem trailing="archive" />
+        <Select label="Plain words" value={"*/ </style> //"} />
+        <Button label={"{process.exit()}"} size="sm" accessibleLabel={"\"><script>alert(1)</script>"} />
+        <TextArea label={"{process.exit()}"} rows={6} />
+        <Progress label={"\"><script>alert(1)</script>"} value={91} />
+        <ListItem title={"a & b &amp; 'c'"} icon="message-circle" trailing="check" size="md" />
+        <Slider label={"\"><script>alert(1)</script>"} value={5} size="sm" />
+        <ListItem trailing="joystick" size="xl" />
+        <Text />
+        <Switch on={false} />
+        <Message side="me" time={"*/ </style> //"} />
+        <Chip selected icon="badge" size="xl" />
+        <Button icon="sunset" fullWidth accessibleLabel="🙂 Ünï" />
+        <Switch label={"\"><script>alert(1)</script>"} note={"*/ </style> //"} />
+        <Card gap="xs" radius="none" background="onPrimary">
+          <Switch note={"{process.exit()}"} size="lg" />
           <Column align="start" background="danger" />
-          <Button label={"{process.exit()}"} size="sm" icon="chart-line" accessibleLabel="Plain words" />
-          <Column justify="end" />
-        </Column>
-        <Icon />
-        <AppBar title="🙂 Ünï" leading="circle-help" />
-        <Button accessibleLabel="Plain words" />
-        <Text text={"*/ </style> //"} variant="title" color="accent" />
-        <Image height="sm" radius="none" />
-        <TextField
-          label=""
-          placeholder={"a & b &amp; 'c'"}
-          helper={"\"><script>alert(1)</script>"}
-          size="lg"
-        />
-        <AppBar leading="plus" trailing="arrow-left" background="surface" />
-        <Divider spacing="xl" color="danger" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} alt={"\"><script>alert(1)</script>"} />
-        <TextField label="🙂 Ünï" placeholder={"*/ </style> //"} />
-        <Text text={"`${x}` \\ \u2028 \n two"} />
-        <Text variant="display" />
-        <Button label={"*/ </style> //"} variant="secondary" icon="circle-help" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} alt={"{process.exit()}"} height="lg" />
-        <Icon name="chart-line" />
+        </Card>
+        <TabBar icon1="snowflake" icon2="check" icon4="flower-2" />
+        <Banner title={"{process.exit()}"} text={"\"><script>alert(1)</script>"} icon="dice-5" />
+        <Card elevation="none" />
+        <Select />
       </Column>
     </main>
   );

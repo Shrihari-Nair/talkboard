@@ -1,0 +1,49 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Button } from "./kit/Button";
+import { Column } from "./kit/Column";
+import { Grid } from "./kit/Grid";
+import { Image } from "./kit/Image";
+import { Row } from "./kit/Row";
+import { Stat } from "./kit/Stat";
+import { Tabs } from "./kit/Tabs";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Profile" leading="arrow-left" trailing="settings" />
+        <Column gap="lg" padding="lg">
+          <Column gap="sm" align="center">
+            <Avatar name="Noor Haddad" size="xl" />
+            <Text text="Noor Haddad" variant="title" align="center" />
+            <Text
+              text="Photographs old theatres and the people who keep them open."
+              color="muted"
+              align="center"
+            />
+            <Badge text="Member since 2019" tone="neutral" icon="star" />
+          </Column>
+          <Grid columns={3}>
+            <Stat label="Photos" value="284" />
+            <Stat label="Followers" value="12k" />
+            <Stat label="Prints" value="57" />
+          </Grid>
+          <Row>
+            <Button label="Follow" fullWidth />
+            <Button label="Message" variant="outline" fullWidth />
+          </Row>
+          <Tabs labels="Work, Prints, About" variant="underline" />
+          <Grid>
+            <Image alt="Red velvet seats" height="sm" />
+            <Image alt="A stage door at night" height="sm" />
+          </Grid>
+        </Column>
+      </Column>
+    </main>
+  );
+}

@@ -1,0 +1,56 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Card } from "./kit/Card";
+import { Chart } from "./kit/Chart";
+import { Column } from "./kit/Column";
+import { Grid } from "./kit/Grid";
+import { ListItem } from "./kit/ListItem";
+import { Progress } from "./kit/Progress";
+import { Stat } from "./kit/Stat";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Studio sales" leading="menu" trailing="bell" />
+        <Column padding="md">
+          <Tabs active={2} />
+          <Grid>
+            <Card>
+              <Stat label="Income" change="8% more" />
+            </Card>
+            <Card>
+              <Stat label="Orders" value="318" change="3% fewer" trend="down" />
+            </Card>
+          </Grid>
+          <Card>
+            <Chart
+              title="Income by day"
+              values="14, 18, 12, 21, 26, 34, 29"
+              labels="Mo, Tu, We, Th, Fr, Sa, Su"
+            />
+          </Card>
+          <Card>
+            <Progress label="Goal for March" value={72} />
+          </Card>
+          <Card gap="none">
+            <Text text="Latest orders" variant="heading" />
+            <ListItem title="Ines Prado" subtitle="Two linen lamps, €164" icon="package" />
+            <ListItem title="Tom Barre" subtitle="Oak stool, €89" icon="package" />
+          </Card>
+        </Column>
+        <TabBar
+          labels="Sales, Orders, Items, Team"
+          icon1="trending-up"
+          icon2="package"
+          icon3="tag"
+          icon4="users"
+        />
+      </Column>
+    </main>
+  );
+}

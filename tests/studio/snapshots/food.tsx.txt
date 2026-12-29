@@ -1,0 +1,55 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { Avatar } from "./kit/Avatar";
+import { Banner } from "./kit/Banner";
+import { Card } from "./kit/Card";
+import { Chip } from "./kit/Chip";
+import { Column } from "./kit/Column";
+import { Grid } from "./kit/Grid";
+import { Image } from "./kit/Image";
+import { Rating } from "./kit/Rating";
+import { Row } from "./kit/Row";
+import { TabBar } from "./kit/TabBar";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <Column padding="md">
+          <Row justify="between">
+            <Column gap="none">
+              <Text text="Deliver to Elm Street 4" variant="caption" color="muted" />
+              <Text text="Hungry, Mina?" variant="title" />
+            </Column>
+            <Avatar name="Mina Okafor" />
+          </Row>
+          <TextField label="Search" placeholder="Dishes or kitchens" kind="search" />
+          <Row wrap>
+            <Chip label="All" selected />
+            <Chip label="Bowls" icon="soup" />
+            <Chip label="Pizza" icon="pizza" />
+          </Row>
+          <Banner title="Free delivery until 14:00" text="On every order over €15." icon="bike" />
+          <Text text="Close to you" variant="heading" />
+          <Grid>
+            <Card gap="xs" padding="sm">
+              <Image alt="Miso ramen" height="xs" radius="sm" />
+              <Text text="Miso ramen" variant="heading" />
+              <Text text="Noriko, 20 min" variant="caption" color="muted" />
+              <Rating value={5} note="€11" />
+            </Card>
+            <Card gap="xs" padding="sm">
+              <Image alt="Green curry" height="xs" radius="sm" />
+              <Text text="Green curry" variant="heading" />
+              <Text text="Baan Thai, 25 min" variant="caption" color="muted" />
+              <Rating note="€12" />
+            </Card>
+          </Grid>
+        </Column>
+        <TabBar labels="Home, Search, Orders, Profile" icon3="shopping-bag" />
+      </Column>
+    </main>
+  );
+}

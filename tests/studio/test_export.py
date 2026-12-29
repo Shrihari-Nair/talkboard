@@ -24,7 +24,7 @@ def test_same_document_gives_the_same_files_and_matches_the_snapshots():
         assert saved.read_text("utf-8") == tsx, name
 
 
-def test_twenty_samples_compile_under_strict():
+def test_samples_compile_under_strict():
     if not (STUDIO / "node_modules").exists():
         pytest.skip("run npm ci in frontend/studio first")
     out = STUDIO / "node_modules" / ".export-check"  # inside node_modules, so that react is found
@@ -35,7 +35,7 @@ def test_twenty_samples_compile_under_strict():
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_text(text, "utf-8")
     (out / "tsconfig.json").write_text(CONFIG)
-    assert len(UI) == 20
+    assert len(UI) >= 20
     done = subprocess.run([STUDIO / "node_modules/.bin/tsc", "-p", out], capture_output=True, text=True)
     assert done.returncode == 0, done.stdout[:3000]
 

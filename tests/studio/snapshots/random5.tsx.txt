@@ -1,15 +1,24 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
 import { Card } from "./kit/Card";
-import { Checkbox } from "./kit/Checkbox";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
-import { Divider } from "./kit/Divider";
-import { Icon } from "./kit/Icon";
+import { Grid } from "./kit/Grid";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
+import { TabBar } from "./kit/TabBar";
 import { Text } from "./kit/Text";
 import { TextField } from "./kit/TextField";
 
@@ -17,42 +26,40 @@ export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Checkbox label="🙂 Ünï" />
-        <Button icon="graduation-cap" accessibleLabel={"{process.exit()}"} />
-        <Column padding="xs" background="background">
-          <Card background="accent">
-            <Card padding="sm" radius="full">
-              <Button label={"\"><script>alert(1)</script>"} variant="danger" icon="credit-card" />
-              <Checkbox size="sm" />
-              <Card radius="sm" background="muted" />
+        <Select label="🙂 Ünï" />
+        <Progress label={"a & b &amp; 'c'"} />
+        <ListItem title={"a & b &amp; 'c'"} subtitle={"{process.exit()}"} trailing="file" size="md" />
+        <AppBar leading="move-right" />
+        <TabBar icon1="ellipsis" icon2="thumbs-down" icon5="thumbs-up" />
+        <Image src={"https://example.com/a.png?b=1&c=2"} alt={"`${x}` \\ \u2028 \n two"} radius="full" />
+        <Grid columns={3} padding="md">
+          <Text variant="heading" align="center" />
+          <Card>
+            <Stat label="🙂 Ünï" change={"{process.exit()}"} trend="flat" />
+            <ListItem subtitle={"{process.exit()}"} icon="store" trailing="filter" />
+            <Card gap="lg" background="muted">
+              <TextField placeholder="Plain words" kind="password" />
+              <Image />
             </Card>
-            <Text variant="heading" align="center" />
-            <Icon size="lg" />
-            <Card gap="xl" elevation="none">
-              <Card padding="xxl" radius="lg" elevation="none" />
-            </Card>
-            <Text text="" color="onPrimary" />
+            <Button size="lg" />
+            <Rating />
+            <Switch label="" />
+            <AppBar title={"`${x}` \\ \u2028 \n two"} leading="key" trailing="key-round" background="text" />
           </Card>
-          <Icon size="sm" />
-          <ListItem title={"\"><script>alert(1)</script>"} size="md" />
-          <Card gap="xs" radius="lg">
-            <Icon color="muted" />
-            <Image src={"https://example.com/a.png?b=1&c=2"} alt="🙂 Ünï" height="lg" />
-            <ListItem title={"\"><script>alert(1)</script>"} icon="share-2" trailing="smile" />
-            <Image src={"https://example.com/a.png?b=1&c=2"} />
-          </Card>
-          <Card gap="xs" padding="xs" radius="full" background="success" />
-        </Column>
-        <Checkbox checked />
-        <AppBar leading="lock" trailing="map-pin" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} height="lg" radius="lg" />
-        <Row justify="end" background="text">
-          <Divider spacing="sm" />
-          <Icon name="panel-top" />
+          <Chip label="Plain words" selected />
+          <Message side="me" time={"*/ </style> //"} />
+          <Banner text={"`${x}` \\ \u2028 \n two"} icon="volume-x" />
+        </Grid>
+        <Avatar src={"https://example.com/a.png?b=1&c=2"} />
+        <Row gap="lg" padding="sm" align="stretch" background="subtle">
+          <Rating value={1} note={"`${x}` \\ \u2028 \n two"} />
+          <Text />
+          <ListItem trailing="salad" />
+          <Image radius="full" />
         </Row>
-        <Checkbox />
-        <Divider color="text" />
-        <TextField label="Plain words" kind="password" helper={"*/ </style> //"} />
+        <Slider value={100} note={"`${x}` \\ \u2028 \n two"} />
+        <Avatar src={"https://example.com/a.png?b=1&c=2"} size="lg" />
+        <ListItem title="" />
       </Column>
     </main>
   );

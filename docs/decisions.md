@@ -30,6 +30,15 @@ Where the screen and poster boards differ from [the spec](../documentation.md), 
 - **Edits are not shown before the server answers.** The server is on the same computer, so there is no wait to hide, and nothing to roll back.
 - **The poster board uses A2UI for its panel only.** The poster itself is SVG made by the server, because the same code then makes the picture on the board and the exported file.
 
+## Looks
+
+- **A theme is a whole look**: colors, fonts and corners. Choosing one is enough to make an app look like itself.
+- **Brand color, font and corners are settings of the root.** They replace that part of the theme, are saved with the design like any other setting, and are refused on any other component.
+- **A brand color is used as it is** on buttons, with black or white text. Where it is used for text, it is made darker or lighter until it can be read.
+- **Themes are tested for contrast.** The first two screen themes and the first eight poster themes are older than this rule and were left alone, so that saved designs do not change.
+- **Fonts for screens are not in `catalog/fonts.json`.** That file holds letter widths, which only posters need.
+- **Refusals name close matches only.** With more than 300 icons, listing all of them confused the model.
+
 ## Posters
 
 - **A grid of 24 by 24 cells** holds in every format, so a design survives a change from print to square.
@@ -44,7 +53,7 @@ Where the screen and poster boards differ from [the spec](../documentation.md), 
 ## Voice
 
 - **The live model edits the design itself**, with the same operations as the chat. It does not pass requests on to a second model: small edits are quicker that way, and screens and posters came out well enough in trial calls.
-- **Screens use minimal thinking, posters low.** With minimal thinking, a screen was fine but a poster's drawing was poor.
+- **Calls use low thinking.** With minimal thinking a poster's drawing was poor. For screens it was enough until the catalog grew: then about one change in seven was refused and screens stayed half empty. With low thinking none of 55 changes was refused, and the first change came one or two seconds later.
 - **The server fills in `base_rev`**, as the revision Gemini was last told about. Gemini hears about edits by hand within a moment.
 - **One assistant at a time.** During a call, typed messages go into the call. A call that is opened in a second window ends the first.
 - **Something said while Gemini is building starts a new undo step**, so one undo does not take back both requests.

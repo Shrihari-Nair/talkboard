@@ -1,0 +1,29 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { Badge } from "./kit/Badge";
+import { Button } from "./kit/Button";
+import { Column } from "./kit/Column";
+import { Image } from "./kit/Image";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="lg" padding="lg" justify="between" background="background">
+        <Image alt="A runner on a beach at sunrise" height="lg" radius="lg" />
+        <Column gap="sm">
+          <Badge text="Ten minutes a day" tone="accent" icon="timer" />
+          <Text text="Move a little, every day" variant="display" />
+          <Text
+            text="Short workouts that fit between two meetings. No equipment, no excuses."
+            color="muted"
+          />
+        </Column>
+        <Column gap="sm">
+          <Button label="Get started" size="lg" fullWidth />
+          <Button label="I already have an account" variant="ghost" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

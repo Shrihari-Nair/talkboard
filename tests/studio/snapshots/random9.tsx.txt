@@ -1,14 +1,24 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
 import { Card } from "./kit/Card";
 import { Checkbox } from "./kit/Checkbox";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
 import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
 import { Icon } from "./kit/Icon";
 import { ListItem } from "./kit/ListItem";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
+import { TabBar } from "./kit/TabBar";
 import { Text } from "./kit/Text";
 import { TextField } from "./kit/TextField";
 
@@ -16,53 +26,39 @@ export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Button variant="secondary" icon="smile" accessibleLabel={"\"><script>alert(1)</script>"} />
-        <Card padding="xl" radius="sm" elevation="none" background="danger">
-          <Divider spacing="xl" />
-          <Row padding="xxl" align="start">
-            <Text color="onPrimary" />
-            <Column gap="xl" padding="xs" align="start">
-              <Icon size="xl" color="primary" />
-              <Text text={"{process.exit()}"} variant="heading" color="background" align="end" />
-              <Card radius="none" background="danger">
-                <AppBar title="Plain words" trailing="mouse-pointer-click" />
-              </Card>
-              <Card gap="xl" padding="none" radius="none" background="primary">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon="badge"
-                  accessibleLabel={"\"><script>alert(1)</script>"}
-                />
-              </Card>
-              <Icon color="accent" />
-            </Column>
-            <Button label={"a & b &amp; 'c'"} icon="flame" />
-            <Checkbox label={"\"><script>alert(1)</script>"} checked size="sm" />
-            <Card padding="lg" elevation="none">
-              <TextField label={"{process.exit()}"} />
-            </Card>
-            <Icon size="sm" />
-            <Row background="text" />
-          </Row>
-        </Card>
-        <AppBar trailing="search" />
-        <Icon name="chevron-left" size="sm" />
-        <Icon color="surface" />
+        <Banner text={"`${x}` \\ \u2028 \n two"} icon="monitor" />
+        <Select label={"\"><script>alert(1)</script>"} size="xl" />
+        <AppBar title={"\"><script>alert(1)</script>"} leading="smartphone" />
+        <Stat />
+        <Switch label={"*/ </style> //"} />
+        <Text text={"\"><script>alert(1)</script>"} variant="display" align="center" />
+        <Divider spacing="md" />
+        <Select label={"a & b &amp; 'c'"} size="sm" />
+        <Divider color="surface" />
         <TextField placeholder={"*/ </style> //"} size="sm" />
-        <Checkbox />
-        <Checkbox label={"a & b &amp; 'c'"} />
-        <Card padding="xxl" elevation="none" background="subtle">
-          <Icon name="google" />
+        <Text color="onPrimary" />
+        <Card padding="xs" radius="full">
+          <Rating note={"a & b &amp; 'c'"} />
+          <Button variant="success" icon="fish" accessibleLabel={"{process.exit()}"} />
+          <Checkbox label={"*/ </style> //"} />
+          <Row>
+            <Badge text={"*/ </style> //"} />
+            <Stat change="Plain words" trend="flat" />
+            <Avatar name="Plain words" size="sm" />
+          </Row>
+          <Checkbox />
+          <Badge />
         </Card>
-        <Text text="" variant="display" />
-        <TextField
-          label={"{process.exit()}"}
-          placeholder={"a & b &amp; 'c'"}
-          helper="Plain words"
-          size="xl"
-        />
-        <ListItem subtitle={"{process.exit()}"} icon="gift" />
+        <TabBar icon1="chevron-up" icon2="cloud-snow" icon3="archive" icon4="coins" background="background" />
+        <Divider color="onPrimary" />
+        <TabBar icon2="columns" icon3="trending-up" icon4="headphones" />
+        <Chip label="Plain words" icon="circle-help" size="sm" />
+        <Column align="end">
+          <ListItem title="Plain words" subtitle="Plain words" trailing="circle-plus" size="sm" />
+          <Icon name="wallet" size="xl" />
+        </Column>
+        <Card gap="md" />
+        <Grid columns={3} background="success" />
       </Column>
     </main>
   );

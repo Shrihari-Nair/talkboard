@@ -27,7 +27,7 @@ const boxes = new Map([
 // The exporter leaves out props that have their default, so both sides must agree on the defaults.
 test.each(Object.entries(catalog.components))("%s has the defaults of the catalog", (name, spec) => {
   const Kit = KIT[name];
-  const all = Object.fromEntries(Object.entries(spec.props).map(([k, p]) => [k, (p as { default: unknown }).default]));
+  const all = Object.fromEntries(Object.entries(spec.props).filter(([, p]) => !("root" in p)).map(([k, p]) => [k, (p as { default: unknown }).default]));
   if (name === "Icon") delete all.color; // the default is the color of the text around it
   expect(renderToStaticMarkup(<Kit {...all} />)).toBe(renderToStaticMarkup(<Kit />));
 });

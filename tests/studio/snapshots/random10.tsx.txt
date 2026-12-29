@@ -1,7 +1,9 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
-import { Button } from "./kit/Button";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Card } from "./kit/Card";
 import { Checkbox } from "./kit/Checkbox";
 import { Column } from "./kit/Column";
@@ -9,48 +11,53 @@ import { Divider } from "./kit/Divider";
 import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { Switch } from "./kit/Switch";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Checkbox label="Plain words" size="xl" />
-        <ListItem subtitle="Plain words" icon="tag" />
-        <Column gap="xs" align="end" background="surface">
-          <Image alt="Plain words" height="lg" />
-          <Card radius="none" elevation="none">
-            <Row gap="md" align="stretch">
-              <Button variant="ghost" accessibleLabel={"*/ </style> //"} />
-              <Button icon="send" />
-              <Checkbox />
-              <AppBar title={"*/ </style> //"} background="onPrimary" />
-            </Row>
+        <TextArea label="Plain words" rows={9} />
+        <Checkbox checked size="lg" />
+        <Badge icon="gauge" />
+        <Banner title="" tone="neutral" />
+        <Row padding="xs" justify="end" background="danger">
+          <Badge text="🙂 Ünï" icon="inbox" />
+          <Card radius="sm" background="text">
+            <Avatar src={"https://example.com/a.png?b=1&c=2"} />
+            <AppBar title="Plain words" trailing="school" />
+            <Select label={"a & b &amp; 'c'"} />
+            <Message text={"{process.exit()}"} time={"a & b &amp; 'c'"} />
+            <ListItem title={"a & b &amp; 'c'"} subtitle={"{process.exit()}"} trailing="drum" />
+            <Text variant="display" color="danger" align="center" />
+            <TabBar labels={"*/ </style> //"} icon2="cookie" icon3="bookmark" icon5="gem" />
+            <Text text="🙂 Ünï" variant="heading" color="muted" />
+            <Message text="🙂 Ünï" time={"`${x}` \\ \u2028 \n two"} />
           </Card>
-          <Icon name="palette" />
-          <Column gap="none">
-            <Image radius="none" />
-            <Row justify="between">
-              <Text variant="display" color="danger" align="center" />
-            </Row>
-            <Icon color="onPrimary" />
-          </Column>
-          <Text text="Plain words" variant="caption" color="primary" />
-          <Divider spacing="xl" />
-          <Divider color="text" />
-          <Checkbox label="🙂 Ünï" checked />
-          <Card gap="lg" elevation="high" background="text" />
-        </Column>
-        <ListItem title="Plain words" />
-        <Checkbox label={"`${x}` \\ \u2028 \n two"} />
-        <AppBar title="Plain words" leading="text-cursor-input" />
-        <Button label={"`${x}` \\ \u2028 \n two"} size="lg" icon="shopping-cart" accessibleLabel="🙂 Ünï" />
-        <Divider spacing="md" color="text" />
-        <AppBar trailing="wifi" />
-        <Button variant="ghost" icon="share-2" fullWidth accessibleLabel="Plain words" />
-        <Checkbox size="lg" />
-        <Checkbox />
+          <Switch size="lg" />
+          <Badge text={"\"><script>alert(1)</script>"} tone="accent" icon="layout-dashboard" />
+          <Divider spacing="md" />
+          <Divider spacing="md" />
+          <Icon />
+          <Icon color="primary" />
+        </Row>
+        <Tabs labels="Plain words" active={5} />
+        <Divider spacing="sm" />
+        <Tabs active={5} size="lg" />
+        <Tabs variant="underline" />
+        <Avatar name={"`${x}` \\ \u2028 \n two"} size="xl" />
+        <Rating note="🙂 Ünï" />
+        <Image alt={"{process.exit()}"} radius="lg" fit="contain" />
+        <Progress value={85} />
       </Column>
     </main>
   );

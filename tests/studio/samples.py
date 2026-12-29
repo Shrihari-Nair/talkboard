@@ -42,6 +42,8 @@ def value(type, spec, rng):
         return "https://example.com/a.png?b=1&c=2"
     if spec["type"] == "asset":
         return ""
+    if spec["type"] == "hex":
+        return rng.choice(["", "#7a3cff", "#ffe000"])
     return rng.choice([*NASTY, "Plain words"])[: spec["max"]]
 
 
@@ -51,7 +53,7 @@ def random_document(seed, type="ui", size=30):
     names = [n for n, c in known.components.items() if not c.get("rootOnly")]
     for i in range(size):
         name = rng.choice(names)
-        props = {k: value(type, s, rng) for k, s in known.component(name)["props"].items() if rng.random() < 0.5}
+        props = {k: value(type, s, rng) for k, s in known.component(name)["props"].items() if not s.get("root") and rng.random() < 0.5}
         ops.append(add(f"n{i}", name, rng.choice(parents), **props))
         if known.component(name).get("container"):
             parents.append(f"n{i}")

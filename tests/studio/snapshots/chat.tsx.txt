@@ -1,0 +1,34 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Banner } from "./kit/Banner";
+import { Button } from "./kit/Button";
+import { Column } from "./kit/Column";
+import { Message } from "./kit/Message";
+import { Text } from "./kit/Text";
+import { TextField } from "./kit/TextField";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Climbing crew" leading="arrow-left" trailing="phone" background="surface" />
+        <Column gap="sm" padding="md">
+          <Text text="Today" variant="caption" color="muted" align="center" />
+          <Message text="Wall or rocks this Saturday?" time="9:12" />
+          <Message text="Rocks! The forecast is dry until six." side="me" time="9:14" />
+          <Message text="I can take three people in the car." time="9:15" />
+          <Message text="Perfect. I will bring the ropes and coffee." side="me" time="9:17" />
+          <Banner
+            title="Saturday, 8:00"
+            text="Meet at the north car park. Four people are coming."
+            tone="neutral"
+            icon="calendar"
+          />
+          <TextField label="Your message" placeholder="Write something" />
+          <Button label="Send" icon="send" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

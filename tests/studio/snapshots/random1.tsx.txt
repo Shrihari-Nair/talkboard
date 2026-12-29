@@ -1,64 +1,63 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
 import { Card } from "./kit/Card";
-import { Checkbox } from "./kit/Checkbox";
+import { Chart } from "./kit/Chart";
 import { Column } from "./kit/Column";
-import { Icon } from "./kit/Icon";
+import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
-import { TextField } from "./kit/TextField";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Card radius="none" background="text">
-          <Button />
-          <Image src={"https://example.com/a.png?b=1&c=2"} alt="🙂 Ünï" height="sm" />
-          <Row wrap background="primary">
-            <Column justify="between" background="success">
-              <Row padding="lg" align="end" wrap background="onPrimary">
-                <TextField label="🙂 Ünï" helper="🙂 Ünï" />
-              </Row>
-              <Checkbox checked />
-              <AppBar
-                title={"*/ </style> //"}
-                leading="plane"
-                trailing="credit-card"
-                background="background"
-              />
-            </Column>
-          </Row>
-          <Text text={"`${x}` \\ \u2028 \n two"} variant="display" color="onPrimary" />
-          <Row gap="xl" align="stretch" wrap background="success">
-            <Card radius="lg" elevation="none">
-              <Row background="primary" />
-              <Icon />
-            </Card>
-          </Row>
-          <Button icon="frame" />
-          <Text text={"{process.exit()}"} variant="heading" align="center" />
-        </Card>
-        <Row gap="xxl" padding="lg" justify="between">
-          <Image src={"https://example.com/a.png?b=1&c=2"} alt={"\"><script>alert(1)</script>"} radius="sm" />
-          <AppBar trailing="circle-help" background="border" />
-          <ListItem title="" subtitle="🙂 Ünï" icon="users" trailing="cloud" size="md" />
-          <TextField label="Plain words" helper={"\"><script>alert(1)</script>"} />
-        </Row>
-        <Column background="danger">
-          <Button size="sm" icon="upload" fullWidth />
-          <Button label={"*/ </style> //"} variant="secondary" size="lg" icon="pen-tool" />
-          <TextField placeholder={"\"><script>alert(1)</script>"} kind="password" size="xl" />
-          <TextField label={"a & b &amp; 'c'"} placeholder={"a & b &amp; 'c'"} />
+        <Divider />
+        <Text text="Plain words" />
+        <Badge />
+        <Slider note="🙂 Ünï" size="sm" />
+        <Avatar />
+        <Stat label="Plain words" change={"a & b &amp; 'c'"} />
+        <Column gap="lg" align="end" justify="end">
+          <Stat label={"a & b &amp; 'c'"} value="🙂 Ünï" />
+          <Button size="lg" accessibleLabel="🙂 Ünï" />
+          <Rating />
+          <Row align="start" justify="end" wrap />
+          <Image src={"https://example.com/a.png?b=1&c=2"} alt={"`${x}` \\ \u2028 \n two"} fit="contain" />
+          <Message text="" side="me" />
+          <ListItem title={"{process.exit()}"} subtitle="Plain words" icon="sofa" size="xl" />
         </Column>
-        <TextField kind="search" size="xl" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} alt={"\"><script>alert(1)</script>"} height="xl" />
-        <TextField placeholder="🙂 Ünï" />
-        <Row wrap />
+        <Button size="xl" />
+        <Message text={"*/ </style> //"} time="🙂 Ünï" />
+        <Banner text={"`${x}` \\ \u2028 \n two"} icon="joystick" />
+        <Message text={"*/ </style> //"} time={"a & b &amp; 'c'"} />
+        <Text align="end" />
+        <ListItem title="🙂 Ünï" subtitle={"\"><script>alert(1)</script>"} />
+        <Card gap="xl" radius="full" elevation="none" background="text">
+          <Row padding="xl" justify="center">
+            <TextArea label={"\"><script>alert(1)</script>"} />
+            <Progress label="Plain words" value={99} />
+            <Column gap="xxl" padding="sm" align="center" />
+            <Grid gap="xs" padding="lg" background="onPrimary" />
+          </Row>
+          <Tabs active={5} />
+          <Row padding="xs" />
+          <Row padding="lg" justify="center" background="muted" />
+          <Chart title={"*/ </style> //"} height="xl" />
+        </Card>
       </Column>
     </main>
   );

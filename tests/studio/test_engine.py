@@ -115,7 +115,7 @@ def test_conflicts(history):
     (SetProp(node_id="a", key="color", value="#ff0000"), "INVALID_VALUE"),
     (SetProp(node_id="card", key="padding", value="13px"), "INVALID_VALUE"),
     (SetProp(node_id="a", key="onClick", value="alert(1)"), "UNKNOWN_PROP"),
-    (SetTheme(theme="neon"), "UNKNOWN_THEME"),
+    (SetTheme(theme="ocean floor"), "UNKNOWN_THEME"),
 ])  # fmt: skip
 def test_refused(history, op, code):
     assert refused(history, [op], base_rev=1) == code

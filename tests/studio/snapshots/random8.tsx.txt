@@ -1,56 +1,62 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
 import { Card } from "./kit/Card";
 import { Checkbox } from "./kit/Checkbox";
 import { Column } from "./kit/Column";
+import { Divider } from "./kit/Divider";
 import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
-import { Row } from "./kit/Row";
-import { Text } from "./kit/Text";
-import { TextField } from "./kit/TextField";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
+import { Tabs } from "./kit/Tabs";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <AppBar title={"*/ </style> //"} leading="google" trailing="heart" background="muted" />
-        <Icon size="xl" color="danger" />
-        <Icon name="shopping-bag" />
-        <Button icon="plus" accessibleLabel={"\"><script>alert(1)</script>"} />
-        <AppBar leading="shapes" background="surface" />
-        <TextField placeholder={"a & b &amp; 'c'"} kind="search" helper="Plain words" size="lg" />
-        <Card gap="lg" padding="xl">
-          <ListItem title={"`${x}` \\ \u2028 \n two"} trailing="phone" size="sm" />
-          <Checkbox label={"{process.exit()}"} />
-          <TextField label="🙂 Ünï" helper="🙂 Ünï" size="lg" />
-          <TextField label={"*/ </style> //"} placeholder={"a & b &amp; 'c'"} />
+        <Tabs labels={"*/ </style> //"} />
+        <Avatar src={"https://example.com/a.png?b=1&c=2"} size="xl" />
+        <Progress label="Plain words" value={2} />
+        <Message />
+        <Progress label={"*/ </style> //"} value={7} />
+        <Checkbox />
+        <Message side="me" />
+        <Image height="sm" fit="contain" />
+        <Checkbox />
+        <Button label={"{process.exit()}"} accessibleLabel={"\"><script>alert(1)</script>"} />
+        <Icon name="heart" size="xl" />
+        <Switch label={"`${x}` \\ \u2028 \n two"} />
+        <Card gap="xxl" padding="xxl" radius="lg" background="danger">
+          <Badge text={"{process.exit()}"} icon="pizza" />
+          <Select label={"\"><script>alert(1)</script>"} size="sm" />
+          <ListItem title="🙂 Ünï" subtitle="Plain words" icon="move-right" trailing="newspaper" />
+          <Banner title={"a & b &amp; 'c'"} tone="success" />
+          <Card gap="xl" padding="xs" background="muted">
+            <Slider label={"\"><script>alert(1)</script>"} />
+            <Checkbox label={"*/ </style> //"} size="lg" />
+            <TextArea rows={8} />
+            <Image src={"https://example.com/a.png?b=1&c=2"} height="full" />
+          </Card>
+          <Stat />
+          <Image radius="none" fit="contain" />
+          <Button fullWidth accessibleLabel={"{process.exit()}"} />
+          <AppBar title="" />
+          <Slider label={"a & b &amp; 'c'"} />
         </Card>
-        <Text text="" color="border" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} alt="🙂 Ünï" height="sm" radius="lg" fit="contain" />
-        <Image radius="full" fit="contain" />
-        <Card background="background">
-          <Row gap="xl" padding="xs">
-            <Card gap="xs" radius="lg" elevation="high">
-              <Row background="surface" />
-            </Card>
-          </Row>
-          <AppBar leading="coffee" background="success" />
-          <Text text={"*/ </style> //"} />
-          <Button variant="ghost" />
-        </Card>
-        <Image src={"https://example.com/a.png?b=1&c=2"} fit="contain" />
-        <Column padding="xxl">
-          <Image alt={"{process.exit()}"} radius="lg" />
-          <Button label={"a & b &amp; 'c'"} size="sm" accessibleLabel="🙂 Ünï" />
-          <Text />
-        </Column>
-        <TextField label={"a & b &amp; 'c'"} kind="number" />
-        <ListItem subtitle={"*/ </style> //"} icon="triangle-alert" size="md" />
-        <AppBar background="background" />
-        <Icon name="lock" />
+        <Divider />
+        <Progress label={"a & b &amp; 'c'"} value={6} />
+        <Button label={"a & b &amp; 'c'"} variant="danger" size="sm" />
       </Column>
     </main>
   );

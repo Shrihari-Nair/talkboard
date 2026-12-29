@@ -1,0 +1,48 @@
+import "./theme.css";
+import "./kit/kit.css";
+import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Button } from "./kit/Button";
+import { Card } from "./kit/Card";
+import { Column } from "./kit/Column";
+import { ListItem } from "./kit/ListItem";
+import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Switch } from "./kit/Switch";
+import { Text } from "./kit/Text";
+
+export default function Screen() {
+  return (
+    <main className="screen">
+      <Column gap="none" background="background">
+        <AppBar title="Settings" leading="arrow-left" />
+        <Column padding="md">
+          <Card>
+            <Row>
+              <Avatar name="Sam Reyes" />
+              <Column gap="none">
+                <Text text="Sam Reyes" variant="heading" />
+                <Text text="sam@example.com" variant="caption" color="muted" />
+              </Column>
+            </Row>
+          </Card>
+          <Card>
+            <Text text="Alerts" variant="heading" />
+            <Switch label="Push messages" note="Only when something needs you" />
+            <Switch label="Weekly summary" on={false} />
+          </Card>
+          <Card>
+            <Slider value={60} note="60%" />
+            <Select label="Language" value="English" />
+          </Card>
+          <Card>
+            <ListItem title="Privacy" icon="shield" />
+            <ListItem title="Help" icon="info" />
+          </Card>
+          <Button label="Sign out" variant="outline" icon="log-out" fullWidth />
+        </Column>
+      </Column>
+    </main>
+  );
+}

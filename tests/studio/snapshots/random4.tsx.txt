@@ -1,60 +1,61 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
 import { Button } from "./kit/Button";
-import { Card } from "./kit/Card";
+import { Chart } from "./kit/Chart";
 import { Checkbox } from "./kit/Checkbox";
 import { Column } from "./kit/Column";
 import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
 import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
-import { ListItem } from "./kit/ListItem";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
-import { Text } from "./kit/Text";
-import { TextField } from "./kit/TextField";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Tabs } from "./kit/Tabs";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <AppBar title={"*/ </style> //"} leading="search" trailing="flame" />
-        <Column gap="lg" padding="xxl" align="start">
-          <Card padding="xxl" background="onPrimary">
-            <Column padding="lg" justify="end">
-              <Checkbox label={"a & b &amp; 'c'"} checked size="sm" />
-              <ListItem trailing="search" size="md" />
-              <Icon name="rows" color="subtle" />
-            </Column>
-            <Text color="onPrimary" />
-            <Checkbox label={"\"><script>alert(1)</script>"} checked />
-            <Card>
-              <TextField label={"a & b &amp; 'c'"} size="sm" />
-              <TextField label={"a & b &amp; 'c'"} kind="email" />
-            </Card>
-          </Card>
-          <AppBar trailing="zap" />
-          <Card gap="none" />
+        <Tabs labels={"*/ </style> //"} variant="underline" />
+        <Chart kind="area" values={"`${x}` \\ \u2028 \n two"} height="sm" />
+        <Chart title={"`${x}` \\ \u2028 \n two"} kind="area" values="🙂 Ünï" />
+        <Tabs labels={"{process.exit()}"} />
+        <Column>
+          <Grid columns={4}>
+            <Checkbox size="sm" />
+            <Row gap="xl" padding="xl" />
+          </Grid>
+          <Checkbox checked />
+          <Tabs labels={"a & b &amp; 'c'"} active={2} size="sm" />
+          <Slider value={41} note={"`${x}` \\ \u2028 \n two"} />
+          <Image radius="sm" />
+          <Tabs active={2} size="lg" />
+          <TextArea label={"*/ </style> //"} rows={2} />
+          <AppBar title="" leading="brain" />
         </Column>
-        <Text text="" variant="heading" color="danger" align="center" />
-        <TextField label={"*/ </style> //"} kind="email" />
-        <Row gap="xl" background="danger">
-          <Column gap="lg" padding="md" justify="center" background="accent">
-            <Row gap="lg" align="stretch" justify="between" background="primary" />
-          </Column>
-          <Column padding="md" background="primary">
-            <Text />
-          </Column>
-          <Card background="background">
-            <Divider color="onPrimary" />
-            <Button icon="pencil" fullWidth />
-          </Card>
-          <Card padding="xxl" elevation="none" />
+        <Badge tone="neutral" icon="list-filter" />
+        <Divider color="text" />
+        <Rating />
+        <Row align="end" wrap>
+          <Row gap="lg" padding="md" justify="center" wrap background="accent">
+            <Button label={"a & b &amp; 'c'"} variant="outline" size="sm" fullWidth />
+            <Badge text={"`${x}` \\ \u2028 \n two"} tone="success" />
+            <Icon />
+            <Avatar src={"https://example.com/a.png?b=1&c=2"} />
+          </Row>
+          <Rating value={1} />
+          <AppBar leading="hand" background="muted" />
         </Row>
-        <Row gap="xs" justify="end" background="onPrimary" />
-        <Button label="🙂 Ünï" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} radius="full" />
-        <Text color="danger" align="center" />
-        <Card padding="lg" elevation="high" />
+        <Checkbox size="xl" />
+        <Chart title={"*/ </style> //"} values="" />
+        <Column gap="xl" align="end" background="onPrimary" />
+        <Stat change="🙂 Ünï" />
       </Column>
     </main>
   );

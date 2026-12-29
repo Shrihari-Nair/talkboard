@@ -1,15 +1,20 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
-import { Button } from "./kit/Button";
-import { Card } from "./kit/Card";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
+import { Chart } from "./kit/Chart";
 import { Checkbox } from "./kit/Checkbox";
+import { Chip } from "./kit/Chip";
 import { Column } from "./kit/Column";
-import { Divider } from "./kit/Divider";
-import { Icon } from "./kit/Icon";
 import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
+import { Message } from "./kit/Message";
+import { Progress } from "./kit/Progress";
 import { Row } from "./kit/Row";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { TabBar } from "./kit/TabBar";
 import { Text } from "./kit/Text";
 import { TextField } from "./kit/TextField";
 
@@ -17,42 +22,37 @@ export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Checkbox checked size="xl" />
-        <Image alt={"a & b &amp; 'c'"} radius="full" />
-        <AppBar />
-        <Icon name="search" size="xl" />
-        <Divider spacing="xs" />
-        <Row align="end" justify="center">
-          <ListItem title={"*/ </style> //"} subtitle={"{process.exit()}"} icon="sparkles" />
-          <ListItem title="" subtitle={"*/ </style> //"} icon="sparkles" size="xl" />
-          <Column padding="xxl" align="end" background="muted">
-            <Icon size="xl" color="muted" />
-            <Row gap="xs" align="end" background="text">
-              <Divider />
-              <TextField label={"{process.exit()}"} size="sm" />
-              <Button fullWidth accessibleLabel={"\"><script>alert(1)</script>"} />
-              <Button size="lg" />
-              <Card />
-            </Row>
-            <Text variant="display" color="onPrimary" align="center" />
-          </Column>
-          <AppBar title="" trailing="triangle-alert" background="text" />
-          <AppBar leading="minus" trailing="sparkles" background="muted" />
+        <Chart kind="area" values={"`${x}` \\ \u2028 \n two"} height="lg" />
+        <Stat label="Plain words" trend="flat" />
+        <TabBar icon4="palmtree" icon5="sun" background="background" />
+        <Banner />
+        <Row padding="xl" justify="center">
+          <Select label={"\"><script>alert(1)</script>"} value={"`${x}` \\ \u2028 \n two"} size="lg" />
+          <Banner title={"{process.exit()}"} />
+          <Text variant="heading" align="end" />
+          <Badge tone="success" icon="skip-forward" />
+          <Message text={"*/ </style> //"} side="me" time={"`${x}` \\ \u2028 \n two"} />
+          <Chip selected icon="frame" />
+          <TextField label="Plain words" kind="search" size="lg" />
+          <Select value="" />
+          <Message time={"a & b &amp; 'c'"} />
+          <Message side="me" time={"{process.exit()}"} />
+          <Progress value={95} />
+          <ListItem title={"a & b &amp; 'c'"} icon="pencil" trailing="train-front" size="md" />
         </Row>
-        <Divider spacing="md" color="danger" />
-        <Divider color="subtle" />
-        <Row background="accent">
-          <Button label={"*/ </style> //"} variant="ghost" />
-          <ListItem title={"a & b &amp; 'c'"} trailing="ellipsis" size="md" />
-        </Row>
-        <TextField label="" />
-        <ListItem title="Plain words" icon="upload" />
-        <Card gap="xxl" />
-        <Card radius="lg" background="danger">
-          <Card gap="xs" background="danger">
-            <AppBar background="muted" />
-          </Card>
-        </Card>
+        <Checkbox label={"*/ </style> //"} />
+        <Select value={"a & b &amp; 'c'"} />
+        <ListItem title={"*/ </style> //"} subtitle="Plain words" icon="clover" />
+        <Chart labels={"*/ </style> //"} />
+        <Slider value={92} size="sm" />
+        <Message />
+        <Badge />
+        <Message text="🙂 Ünï" />
+        <Select label={"\"><script>alert(1)</script>"} size="sm" />
+        <Checkbox label={"{process.exit()}"} />
+        <ListItem title={"\"><script>alert(1)</script>"} icon="skip-back" trailing="pill" size="sm" />
+        <Slider label={"{process.exit()}"} value={44} />
+        <Image />
       </Column>
     </main>
   );

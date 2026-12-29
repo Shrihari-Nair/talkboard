@@ -1,56 +1,69 @@
 import "./theme.css";
 import "./kit/kit.css";
 import { AppBar } from "./kit/AppBar";
+import { Avatar } from "./kit/Avatar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
-import { Card } from "./kit/Card";
 import { Checkbox } from "./kit/Checkbox";
 import { Column } from "./kit/Column";
 import { Divider } from "./kit/Divider";
-import { Icon } from "./kit/Icon";
+import { Grid } from "./kit/Grid";
 import { Image } from "./kit/Image";
-import { ListItem } from "./kit/ListItem";
+import { Rating } from "./kit/Rating";
 import { Row } from "./kit/Row";
+import { Slider } from "./kit/Slider";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
 import { Text } from "./kit/Text";
+import { TextArea } from "./kit/TextArea";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Button icon="type" accessibleLabel={"`${x}` \\ \u2028 \n two"} />
-        <Button label={"{process.exit()}"} accessibleLabel="Plain words" />
-        <Checkbox label={"{process.exit()}"} checked size="sm" />
-        <Image src={"https://example.com/a.png?b=1&c=2"} />
-        <ListItem title={"{process.exit()}"} icon="shopping-bag" size="sm" />
-        <Row justify="center" background="accent">
-          <Icon name="frame" size="lg" color="onPrimary" />
-          <Column align="center" background="text">
-            <Button />
-            <AppBar title="🙂 Ünï" leading="heart" trailing="chevron-left" />
+        <Banner icon="sticky-note" />
+        <AppBar leading="arrow-up-right" background="primary" />
+        <Grid>
+          <Row gap="xs" justify="center">
+            <Column padding="sm" align="start" background="subtle">
+              <Divider color="muted" />
+              <Grid gap="lg" background="success">
+                <Rating value={0} />
+              </Grid>
+              <Tabs labels={"{process.exit()}"} active={2} size="xl" />
+            </Column>
+            <Avatar name={"a & b &amp; 'c'"} src={"https://example.com/a.png?b=1&c=2"} />
+            <Column background="muted">
+              <Column gap="xs" align="center" background="text" />
+            </Column>
+          </Row>
+          <Column background="surface">
+            <Slider size="xl" />
+            <Avatar size="sm" />
+            <Button variant="danger" size="sm" icon="plane" />
           </Column>
-          <Checkbox label={"\"><script>alert(1)</script>"} checked />
-          <AppBar title={"`${x}` \\ \u2028 \n two"} leading="triangle-alert" background="onPrimary" />
-          <AppBar title="" leading="bike" />
-        </Row>
-        <Card padding="lg" radius="sm" background="text">
-          <AppBar leading="mouse-pointer-click" trailing="list" background="border" />
-          <AppBar leading="frame" background="accent" />
-          <Divider color="danger" />
-          <ListItem icon="calendar" size="xl" />
-          <Column padding="lg" align="start" />
-          <Divider spacing="xl" />
-          <Button label={"{process.exit()}"} icon="search" fullWidth />
-          <Checkbox label={"`${x}` \\ \u2028 \n two"} size="xl" />
-        </Card>
-        <Column gap="xxl" justify="center" background="border">
-          <Checkbox label={"*/ </style> //"} checked />
-          <Text align="center" />
-          <Image src={"https://example.com/a.png?b=1&c=2"} alt={"{process.exit()}"} radius="none" />
-        </Column>
-        <Column padding="sm" align="end" background="background">
-          <Button fullWidth accessibleLabel="🙂 Ünï" />
-          <Checkbox />
-        </Column>
-        <Text variant="display" color="onPrimary" />
+          <Banner title="🙂 Ünï" icon="pen" />
+          <Column padding="md" background="accent" />
+          <Checkbox label={"a & b &amp; 'c'"} />
+          <Text text="Plain words" variant="title" />
+          <Tabs labels={"`${x}` \\ \u2028 \n two"} active={5} size="lg" />
+          <Banner />
+          <Slider label={"`${x}` \\ \u2028 \n two"} size="xl" />
+          <Badge tone="danger" icon="piano" />
+        </Grid>
+        <Banner />
+        <Image src={"https://example.com/a.png?b=1&c=2"} height="xs" />
+        <TabBar
+          labels={"\"><script>alert(1)</script>"}
+          active={4}
+          icon1="user-plus"
+          icon4="headphones"
+          icon5="x"
+        />
+        <AppBar leading="tablet" trailing="triangle-alert" background="accent" />
+        <TextArea label={"\"><script>alert(1)</script>"} placeholder="🙂 Ünï" />
+        <Rating />
       </Column>
     </main>
   );

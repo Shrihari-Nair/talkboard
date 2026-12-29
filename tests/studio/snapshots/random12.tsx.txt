@@ -1,63 +1,64 @@
 import "./theme.css";
 import "./kit/kit.css";
-import { AppBar } from "./kit/AppBar";
+import { Badge } from "./kit/Badge";
+import { Banner } from "./kit/Banner";
 import { Button } from "./kit/Button";
 import { Card } from "./kit/Card";
-import { Checkbox } from "./kit/Checkbox";
+import { Chart } from "./kit/Chart";
 import { Column } from "./kit/Column";
 import { Divider } from "./kit/Divider";
+import { Grid } from "./kit/Grid";
 import { Icon } from "./kit/Icon";
-import { Image } from "./kit/Image";
 import { ListItem } from "./kit/ListItem";
-import { Row } from "./kit/Row";
+import { Message } from "./kit/Message";
+import { Select } from "./kit/Select";
+import { Slider } from "./kit/Slider";
+import { Stat } from "./kit/Stat";
+import { Switch } from "./kit/Switch";
+import { TabBar } from "./kit/TabBar";
+import { Tabs } from "./kit/Tabs";
+import { Text } from "./kit/Text";
+import { TextArea } from "./kit/TextArea";
 import { TextField } from "./kit/TextField";
 
 export default function Screen() {
   return (
     <main className="screen">
       <Column padding="lg" background="background">
-        <Button label="🙂 Ünï" icon="badge" />
-        <TextField label={"`${x}` \\ \u2028 \n two"} kind="password" />
-        <TextField placeholder={"*/ </style> //"} helper={"\"><script>alert(1)</script>"} />
-        <Row padding="md" align="stretch">
-          <Icon color="danger" />
-          <TextField label={"{process.exit()}"} size="lg" />
-          <Icon name="headphones" />
-          <Image src={"https://example.com/a.png?b=1&c=2"} alt="Plain words" />
-          <TextField label={"a & b &amp; 'c'"} kind="search" />
-        </Row>
-        <Divider />
-        <ListItem title="" subtitle="🙂 Ünï" icon="square" />
-        <Icon size="sm" />
-        <Icon name="text-cursor-input" color="onPrimary" />
-        <Card gap="none" radius="none">
-          <Column background="muted">
-            <Button label="🙂 Ünï" variant="ghost" icon="upload" accessibleLabel="🙂 Ünï" />
-            <TextField helper={"\"><script>alert(1)</script>"} size="sm" />
-            <Row justify="center">
-              <ListItem
-                title={"`${x}` \\ \u2028 \n two"}
-                subtitle={"`${x}` \\ \u2028 \n two"}
-                icon="chevron-left"
-                trailing="video"
-              />
-            </Row>
-          </Column>
-          <Divider />
-          <Button variant="danger" accessibleLabel="🙂 Ünï" />
-          <Image src={"https://example.com/a.png?b=1&c=2"} alt="Plain words" height="sm" />
-          <Row padding="sm" background="success" />
+        <Message text="🙂 Ünï" />
+        <Text variant="caption" color="background" />
+        <Banner title="🙂 Ünï" tone="neutral" icon="cooking-pot" />
+        <Chart height="xl" />
+        <Card>
+          <Slider label="Plain words" value={43} note="Plain words" />
+          <Button label="🙂 Ünï" icon="graduation-cap" accessibleLabel="🙂 Ünï" />
+          <Switch />
+          <Chart title="" values={"\"><script>alert(1)</script>"} height="lg" />
+          <Card padding="sm" radius="sm" background="border">
+            <Button variant="danger" icon="map-pin" accessibleLabel={"*/ </style> //"} />
+          </Card>
+          <Stat value="Plain words" />
         </Card>
-        <Column align="end" justify="center" background="text">
-          <Row background="primary">
-            <Checkbox size="xl" />
-          </Row>
+        <TextField label={"{process.exit()}"} placeholder={"*/ </style> //"} helper={"*/ </style> //"} />
+        <TabBar icon1="salad" icon3="hammer" icon4="reply" icon5="pill" />
+        <Column gap="xxl" padding="lg" justify="center">
+          <Stat value="" trend="flat" />
+          <Tabs />
+          <Icon />
+          <Divider spacing="md" color="background" />
+          <Badge text={"{process.exit()}"} />
+          <Grid background="background">
+            <TabBar icon1="redo-2" icon2="ice-cream-cone" icon3="calculator" icon4="video" />
+          </Grid>
+          <ListItem title={"a & b &amp; 'c'"} subtitle="Plain words" icon="shopping-bag" size="md" />
+          <Switch label={"\"><script>alert(1)</script>"} />
+          <Divider spacing="xxl" />
         </Column>
-        <AppBar leading="sun" background="surface" />
-        <Divider />
-        <Card padding="lg">
-          <AppBar title={"*/ </style> //"} trailing="chevron-down" />
-        </Card>
+        <Tabs active={5} />
+        <Select label="" />
+        <TextArea />
+        <TextField label="🙂 Ünï" kind="email" helper={"`${x}` \\ \u2028 \n two"} />
+        <ListItem title="" />
       </Column>
     </main>
   );
