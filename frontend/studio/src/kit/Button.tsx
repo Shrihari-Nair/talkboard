@@ -5,7 +5,7 @@ import type { ControlSize } from "./tokens";
 
 export type ButtonProps = ComponentProps<"button"> & {
   label?: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "accent" | "success";
   size?: ControlSize;
   icon?: IconName | "none";
   fullWidth?: boolean;
