@@ -104,7 +104,7 @@ def apply_batch(history: History, batch: OpBatch, kind="edit", group: str | None
         try:
             if batch.actor == "agent":
                 _user_wins(doc, op, theirs)
-            undo, marks = _apply(doc, op, clamp=kind != "edit")
+            undo, marks = _apply(doc, op, clamp=kind != "edit" or batch.actor == "agent")  # a model miscounts: past the end means at the end
         except OpError as err:
             err.index = index
             raise
@@ -193,7 +193,7 @@ def _apply(doc: Document, op, clamp: bool) -> tuple[list, list[str]]:
     node = doc.node(op.node_id)
     if isinstance(op, (SetProp, UnsetProp)):
         if isinstance(op, SetProp):
-            known.check_prop(node.component, op.key, op.value)
+            known.check_prop(node.component, op.key, op.value, node.id == ROOT)
         elif op.key not in known.component(node.component)["props"]:
             raise OpError("UNKNOWN_PROP", f'{node.component} has no prop "{op.key}"')
         had = op.key in node.props

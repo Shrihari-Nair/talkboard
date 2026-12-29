@@ -49,7 +49,7 @@ def panel_messages(doc: Document, node_id: str, issues: list[Issue], options: li
     def control(key: str) -> str:
         return put(f"p_{node.id}_{key}", **_control(doc, known, node.id, key, spec["props"][key]))
 
-    keys = [k for k in spec["props"] if k not in PLACE]
+    keys = [k for k in spec["props"] if k not in PLACE and not spec["props"][k].get("root")]
     place = [k for k in spec["props"] if k in PLACE]
     body = [put("head", "Heading", title="Screen" if (node.id, doc.type) == (ROOT, "ui") else node.component, note="The whole phone screen." if (node.id, doc.type) == (ROOT, "ui") else spec["description"], icon=spec["icon"])]
     if options:
@@ -58,8 +58,11 @@ def panel_messages(doc: Document, node_id: str, issues: list[Issue], options: li
         ]
         body.insert(0, put("options", "Group", title="Pick one", children=cards))
     if node.id == ROOT:
-        themes = [{"value": k, "label": t["label"], "colors": list(t["colors"].values())} for k, t in known.themes.items()]
+        shown = ("background", "primary", "accent", "subtle", "text") if doc.type == "ui" else known.data["colors"]
+        themes = [{"value": k, "label": t["label"], "colors": [t["colors"][c] for c in shown]} for k, t in known.themes.items()]
+        whole = [k for k in spec["props"] if spec["props"][k].get("root")]
         body.append(put("theme", "Themes", label="Theme", value={"@path": "/theme"}, options=themes, action=_event("set_theme", value={"@path": "/theme"})))
+        body.append(put("look", "Group", title="", children=[control(k) for k in whole]))
     body.append(put(f"props_{node.id}", "Group", title="", children=[control(k) for k in keys]))
     if place:
         body.append(put(f"place_{node.id}", "Group", title="Place", columns=2, children=[control(k) for k in place]))
@@ -94,13 +97,15 @@ def _control(doc: Document, known, node_id: str, key: str, spec: dict) -> dict:
         return {"component": "Stepper", "min": spec["min"], "max": spec["max"], **common}
     if kind == "icon":
         return {"component": "IconPicker", **common}
+    if kind == "hex":
+        return {"component": "ColorInput", "shown": known.color(doc, "primary" if doc.type == "ui" else "accent"), **common}
     if kind == "asset":
         return {"component": "PictureInput", **common}
     if kind == "color":
         return {"component": "Swatches", "options": [{"value": c, "label": c, "color": known.color(doc, c) or ""} for c in known.choices(spec)], **common}
     if choices := known.choices(spec):
-        formats = known.data.get("formats", {})
-        labels = {c: formats[c]["label"] if c in formats else c.replace("-", " ") if kind != "font" else c for c in choices}
+        named = known.data.get(spec.get("group"), {})  # formats, typefaces and corners have names of their own
+        labels = {c: named[c]["label"] if c in named else "As the theme" if c == "theme" else c.replace("-", " ") if kind != "font" else c for c in choices}
         return {"component": "Choice", "font": kind == "font", "options": [{"value": c, "label": labels[c]} for c in choices], **common}
     return {"component": "TextInput", "multiline": bool(spec.get("multiline")) or kind == "path", "max": spec.get("max", 8000), **common}
 

@@ -53,7 +53,7 @@ def _shape(doc: Document, id: str) -> tuple:
 
 def _element(doc: Document, node: Node, children) -> Element:
     defaults = catalog(doc.type).component(node.component)["props"]
-    props = [(k, node.props[k]) for k, spec in defaults.items() if k in node.props and node.props[k] != spec["default"]]
+    props = [(k, node.props[k]) for k, spec in defaults.items() if k in node.props and node.props[k] != spec["default"] and not spec.get("root")]
     return Element(node.component, props, children)
 
 
@@ -161,8 +161,11 @@ def to_tsx(screen: Screen) -> str:
 
 
 def _theme_css(doc: Document) -> str:
-    lines = "".join(f"  {k}: {v};\n" for k, v in catalog(doc.type).css(doc.theme).items())
-    return f"/* The font is Onest (free, npm: @fontsource/onest). Without it the system font is used. */\n:root {{\n{lines}}}\n\nbody {{\n  margin: 0;\n}}\n"
+    known = catalog(doc.type)
+    lines = "".join(f"  {k}: {v};\n" for k, v in known.css(doc).items())
+    type_ = known.typeface(doc)
+    fonts = " and ".join(f"{f} (free, npm: @fontsource/{f.lower().replace(' ', '-')})" for f in dict.fromkeys((type_["heading"], type_["body"])))
+    return f"/* Fonts: {fonts}. Without them the system font is used. */\n:root {{\n{lines}}}\n\nbody {{\n  margin: 0;\n}}\n"
 
 
 def export(doc: Document) -> dict[str, str]:
@@ -173,14 +176,17 @@ def export(doc: Document) -> dict[str, str]:
         path = f"kit/{name}.tsx" if (KIT / f"{name}.tsx").exists() else f"kit/{name}.ts"
         if path in files:
             continue
-        files[path] = _icons(doc) if name == "icons" else (KIT / path.removeprefix("kit/")).read_text("utf-8")
+        files[path] = (KIT / path.removeprefix("kit/")).read_text("utf-8")
         queue += re.findall(r'from "\./(\w+)"', files[path])
+    if "kit/icons.ts" in files:
+        del files["kit/icons.ts"]
+        files["kit/icons.ts"] = _icons(doc, "".join(files.values()))
     files["kit/kit.css"] = (KIT / "kit.css").read_text("utf-8")
     return dict(sorted(files.items()))
 
 
-def _icons(doc: Document) -> str:
-    known, used = catalog(doc.type), set()
+def _icons(doc: Document, code: str) -> str:
+    known, used = catalog(doc.type), set(re.findall(r'"([\w-]+)"', code)) & ICONS.keys()  # some components bring icons of their own
     for node in doc.nodes.values():
         specs = known.component(node.component)["props"]
         icons = [k for k, spec in specs.items() if spec["type"] == "icon"]

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ..catalog import catalog
+from ..color import contrast, rgb
 from ..model import ROOT, Document, Node
 from ..ops import Op
 
@@ -26,24 +27,9 @@ def lint_info(doc: Document, node: Node) -> dict:
     return catalog(doc.type).component(node.component).get("lint", {})
 
 
-def rgb(hex: str) -> tuple:
-    return tuple(int(hex[i : i + 2], 16) for i in (1, 3, 5))
-
-
-def contrast(a: str, b: str) -> float:
-    """WCAG contrast ratio."""
-
-    def light(color):
-        parts = [c / 255 / 12.92 if c / 255 <= 0.04045 else ((c / 255 + 0.055) / 1.055) ** 2.4 for c in rgb(color)]
-        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
-
-    high, low = sorted((light(a), light(b)), reverse=True)
-    return (high + 0.05) / (low + 0.05)
-
-
 def nearest_passing(doc: Document, color: str, behind: list[str], need: float) -> str | None:
     """The color token closest to `color` that can be read on everything behind it."""
-    colors = catalog(doc.type).themes[doc.theme]["colors"]
+    colors = catalog(doc.type).colors(doc)
     passing = [t for t, c in colors.items() if all(contrast(c, b) >= need for b in behind)]
     return min(passing, key=lambda t: sum((x - y) ** 2 for x, y in zip(rgb(colors[t]), rgb(color))), default=None)
 

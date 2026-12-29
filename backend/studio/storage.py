@@ -32,7 +32,9 @@ MAGIC = {"png": lambda b: b.startswith(b"\x89PNG\r\n\x1a\n"), "jpg": lambda b: b
 
 def view(old: Document | None, new: Document) -> dict:
     """What the board needs to draw this revision."""
-    return {"a2ui": a2ui.canvas_messages(old, new)} if new.type == "ui" else {"svg": svg.render(new, uid="board", ids=True)}
+    look = catalog(new.type).look(new)
+    out = {} if old and catalog(old.type).look(old) == look else {"look": look}
+    return out | ({"a2ui": a2ui.canvas_messages(old, new)} if new.type == "ui" else {"svg": svg.render(new, uid="board", ids=True)})
 
 
 @dataclass

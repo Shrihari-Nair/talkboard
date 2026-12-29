@@ -79,7 +79,7 @@ def create_router(api_key, make_llm=None, open_store=new_store) -> APIRouter:
     async def read_catalog(type: Type):
         known = catalog(type)
         names = {k: {"name": title} for k, (title, _) in TEMPLATES[type].items()}
-        return {**known.data, "css": {t: known.css(t) for t in known.themes} if type == "ui" else {}, "templates": names}
+        return {**known.data, "templates": names}
 
     @router.get("/templates/{type}/{name}.svg")
     async def template_picture(type: Literal["poster"], name: str):
@@ -88,10 +88,11 @@ def create_router(api_key, make_llm=None, open_store=new_store) -> APIRouter:
         return Response(standalone(_template(type, name)), media_type="image/svg+xml")
 
     @router.get("/templates/{type}/{name}")
-    async def template(type: Type, name: str) -> Document:
+    async def template(type: Type, name: str) -> dict:
         if name not in TEMPLATES[type]:
             raise HTTPException(404, "Not Found")
-        return _template(type, name)
+        doc = _template(type, name)
+        return {"doc": doc, "view": {"look": catalog(type).look(doc)}}
 
     # ---- designs
 

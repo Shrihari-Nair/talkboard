@@ -3,14 +3,16 @@
 import math
 
 from ..catalog import catalog
+from ..color import contrast
 from ..export.svg import area, text_area
 from ..model import Document
 from ..ops import SetProp
-from .base import Issue, contrast, layers, lint_info, name, nearest_passing, props
+from .base import Issue, layers, lint_info, name, nearest_passing, props
 
 LARGE = {"display", "title"}
 # Shapes that text can stand on. None: solid up to its edges. A number: solid within this part of its size.
-SOLID = {"none": None, "rectangle": None, "rounded": None, "circle": 0.5, "sunburst": 0.36, "flower": 0.42, "blob": 0.44}
+SOLID = {"none": None, "rectangle": None, "rounded": None, "circle": 0.5, "sunburst": 0.36, "flower": 0.42, "blob": 0.44,
+         "ellipse": 0.5, "pill": 0.5, "hexagon": 0.43, "octagon": 0.46, "diamond": 0.35}  # fmt: skip
 
 
 def check(doc: Document) -> list[Issue]:
