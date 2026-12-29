@@ -50,7 +50,7 @@ export function UiDrag({ store, children }: { store: Store; children: ReactNode 
 }
 
 export function UiBoard({ store }: { store: Store }) {
-  const { doc, selected } = useStore(store);
+  const { doc, selected, look } = useStore(store);
   const surface = store.processor.getSurface("canvas");
   const phone = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState("");
@@ -83,7 +83,7 @@ export function UiBoard({ store }: { store: Store }) {
   return (
     <div className="phone">
       <div className="phone-screen">
-        <div id="phone" ref={phone} className="screen" style={store.catalog.css[doc.theme] as any} inert>
+        <div id="phone" ref={phone} className="screen" style={look as any} inert>
           {surface && <A2uiSurface key={doc.id} surface={surface as any} />}
         </div>
         <div

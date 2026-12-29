@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, type Catalog, type Doc, type Kind } from "./api";
+import { api, type Catalog, type Doc, type Kind, type View } from "./api";
 import { Still } from "./canvas/catalog";
 import { Mic } from "./VoiceBar";
 
@@ -10,13 +10,13 @@ const WORDS = {
 };
 
 /** A small picture of a design. */
-function Thumb({ kind, catalog, path, picture }: { kind: Kind; catalog: Catalog; path: string; picture: string }) {
-  const [doc, setDoc] = useState<Doc>();
+function Thumb({ kind, path, picture }: { kind: Kind; path: string; picture: string }) {
+  const [made, setMade] = useState<{ doc: Doc; view: View }>();
   useEffect(() => {
-    if (kind === "ui") api<any>(path).then((d) => setDoc(d.doc ?? d), () => {});
+    if (kind === "ui") api<{ doc: Doc; view: View }>(path).then(setMade, () => {});
   }, [kind, path]);
   if (kind === "poster") return <span className="thumb poster-thumb"><img src={picture} alt="" loading="lazy" /></span>;
-  return <span className="thumb ui-thumb">{doc && <Still doc={doc} css={catalog.css[doc.theme]} />}</span>;
+  return <span className="thumb ui-thumb">{made && <Still doc={made.doc} css={made.view.look ?? {}} />}</span>;
 }
 
 export function Start({ kind, catalog, hasKey, open }: { kind: Kind; catalog: Catalog; hasKey: boolean; open: (id: string, prompt?: string, sound?: AudioContext) => void }) {
@@ -55,7 +55,7 @@ export function Start({ kind, catalog, hasKey, open }: { kind: Kind; catalog: Ca
         </div>
         {Object.entries(catalog.templates).map(([key, { name }]) => (
           <div key={key} className="saved">
-            <Thumb kind={kind} catalog={catalog} path={`/templates/${kind}/${key}`} picture={`/api/studio/templates/poster/${key}.svg`} />
+            <Thumb kind={kind} path={`/templates/${kind}/${key}`} picture={`/api/studio/templates/poster/${key}.svg`} />
             <button type="button" className="card-link" onClick={() => create(key)}>{name}</button>
           </div>
         ))}
@@ -66,7 +66,7 @@ export function Start({ kind, catalog, hasKey, open }: { kind: Kind; catalog: Ca
           <div className={`cards ${kind}`}>
             {saved.slice(0, all ? undefined : 10).map((d) => (
               <div key={d.id} className="saved">
-                <Thumb kind={kind} catalog={catalog} path={`/documents/${d.id}`} picture={`/api/studio/documents/${d.id}/poster.svg?rev=${d.rev}`} />
+                <Thumb kind={kind} path={`/documents/${d.id}`} picture={`/api/studio/documents/${d.id}/poster.svg?rev=${d.rev}`} />
                 <button type="button" className="card-link" onClick={() => open(d.id)}>{d.title}</button>
                 <button type="button" className="delete" aria-label={`Delete ${d.title}`} onClick={() => remove(d)}>×</button>
               </div>

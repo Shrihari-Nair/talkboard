@@ -115,7 +115,7 @@ export function PosterBoard({ store, pen, onPenDone }: { store: Store; pen: stri
         {shown && <div className="grid-lines" />}
         {line.length > 1 && (
           <svg className="stroke" viewBox={`0 0 ${grid} ${grid}`} preserveAspectRatio="none">
-            <polyline points={line.map((p) => p.join(",")).join(" ")} vectorEffect="non-scaling-stroke" stroke={store.catalog.themes[doc.theme].colors[pen]} />
+            <polyline points={line.map((p) => p.join(",")).join(" ")} vectorEffect="non-scaling-stroke" stroke={store.state.look[pen]} />
           </svg>
         )}
         {r && !pen && (

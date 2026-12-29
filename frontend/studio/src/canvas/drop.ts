@@ -24,7 +24,7 @@ export function dropTarget(doc: Doc, catalog: Catalog, boxes: Map<string, Box>, 
     if (!inner) break;
     parent = inner;
   }
-  const across = doc.nodes[parent].component === "Row";
+  const across = !!catalog.components[doc.nodes[parent].component].across;
   const area = boxes.get(parent)!;
   const others = doc.nodes[parent].children.filter((c) => c !== dragged && boxes.has(c)).map((c) => boxes.get(c)!);
   const middle = (b: Box) => (across ? (b.left + b.right) / 2 : (b.top + b.bottom) / 2);

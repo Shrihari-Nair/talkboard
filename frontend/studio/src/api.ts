@@ -8,18 +8,18 @@ export type Op =
   | { op: "MoveNode"; node_id: string; new_parent_id: string; index?: number }
   | { op: "SetProp"; node_id: string; key: string; value: Json }
   | { op: "SetTheme"; theme: string };
-export type View = { a2ui?: object[]; svg?: string };
+export type Look = Record<string, string>; // CSS variables for a screen, colors for a poster
+export type View = { a2ui?: object[]; svg?: string; look?: Look };
 export type Flags = { title: string; canUndo: boolean; canRedo: boolean };
 export type Edit = Flags & { rev: number; patch: object[]; view: View };
 export type Prop = { type: string; label: string; default: Json; min?: number; max?: number; values?: string[] };
-export type Component = { description: string; container?: boolean; rootOnly?: boolean; group: string; icon: string; props: Record<string, Prop> };
+export type Component = { description: string; container?: boolean; across?: boolean; rootOnly?: boolean; group: string; icon: string; props: Record<string, Prop> };
 export type Catalog = {
   type: Kind;
   grid: number;
   formats: Record<string, { label: string; w: number; h: number }>;
   components: Record<string, Component>;
   themes: Record<string, { label: string; colors: Record<string, string> }>;
-  css: Record<string, Record<string, string>>;
   templates: Record<string, { name: string }>;
 };
 

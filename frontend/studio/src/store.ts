@@ -1,12 +1,12 @@
 import { MessageProcessor } from "@a2ui/web_core";
 import jsonpatch from "fast-json-patch";
 import { useSyncExternalStore } from "react";
-import { api, newId, type Catalog, type Doc, type Edit, type Flags, type Node, type Op, type View } from "./api";
+import { api, newId, type Catalog, type Doc, type Edit, type Flags, type Look, type Node, type Op, type View } from "./api";
 import { canvasCatalog } from "./canvas/catalog";
 import { panelCatalog } from "./panel/catalog";
 
 export type Message = { id: string; role: "user" | "assistant" | "step" | "error"; content: string };
-type State = Flags & { doc: Doc; svg: string; selected: string; busy: boolean; messages: Message[]; notice: string; panel: number; asked: number; call: "" | "connecting" | "live" };
+type State = Flags & { doc: Doc; svg: string; look: Look; selected: string; busy: boolean; messages: Message[]; notice: string; panel: number; asked: number; call: "" | "connecting" | "live" };
 
 /** The open design in the browser. It never changes a design itself: it sends operations and shows what comes back. */
 export class Store {
@@ -23,7 +23,7 @@ export class Store {
     first: Flags & { doc: Doc; view: View },
   ) {
     const { doc, view, ...flags } = first;
-    this.state = { ...flags, doc, svg: "", selected: "root", busy: false, messages: this.remembered(), notice: "", panel: 0, asked: 0, call: "" };
+    this.state = { ...flags, doc, svg: "", look: {}, selected: "root", busy: false, messages: this.remembered(), notice: "", panel: 0, asked: 0, call: "" };
     this.draw(view);
     this.processor.model.onAction.subscribe((action: any) => void this.panelAction(action.name, action.context ?? {}));
   }
@@ -42,6 +42,7 @@ export class Store {
 
   private draw(view: View) {
     if (view.svg !== undefined) this.state = { ...this.state, svg: view.svg };
+    if (view.look) this.state = { ...this.state, look: view.look };
     if (view.a2ui?.length) this.show(view.a2ui);
   }
 

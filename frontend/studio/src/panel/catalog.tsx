@@ -137,10 +137,31 @@ control("Swatches", { label, value: DynamicString, options: z.array(option.exten
   </fieldset>
 ));
 
+component("ColorInput", { label, value: DynamicString, shown: z.string(), action: Action }, (props) => {
+  const [picked, setPicked] = useState<string>();
+  const timer = useRef(0);
+  const pick = (color: string) => {
+    setPicked(color);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => (commit(props, color), setPicked(undefined)), 250); // the picker reports every step of a drag
+  };
+  const color = picked ?? (props.value || props.shown);
+  return (
+    <div className="field">
+      <span>{props.label}</span>
+      <div className="color-input">
+        <input type="color" aria-label={props.label} value={color} onChange={(e) => pick(e.target.value)} />
+        <span>{props.value || picked ? color : "From the theme"}</span>
+        {props.value && <button type="button" className="link" onClick={() => commit(props, "")}>Reset</button>}
+      </div>
+    </div>
+  );
+});
+
 control("Themes", { label, value: DynamicString, options: z.array(option.extend({ colors: z.array(z.string()) })), action: Action }, (props) => (
   <fieldset className="field">
-    <legend>{props.label}</legend>
-    <div className="themes">
+    <legend>{props.label}<em>{props.options.find((o: any) => o.value === props.value)?.label}</em></legend>
+    <div className="themes" tabIndex={-1}>
       {props.options.map((o: any) => (
         <button type="button" key={o.value} aria-pressed={o.value === props.value} onClick={() => commit(props, o.value)}>
           <span>{o.colors.slice(0, 6).map((c: string, i: number) => <i key={i} style={{ background: c }} />)}</span>

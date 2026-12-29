@@ -62,7 +62,7 @@ function useKeys(store: Store, clearPen: () => void) {
 const TABS = ["Chat", "Add", "Layers"] as const;
 
 export function Editor({ store, hasKey, back }: { store: Store; hasKey: boolean; back: () => void }) {
-  const { title, canUndo, canRedo, busy, notice, doc } = useStore(store);
+  const { title, canUndo, canRedo, busy, notice, look } = useStore(store);
   const [tab, setTab] = useState<(typeof TABS)[number] | "Edit">("Chat");
   const [pen, setPen] = useState("");
   const [exporting, setExporting] = useState(false);
@@ -90,7 +90,7 @@ export function Editor({ store, hasKey, back }: { store: Store; hasKey: boolean;
           {TABS.map((t) => <button type="button" role="tab" key={t} aria-selected={t === side} onClick={() => setTab(t)}>{t}</button>)}
           <button type="button" role="tab" className="edit-tab" aria-selected={tab === "Edit"} onClick={() => setTab("Edit")}>Edit</button>
         </div>
-        {side === "Chat" ? <Chat store={store} hasKey={hasKey} /> : side === "Add" ? <Add key={doc.theme} store={store} pen={pen} setPen={setPen} /> : <Layers store={store} />}
+        {side === "Chat" ? <Chat store={store} hasKey={hasKey} /> : side === "Add" ? <Add key={JSON.stringify(look)} store={store} pen={pen} setPen={setPen} /> : <Layers store={store} />}
       </section>
       <section className={`board${busy ? " busy" : ""}`} aria-label="Design">
         {poster ? <PosterBoard store={store} pen={pen} onPenDone={() => {}} /> : <UiBoard store={store} />}

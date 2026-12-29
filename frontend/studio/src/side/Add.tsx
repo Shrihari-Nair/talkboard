@@ -16,16 +16,15 @@ function Part({ store, name }: { store: Store; name: string }) {
 }
 
 export function Add({ store, pen, setPen }: { store: Store; pen: string; setPen: (color: string) => void }) {
-  const { components, type, themes } = store.catalog;
+  const { components, type } = store.catalog;
   const groups = Object.groupBy(Object.keys(components).filter((n) => !components[n].rootOnly), (n) => components[n].group);
-  const colors = themes[store.state.doc.theme].colors;
   return (
     <div className="add">
       {type === "poster" && (
         <section className="pen">
           <h3>Draw by hand</h3>
           <div className="swatches">
-            {Object.entries(colors).map(([name, color]) => (
+            {Object.entries(store.state.look).map(([name, color]) => (
               <button type="button" key={name} aria-label={`Draw in ${name}`} title={name} aria-pressed={pen === name} style={{ background: color }} onClick={() => setPen(pen === name ? "" : name)} />
             ))}
           </div>
