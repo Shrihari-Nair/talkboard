@@ -38,6 +38,31 @@
    "label": "Post 4:5",
    "w": 1000,
    "h": 1250
+  },
+  "wide-print": {
+   "label": "Print landscape",
+   "w": 1414,
+   "h": 1000
+  },
+  "pin": {
+   "label": "Pin 2:3",
+   "w": 1000,
+   "h": 1500
+  },
+  "cover": {
+   "label": "Link cover 1.91:1",
+   "w": 1200,
+   "h": 628
+  },
+  "banner": {
+   "label": "Banner 3:1",
+   "w": 1800,
+   "h": 600
+  },
+  "card": {
+   "label": "Business card",
+   "w": 1050,
+   "h": 600
   }
  },
  "colors": [
@@ -136,6 +161,182 @@
     "third": "#7ff0ff",
     "soft": "#4a3df0"
    }
+  },
+  "bauhaus": {
+   "label": "Bauhaus",
+   "colors": {
+    "paper": "#f3ead3",
+    "ink": "#161616",
+    "accent": "#d62718",
+    "second": "#1f4e9c",
+    "third": "#f0b323",
+    "soft": "#e0d3b4"
+   }
+  },
+  "sorbet": {
+   "label": "Sorbet",
+   "colors": {
+    "paper": "#fff3e6",
+    "ink": "#5a1f3d",
+    "accent": "#e8456b",
+    "second": "#3fae9f",
+    "third": "#ffb26b",
+    "soft": "#ffd9cf"
+   }
+  },
+  "desert": {
+   "label": "Desert",
+   "colors": {
+    "paper": "#f6dfc2",
+    "ink": "#4a2316",
+    "accent": "#c4481f",
+    "second": "#7a8450",
+    "third": "#e9a13b",
+    "soft": "#ecc49c"
+   }
+  },
+  "meadow": {
+   "label": "Meadow",
+   "colors": {
+    "paper": "#fdfbe4",
+    "ink": "#1f3d2b",
+    "accent": "#e0572f",
+    "second": "#5c9a48",
+    "third": "#f6cf3f",
+    "soft": "#cfe3a6"
+   }
+  },
+  "lilac": {
+   "label": "Lilac",
+   "colors": {
+    "paper": "#ece4fb",
+    "ink": "#2c1850",
+    "accent": "#7a3ff2",
+    "second": "#d63f8c",
+    "third": "#f5b83d",
+    "soft": "#d3c3f5"
+   }
+  },
+  "glacier": {
+   "label": "Glacier",
+   "colors": {
+    "paper": "#eaf4fb",
+    "ink": "#0e2748",
+    "accent": "#1f6fd6",
+    "second": "#48a9c5",
+    "third": "#ff8f6b",
+    "soft": "#c5dff0"
+   }
+  },
+  "blush": {
+   "label": "Blush",
+   "colors": {
+    "paper": "#f9e4df",
+    "ink": "#3f1720",
+    "accent": "#b8324f",
+    "second": "#6f7f5a",
+    "third": "#e6a15c",
+    "soft": "#f0c7bf"
+   }
+  },
+  "paperback": {
+   "label": "Paperback",
+   "colors": {
+    "paper": "#efe3c8",
+    "ink": "#2b2118",
+    "accent": "#b5431e",
+    "second": "#2f6f73",
+    "third": "#d99a2b",
+    "soft": "#dccba4"
+   }
+  },
+  "tomato": {
+   "label": "Tomato",
+   "colors": {
+    "paper": "#c92a17",
+    "ink": "#fff4e2",
+    "accent": "#ffd23f",
+    "second": "#5a0d08",
+    "third": "#ff9d7a",
+    "soft": "#a91f0f"
+   }
+  },
+  "cobalt": {
+   "label": "Cobalt",
+   "colors": {
+    "paper": "#1440b8",
+    "ink": "#f6f1e4",
+    "accent": "#ffb71b",
+    "second": "#ff6f5e",
+    "third": "#8fd3ff",
+    "soft": "#2b57d1"
+   }
+  },
+  "emerald": {
+   "label": "Emerald",
+   "colors": {
+    "paper": "#0c4a3b",
+    "ink": "#f6efd9",
+    "accent": "#ffb648",
+    "second": "#ef7b5a",
+    "third": "#7fd0a5",
+    "soft": "#1a6250"
+   }
+  },
+  "noir": {
+   "label": "Noir",
+   "colors": {
+    "paper": "#0d0d0d",
+    "ink": "#f4f1ea",
+    "accent": "#ff4b33",
+    "second": "#8c8c86",
+    "third": "#e5c04b",
+    "soft": "#262624"
+   }
+  },
+  "velvet": {
+   "label": "Velvet",
+   "colors": {
+    "paper": "#3a0f2e",
+    "ink": "#ffe9dc",
+    "accent": "#ff7b8f",
+    "second": "#c79bff",
+    "third": "#ffc36b",
+    "soft": "#56204a"
+   }
+  },
+  "arcade": {
+   "label": "Arcade",
+   "colors": {
+    "paper": "#140a33",
+    "ink": "#f4f0ff",
+    "accent": "#ff4fa3",
+    "second": "#35e0ff",
+    "third": "#ffe14a",
+    "soft": "#2b1a5c"
+   }
+  },
+  "sunflower": {
+   "label": "Sunflower",
+   "colors": {
+    "paper": "#ffc629",
+    "ink": "#1f1a12",
+    "accent": "#c22a10",
+    "second": "#1b5e7d",
+    "third": "#ffffff",
+    "soft": "#ffdf7d"
+   }
+  },
+  "espresso": {
+   "label": "Espresso",
+   "colors": {
+    "paper": "#2a1a12",
+    "ink": "#f7e9d3",
+    "accent": "#e59a4a",
+    "second": "#b8623a",
+    "third": "#a9b38a",
+    "soft": "#432c20"
+   }
   }
  },
  "components": {
@@ -184,13 +385,25 @@
       "dots",
       "lines",
       "grid",
-      "rays"
+      "rays",
+      "diagonal",
+      "crosshatch",
+      "checks",
+      "waves",
+      "confetti",
+      "triangles"
      ]
     },
     "textureColor": {
      "type": "color",
      "label": "Texture color",
      "default": "ink"
+    },
+    "brand": {
+     "type": "hex",
+     "label": "Own accent color",
+     "default": "",
+     "root": true
     }
    }
   },
@@ -246,7 +459,8 @@
      "default": "as-typed",
      "values": [
       "as-typed",
-      "upper"
+      "upper",
+      "lower"
      ]
     },
     "style": {
@@ -255,7 +469,9 @@
      "default": "solid",
      "values": [
       "solid",
-      "outline"
+      "outline",
+      "shadow",
+      "echo"
      ]
     },
     "x": {
@@ -418,7 +634,15 @@
       "circle",
       "pill",
       "tag",
-      "ticket"
+      "ticket",
+      "rectangle",
+      "rounded",
+      "hexagon",
+      "seal",
+      "heart",
+      "bubble",
+      "ribbon",
+      "starburst"
      ]
     },
     "fill": {
@@ -498,7 +722,15 @@
       "circle",
       "arch",
       "blob",
-      "diamond"
+      "diamond",
+      "half",
+      "hexagon",
+      "heart",
+      "flower",
+      "star",
+      "drop",
+      "ticket",
+      "seal"
      ]
     },
     "treatment": {
@@ -508,7 +740,10 @@
      "values": [
       "none",
       "mono",
-      "duotone"
+      "duotone",
+      "tinted",
+      "faded",
+      "contrast"
      ]
     },
     "fit": {
@@ -589,7 +824,31 @@
       "dots",
       "stripes",
       "checks",
-      "arrow"
+      "arrow",
+      "ellipse",
+      "pill",
+      "diamond",
+      "hexagon",
+      "octagon",
+      "parallelogram",
+      "drop",
+      "heart",
+      "crescent",
+      "cloud",
+      "leaf",
+      "bolt",
+      "sparkle",
+      "eye",
+      "bubble",
+      "mountains",
+      "steps",
+      "frame",
+      "rings",
+      "spiral",
+      "diagonal",
+      "triangles",
+      "waves",
+      "confetti"
      ]
     },
     "fill": {
@@ -790,6 +1049,19 @@
   "DM Serif Display",
   "Space Grotesk",
   "Onest",
-  "Caveat Brush"
+  "Caveat Brush",
+  "Bebas Neue",
+  "Oswald",
+  "Big Shoulders Display",
+  "Syne",
+  "Alfa Slab One",
+  "Bungee",
+  "Righteous",
+  "Abril Fatface",
+  "Fraunces",
+  "Cormorant Garamond",
+  "Shrikhand",
+  "Monoton",
+  "Press Start 2P"
  ]
 }

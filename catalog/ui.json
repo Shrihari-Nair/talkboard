@@ -25,21 +25,36 @@
    "full": 999
   },
   "imageHeight": {
+   "xs": 56,
    "sm": 96,
    "md": 160,
    "lg": 220,
-   "xl": 300
+   "xl": 300,
+   "full": 420
   },
   "controlHeight": {
    "sm": 36,
    "md": 46,
-   "lg": 54, "xl": 64
+   "lg": 54,
+   "xl": 64
   },
   "iconSize": {
    "sm": 18,
    "md": 24,
    "lg": 32,
    "xl": 48
+  },
+  "avatarSize": {
+   "sm": 32,
+   "md": 44,
+   "lg": 64,
+   "xl": 96
+  },
+  "chartHeight": {
+   "sm": 80,
+   "md": 140,
+   "lg": 200,
+   "xl": 260
   }
  },
  "typeScale": {
@@ -92,6 +107,237 @@
     "border": "#d5d9e5",
     "danger": "#b91c1c",
     "success": "#0b6b43"
+   },
+   "mood": "neutral, clean",
+   "font": "onest",
+   "corners": "soft"
+  },
+  "ocean": {
+   "label": "Ocean",
+   "mood": "trust, travel, finance",
+   "font": "manrope",
+   "corners": "soft",
+   "colors": {
+    "background": "#f1f7fc",
+    "surface": "#ffffff",
+    "subtle": "#dfecf6",
+    "primary": "#0369a1",
+    "onPrimary": "#ffffff",
+    "accent": "#b83e0b",
+    "text": "#0b1f2f",
+    "muted": "#4f6578",
+    "border": "#c9dbe8",
+    "danger": "#b91c1c",
+    "success": "#0b6b43"
+   }
+  },
+  "forest": {
+   "label": "Forest",
+   "mood": "nature, garden, sustainable",
+   "font": "nunito",
+   "corners": "round",
+   "colors": {
+    "background": "#f3f7f0",
+    "surface": "#ffffff",
+    "subtle": "#e1ebda",
+    "primary": "#2f6b3a",
+    "onPrimary": "#ffffff",
+    "accent": "#a34a0a",
+    "text": "#16231a",
+    "muted": "#556453",
+    "border": "#cddbc6",
+    "danger": "#b3261e",
+    "success": "#1f6b34"
+   }
+  },
+  "mint": {
+   "label": "Mint",
+   "mood": "health, fresh, calm",
+   "font": "jakarta",
+   "corners": "round",
+   "colors": {
+    "background": "#eefaf6",
+    "surface": "#ffffff",
+    "subtle": "#d6f0e7",
+    "primary": "#0f766e",
+    "onPrimary": "#ffffff",
+    "accent": "#b4236a",
+    "text": "#0d2622",
+    "muted": "#4d6b65",
+    "border": "#c2e2d8",
+    "danger": "#b91c1c",
+    "success": "#0b6b43"
+   }
+  },
+  "citrus": {
+   "label": "Citrus",
+   "mood": "food, fresh, playful",
+   "font": "outfit",
+   "corners": "pill",
+   "colors": {
+    "background": "#fcfdf0",
+    "surface": "#ffffff",
+    "subtle": "#eff4cb",
+    "primary": "#4a770e",
+    "onPrimary": "#ffffff",
+    "accent": "#c2410c",
+    "text": "#1f260d",
+    "muted": "#5f6844",
+    "border": "#dbe3b0",
+    "danger": "#b91c1c",
+    "success": "#2f6b1a"
+   }
+  },
+  "sunset": {
+   "label": "Sunset",
+   "mood": "social, energetic, warm",
+   "font": "outfit",
+   "corners": "round",
+   "colors": {
+    "background": "#fff6f0",
+    "surface": "#ffffff",
+    "subtle": "#ffe6d6",
+    "primary": "#b83e0b",
+    "onPrimary": "#ffffff",
+    "accent": "#9d174d",
+    "text": "#2c170c",
+    "muted": "#77594a",
+    "border": "#f3d3bf",
+    "danger": "#b01818",
+    "success": "#23693f"
+   }
+  },
+  "rose": {
+   "label": "Rose",
+   "mood": "beauty, dating, soft",
+   "font": "dm-sans",
+   "corners": "pill",
+   "colors": {
+    "background": "#fdf4f7",
+    "surface": "#ffffff",
+    "subtle": "#fae2ea",
+    "primary": "#be185d",
+    "onPrimary": "#ffffff",
+    "accent": "#6d28d9",
+    "text": "#2b1019",
+    "muted": "#77535f",
+    "border": "#f2ccd8",
+    "danger": "#b3261e",
+    "success": "#1f6b46"
+   }
+  },
+  "lavender": {
+   "label": "Lavender",
+   "mood": "wellness, creative, dreamy",
+   "font": "nunito",
+   "corners": "pill",
+   "colors": {
+    "background": "#f7f5ff",
+    "surface": "#ffffff",
+    "subtle": "#eae5ff",
+    "primary": "#6d28d9",
+    "onPrimary": "#ffffff",
+    "accent": "#be185d",
+    "text": "#1b1433",
+    "muted": "#5f587a",
+    "border": "#d9d1f7",
+    "danger": "#b91c1c",
+    "success": "#1c6b49"
+   }
+  },
+  "sand": {
+   "label": "Sand",
+   "mood": "crafts, coffee, home",
+   "font": "warm",
+   "corners": "soft",
+   "colors": {
+    "background": "#f8f3ea",
+    "surface": "#fffdf8",
+    "subtle": "#ede3d1",
+    "primary": "#7a4522",
+    "onPrimary": "#ffffff",
+    "accent": "#2f5d50",
+    "text": "#2a1d12",
+    "muted": "#6d5b49",
+    "border": "#dccfb8",
+    "danger": "#a3211b",
+    "success": "#35602c"
+   }
+  },
+  "editorial": {
+   "label": "Editorial",
+   "mood": "magazine, culture, luxury",
+   "font": "editorial",
+   "corners": "sharp",
+   "colors": {
+    "background": "#fbfaf6",
+    "surface": "#ffffff",
+    "subtle": "#efece3",
+    "primary": "#8f1d1d",
+    "onPrimary": "#ffffff",
+    "accent": "#1f4a63",
+    "text": "#191714",
+    "muted": "#635e55",
+    "border": "#d8d3c6",
+    "danger": "#a11616",
+    "success": "#2f5f38"
+   }
+  },
+  "mono": {
+   "label": "Mono",
+   "mood": "minimal, tools, portfolio",
+   "font": "inter",
+   "corners": "sharp",
+   "colors": {
+    "background": "#ffffff",
+    "surface": "#fafafa",
+    "subtle": "#efefef",
+    "primary": "#111111",
+    "onPrimary": "#ffffff",
+    "accent": "#b91c1c",
+    "text": "#0a0a0a",
+    "muted": "#5c5c5c",
+    "border": "#d6d6d6",
+    "danger": "#b91c1c",
+    "success": "#176638"
+   }
+  },
+  "pop": {
+   "label": "Pop",
+   "mood": "bold, young, loud",
+   "font": "grotesk",
+   "corners": "sharp",
+   "colors": {
+    "background": "#fff6dc",
+    "surface": "#ffffff",
+    "subtle": "#ffe58a",
+    "primary": "#2525d8",
+    "onPrimary": "#ffffff",
+    "accent": "#c01f6b",
+    "text": "#111111",
+    "muted": "#5b5442",
+    "border": "#111111",
+    "danger": "#b81414",
+    "success": "#12663a"
+   }
+  },
+  "blossom": {
+   "label": "Blossom",
+   "mood": "elegant, wedding, fashion",
+   "font": "elegant",
+   "corners": "soft",
+   "colors": {
+    "background": "#faf5f2",
+    "surface": "#ffffff",
+    "subtle": "#f1e4df",
+    "primary": "#8a3f4c",
+    "onPrimary": "#ffffff",
+    "accent": "#4b5f3a",
+    "text": "#2a1a1c",
+    "muted": "#705a5b",
+    "border": "#e4d1cb",
+    "danger": "#a3211b",
+    "success": "#3c622f"
    }
   },
   "dark": {
@@ -108,6 +354,161 @@
     "border": "#343a4d",
     "danger": "#ff9a94",
     "success": "#7fe0b0"
+   },
+   "mood": "neutral, dark",
+   "font": "onest",
+   "corners": "soft"
+  },
+  "midnight": {
+   "label": "Midnight",
+   "mood": "finance, focus, night",
+   "font": "inter",
+   "corners": "soft",
+   "colors": {
+    "background": "#0a1020",
+    "surface": "#141c31",
+    "subtle": "#202b45",
+    "primary": "#7cc4ff",
+    "onPrimary": "#05233d",
+    "accent": "#ffb199",
+    "text": "#eef3fc",
+    "muted": "#9fb0cc",
+    "border": "#2e3b5a",
+    "danger": "#ff9a94",
+    "success": "#7fe0b0"
+   }
+  },
+  "evergreen": {
+   "label": "Evergreen",
+   "mood": "outdoor, calm, night",
+   "font": "manrope",
+   "corners": "round",
+   "colors": {
+    "background": "#0c1411",
+    "surface": "#15201b",
+    "subtle": "#22312a",
+    "primary": "#6ee7a8",
+    "onPrimary": "#06281a",
+    "accent": "#ffc48a",
+    "text": "#ecf5ef",
+    "muted": "#9db4a7",
+    "border": "#2f4238",
+    "danger": "#ff9f95",
+    "success": "#86e8b1"
+   }
+  },
+  "plum": {
+   "label": "Plum",
+   "mood": "music, nightlife, creative",
+   "font": "sora",
+   "corners": "round",
+   "colors": {
+    "background": "#160e1e",
+    "surface": "#22172f",
+    "subtle": "#332345",
+    "primary": "#d8a4ff",
+    "onPrimary": "#2b0d42",
+    "accent": "#ffb27d",
+    "text": "#f6effc",
+    "muted": "#b6a3c7",
+    "border": "#443059",
+    "danger": "#ff9aa2",
+    "success": "#8be3b6"
+   }
+  },
+  "ember": {
+   "label": "Ember",
+   "mood": "cooking, sport, warm",
+   "font": "outfit",
+   "corners": "round",
+   "colors": {
+    "background": "#160f0c",
+    "surface": "#231815",
+    "subtle": "#36261f",
+    "primary": "#ffa36b",
+    "onPrimary": "#361605",
+    "accent": "#ffd479",
+    "text": "#fbf1ea",
+    "muted": "#c0a698",
+    "border": "#49342b",
+    "danger": "#ff9d92",
+    "success": "#9adf9f"
+   }
+  },
+  "carbon": {
+   "label": "Carbon",
+   "mood": "developer, minimal, dark",
+   "font": "mono",
+   "corners": "sharp",
+   "colors": {
+    "background": "#0a0a0a",
+    "surface": "#161616",
+    "subtle": "#262626",
+    "primary": "#f5f5f5",
+    "onPrimary": "#0a0a0a",
+    "accent": "#ff9b7a",
+    "text": "#f5f5f5",
+    "muted": "#a6a6a6",
+    "border": "#383838",
+    "danger": "#ff9a94",
+    "success": "#7fe0a5"
+   }
+  },
+  "gilded": {
+   "label": "Gilded",
+   "mood": "luxury, watches, wine",
+   "font": "elegant",
+   "corners": "sharp",
+   "colors": {
+    "background": "#110f0a",
+    "surface": "#1c1912",
+    "subtle": "#2d2819",
+    "primary": "#e8c46a",
+    "onPrimary": "#2a1f04",
+    "accent": "#e9a18c",
+    "text": "#f7f1e1",
+    "muted": "#b8ab8b",
+    "border": "#40381f",
+    "danger": "#ff9f92",
+    "success": "#a5d99a"
+   }
+  },
+  "neon": {
+   "label": "Neon",
+   "mood": "games, crypto, future",
+   "font": "grotesk",
+   "corners": "soft",
+   "colors": {
+    "background": "#07070f",
+    "surface": "#11111f",
+    "subtle": "#1e1e34",
+    "primary": "#39f5b4",
+    "onPrimary": "#02281b",
+    "accent": "#ff7ad9",
+    "text": "#f0f0ff",
+    "muted": "#a3a3c7",
+    "border": "#30304f",
+    "danger": "#ff8f9c",
+    "success": "#6ef0a0"
+   }
+  },
+  "cinema": {
+   "label": "Cinema",
+   "mood": "film, streaming, drama",
+   "font": "dm-sans",
+   "corners": "soft",
+   "colors": {
+    "background": "#0f0b0c",
+    "surface": "#1b1516",
+    "subtle": "#2b2122",
+    "primary": "#ff8a80",
+    "onPrimary": "#3a0805",
+    "accent": "#ffd08a",
+    "text": "#f8efef",
+    "muted": "#b8a5a6",
+    "border": "#42302f",
+    "danger": "#ffa39b",
+    "success": "#95deb0"
    }
   }
  },
@@ -157,6 +558,28 @@
      "label": "Background",
      "default": "none",
      "none": true
+    },
+    "brand": {
+     "type": "hex",
+     "label": "Brand color",
+     "default": "",
+     "root": true
+    },
+    "font": {
+     "type": "token",
+     "label": "Font",
+     "group": "typefaces",
+     "default": "theme",
+     "theme": true,
+     "root": true
+    },
+    "corners": {
+     "type": "token",
+     "label": "Corners",
+     "group": "corners",
+     "default": "theme",
+     "theme": true,
+     "root": true
     }
    }
   },
@@ -211,6 +634,41 @@
      "default": "none",
      "none": true
     }
+   },
+   "across": true
+  },
+  "Grid": {
+   "description": "Places its children in 2 to 4 equal columns, for tiles, products and photos.",
+   "container": true,
+   "across": true,
+   "group": "Layout",
+   "icon": "layout-grid",
+   "props": {
+    "columns": {
+     "type": "int",
+     "label": "Columns",
+     "default": 2,
+     "min": 2,
+     "max": 4
+    },
+    "gap": {
+     "type": "token",
+     "label": "Gap",
+     "group": "spacing",
+     "default": "sm"
+    },
+    "padding": {
+     "type": "token",
+     "label": "Padding",
+     "group": "spacing",
+     "default": "none"
+    },
+    "background": {
+     "type": "color",
+     "label": "Background",
+     "default": "none",
+     "none": true
+    }
    }
   },
   "Card": {
@@ -254,6 +712,24 @@
     }
    }
   },
+  "Divider": {
+   "description": "A thin line between groups.",
+   "group": "Layout",
+   "icon": "minus",
+   "props": {
+    "spacing": {
+     "type": "token",
+     "label": "Space around",
+     "group": "spacing",
+     "default": "none"
+    },
+    "color": {
+     "type": "color",
+     "label": "Color",
+     "default": "border"
+    }
+   }
+  },
   "AppBar": {
    "description": "The bar at the top of a screen: a title and up to two icon buttons.",
    "group": "Navigation",
@@ -283,6 +759,94 @@
      "label": "Background",
      "default": "none",
      "none": true
+    }
+   }
+  },
+  "TabBar": {
+   "description": "The navigation at the bottom of an app: 2 to 5 labels with icons. It goes last in the root.",
+   "group": "Navigation",
+   "icon": "panel-bottom",
+   "lint": {
+    "label": "labels"
+   },
+   "props": {
+    "labels": {
+     "type": "string",
+     "label": "Labels, with commas",
+     "default": "Home, Search, Saved, Profile",
+     "max": 100
+    },
+    "active": {
+     "type": "int",
+     "label": "Active",
+     "default": 1,
+     "min": 1,
+     "max": 5
+    },
+    "icon1": {
+     "type": "icon",
+     "label": "Icon 1",
+     "default": "house"
+    },
+    "icon2": {
+     "type": "icon",
+     "label": "Icon 2",
+     "default": "search"
+    },
+    "icon3": {
+     "type": "icon",
+     "label": "Icon 3",
+     "default": "heart"
+    },
+    "icon4": {
+     "type": "icon",
+     "label": "Icon 4",
+     "default": "user"
+    },
+    "icon5": {
+     "type": "icon",
+     "label": "Icon 5",
+     "default": "menu"
+    },
+    "background": { "type": "enum", "label": "Background", "default": "surface", "values": ["surface", "background", "subtle"] }
+   }
+  },
+  "Tabs": {
+   "description": "2 to 5 views to switch between, side by side.",
+   "group": "Navigation",
+   "icon": "toggle-right",
+   "lint": {
+    "interactive": "size",
+    "label": "labels"
+   },
+   "props": {
+    "labels": {
+     "type": "string",
+     "label": "Labels, with commas",
+     "default": "Day, Week, Month",
+     "max": 120
+    },
+    "active": {
+     "type": "int",
+     "label": "Active",
+     "default": 1,
+     "min": 1,
+     "max": 5
+    },
+    "variant": {
+     "type": "enum",
+     "label": "Style",
+     "default": "segments",
+     "values": [
+      "segments",
+      "underline"
+     ]
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
     }
    }
   },
@@ -395,6 +959,177 @@
     }
    }
   },
+  "ListItem": {
+   "description": "A row in a list: title, optional subtitle and icons.",
+   "group": "Content",
+   "icon": "list",
+   "lint": {
+    "interactive": "size",
+    "label": "title"
+   },
+   "props": {
+    "title": {
+     "type": "string",
+     "label": "Title",
+     "default": "List item",
+     "max": 80
+    },
+    "subtitle": {
+     "type": "string",
+     "label": "Subtitle",
+     "default": "",
+     "max": 120
+    },
+    "icon": {
+     "type": "icon",
+     "label": "Icon",
+     "default": "none"
+    },
+    "trailing": {
+     "type": "icon",
+     "label": "Right icon",
+     "default": "chevron-right"
+    },
+    "size": {
+     "type": "token",
+     "label": "Height",
+     "group": "controlHeight",
+     "default": "lg"
+    }
+   }
+  },
+  "Avatar": {
+   "description": "A person: a round picture, or the initials of the name.",
+   "group": "Content",
+   "icon": "circle-user",
+   "lint": {
+    "label": "name"
+   },
+   "props": {
+    "name": {
+     "type": "string",
+     "label": "Name",
+     "default": "Ada Moss",
+     "max": 60
+    },
+    "src": {
+     "type": "url",
+     "label": "Picture (https)",
+     "default": ""
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "avatarSize",
+     "default": "md"
+    }
+   }
+  },
+  "Badge": {
+   "description": "A small label for a state or a number, such as New or Paid.",
+   "group": "Content",
+   "icon": "badge",
+   "lint": {
+    "label": "text"
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "New",
+     "max": 30
+    },
+    "tone": {
+     "type": "enum",
+     "label": "Tone",
+     "default": "primary",
+     "values": [
+      "primary",
+      "neutral",
+      "accent",
+      "success",
+      "danger"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "label": "Icon",
+     "default": "none"
+    }
+   }
+  },
+  "Banner": {
+   "description": "A message that stands out: news, a warning, a success.",
+   "group": "Content",
+   "icon": "megaphone",
+   "lint": {
+    "label": "title"
+   },
+   "props": {
+    "title": {
+     "type": "string",
+     "label": "Title",
+     "default": "Good to know",
+     "max": 80
+    },
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "",
+     "max": 240,
+     "multiline": true
+    },
+    "tone": {
+     "type": "enum",
+     "label": "Tone",
+     "default": "primary",
+     "values": [
+      "primary",
+      "neutral",
+      "accent",
+      "success",
+      "danger"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "label": "Icon",
+     "default": "info"
+    }
+   }
+  },
+  "Message": {
+   "description": "A bubble in a chat.",
+   "group": "Content",
+   "icon": "message-circle",
+   "lint": {
+    "label": "text"
+   },
+   "props": {
+    "text": {
+     "type": "string",
+     "label": "Text",
+     "default": "See you at eight!",
+     "max": 400,
+     "multiline": true
+    },
+    "side": {
+     "type": "enum",
+     "label": "From",
+     "default": "them",
+     "values": [
+      "them",
+      "me"
+     ]
+    },
+    "time": {
+     "type": "string",
+     "label": "Time",
+     "default": "",
+     "max": 20
+    }
+   }
+  },
   "Button": {
    "description": "Starts an action. With an icon and an empty label it is an icon button and needs accessibleLabel.",
    "group": "Input",
@@ -425,7 +1160,9 @@
       "secondary",
       "outline",
       "ghost",
-      "danger"
+      "danger",
+      "accent",
+      "success"
      ]
     },
     "size": {
@@ -499,6 +1236,64 @@
     }
    }
   },
+  "TextArea": {
+   "description": "A box for longer text.",
+   "group": "Input",
+   "icon": "align-left",
+   "lint": {
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Message",
+     "max": 60
+    },
+    "placeholder": {
+     "type": "string",
+     "label": "Placeholder",
+     "default": "",
+     "max": 160
+    },
+    "rows": {
+     "type": "int",
+     "label": "Lines",
+     "default": 4,
+     "min": 2,
+     "max": 10
+    }
+   }
+  },
+  "Select": {
+   "description": "A closed list that shows the current choice.",
+   "group": "Input",
+   "icon": "chevron-down",
+   "lint": {
+    "interactive": "size",
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Country",
+     "max": 60
+    },
+    "value": {
+     "type": "string",
+     "label": "Choice",
+     "default": "Portugal",
+     "max": 80
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
+    }
+   }
+  },
   "Checkbox": {
    "description": "A choice that is on or off.",
    "group": "Input",
@@ -527,62 +1322,354 @@
     }
    }
   },
-  "ListItem": {
-   "description": "A row in a list: title, optional subtitle and icons.",
-   "group": "Content",
-   "icon": "list",
+  "Switch": {
+   "description": "A setting that is on or off.",
+   "group": "Input",
+   "icon": "toggle-right",
    "lint": {
     "interactive": "size",
-    "label": "title"
+    "label": "label"
    },
    "props": {
-    "title": {
+    "label": {
      "type": "string",
-     "label": "Title",
-     "default": "List item",
+     "label": "Label",
+     "default": "Notifications",
      "max": 80
     },
-    "subtitle": {
+    "note": {
      "type": "string",
-     "label": "Subtitle",
+     "label": "Note",
      "default": "",
      "max": 120
+    },
+    "on": {
+     "type": "bool",
+     "label": "On",
+     "default": true
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
+    }
+   }
+  },
+  "Chip": {
+   "description": "A small choice to filter by. Put several in a Row with wrap.",
+   "group": "Input",
+   "icon": "tag",
+   "lint": {
+    "interactive": "size",
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Vegan",
+     "max": 40
+    },
+    "selected": {
+     "type": "bool",
+     "label": "Selected",
+     "default": false
     },
     "icon": {
      "type": "icon",
      "label": "Icon",
      "default": "none"
     },
-    "trailing": {
-     "type": "icon",
-     "label": "Right icon",
-     "default": "chevron-right"
-    },
     "size": {
      "type": "token",
-     "label": "Height",
+     "label": "Size",
      "group": "controlHeight",
-     "default": "lg"
+     "default": "md"
     }
    }
   },
-  "Divider": {
-   "description": "A thin line between groups.",
-   "group": "Layout",
-   "icon": "minus",
+  "Slider": {
+   "description": "Picks an amount by dragging.",
+   "group": "Input",
+   "icon": "sliders-horizontal",
+   "lint": {
+    "interactive": "size",
+    "label": "label"
+   },
    "props": {
-    "spacing": {
-     "type": "token",
-     "label": "Space around",
-     "group": "spacing",
-     "default": "none"
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Volume",
+     "max": 60
     },
-    "color": {
-     "type": "color",
-     "label": "Color",
-     "default": "border"
+    "value": {
+     "type": "int",
+     "label": "Percent",
+     "default": 50,
+     "min": 0,
+     "max": 100
+    },
+    "note": {
+     "type": "string",
+     "label": "Shown value",
+     "default": "",
+     "max": 24
+    },
+    "size": {
+     "type": "token",
+     "label": "Size",
+     "group": "controlHeight",
+     "default": "md"
     }
    }
+  },
+  "Stat": {
+   "description": "One number that matters, with its label and how it changed.",
+   "group": "Data",
+   "icon": "trending-up",
+   "lint": {
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Revenue",
+     "max": 60
+    },
+    "value": {
+     "type": "string",
+     "label": "Value",
+     "default": "€12,480",
+     "max": 24
+    },
+    "change": {
+     "type": "string",
+     "label": "Change",
+     "default": "",
+     "max": 24
+    },
+    "trend": {
+     "type": "enum",
+     "label": "Trend",
+     "default": "up",
+     "values": [
+      "up",
+      "down",
+      "flat"
+     ]
+    }
+   }
+  },
+  "Chart": {
+   "description": "A small chart of up to 24 numbers.",
+   "group": "Data",
+   "icon": "chart-bar",
+   "lint": {
+    "label": "title"
+   },
+   "props": {
+    "title": {
+     "type": "string",
+     "label": "Title",
+     "default": "Last 7 days",
+     "max": 80
+    },
+    "kind": {
+     "type": "enum",
+     "label": "Kind",
+     "default": "bars",
+     "values": [
+      "bars",
+      "line",
+      "area",
+      "donut"
+     ]
+    },
+    "values": {
+     "type": "string",
+     "label": "Numbers, with commas",
+     "default": "4, 7, 5, 9, 6, 11, 8",
+     "max": 200
+    },
+    "labels": {
+     "type": "string",
+     "label": "Labels, with commas",
+     "default": "",
+     "max": 200
+    },
+    "height": {
+     "type": "token",
+     "label": "Height",
+     "group": "chartHeight",
+     "default": "md"
+    }
+   }
+  },
+  "Progress": {
+   "description": "How far something is, as a bar or a ring.",
+   "group": "Data",
+   "icon": "loader",
+   "lint": {
+    "label": "label"
+   },
+   "props": {
+    "label": {
+     "type": "string",
+     "label": "Label",
+     "default": "Progress",
+     "max": 60
+    },
+    "value": {
+     "type": "int",
+     "label": "Percent",
+     "default": 60,
+     "min": 0,
+     "max": 100
+    },
+    "kind": {
+     "type": "enum",
+     "label": "Kind",
+     "default": "bar",
+     "values": [
+      "bar",
+      "ring"
+     ]
+    }
+   }
+  },
+  "Rating": {
+   "description": "Stars from 0 to 5, with an optional note such as the number of reviews.",
+   "group": "Data",
+   "icon": "star",
+   "props": {
+    "value": {
+     "type": "int",
+     "label": "Stars",
+     "default": 4,
+     "min": 0,
+     "max": 5
+    },
+    "note": {
+     "type": "string",
+     "label": "Note",
+     "default": "",
+     "max": 40
+    }
+   }
+  }
+ },
+ "typefaces": {
+  "onest": {
+   "label": "Onest",
+   "heading": "Onest",
+   "body": "Onest"
+  },
+  "inter": {
+   "label": "Inter",
+   "heading": "Inter",
+   "body": "Inter"
+  },
+  "dm-sans": {
+   "label": "DM Sans",
+   "heading": "DM Sans",
+   "body": "DM Sans"
+  },
+  "nunito": {
+   "label": "Nunito · friendly",
+   "heading": "Nunito",
+   "body": "Nunito"
+  },
+  "manrope": {
+   "label": "Manrope",
+   "heading": "Manrope",
+   "body": "Manrope"
+  },
+  "jakarta": {
+   "label": "Plus Jakarta Sans",
+   "heading": "Plus Jakarta Sans",
+   "body": "Plus Jakarta Sans"
+  },
+  "outfit": {
+   "label": "Outfit · geometric",
+   "heading": "Outfit",
+   "body": "Outfit"
+  },
+  "sora": {
+   "label": "Sora · wide",
+   "heading": "Sora",
+   "body": "Sora"
+  },
+  "grotesk": {
+   "label": "Space Grotesk · technical",
+   "heading": "Space Grotesk",
+   "body": "Space Grotesk"
+  },
+  "mono": {
+   "label": "JetBrains Mono · code",
+   "heading": "JetBrains Mono",
+   "body": "JetBrains Mono"
+  },
+  "lora": {
+   "label": "Lora · bookish",
+   "heading": "Lora",
+   "body": "Lora"
+  },
+  "editorial": {
+   "label": "Playfair + Lora · magazine",
+   "heading": "Playfair Display",
+   "body": "Lora"
+  },
+  "warm": {
+   "label": "Fraunces + DM Sans · warm",
+   "heading": "Fraunces",
+   "body": "DM Sans"
+  },
+  "elegant": {
+   "label": "DM Serif + DM Sans · elegant",
+   "heading": "DM Serif Display",
+   "body": "DM Sans"
+  },
+  "bold": {
+   "label": "Unbounded + Onest · loud",
+   "heading": "Unbounded",
+   "body": "Onest"
+  }
+ },
+ "corners": {
+  "sharp": {
+   "label": "Sharp",
+   "sm": 2,
+   "md": 3,
+   "lg": 4,
+   "field": 2,
+   "button": 3
+  },
+  "soft": {
+   "label": "Soft",
+   "sm": 8,
+   "md": 14,
+   "lg": 22,
+   "field": 8,
+   "button": 14
+  },
+  "round": {
+   "label": "Round",
+   "sm": 12,
+   "md": 20,
+   "lg": 30,
+   "field": 14,
+   "button": 18
+  },
+  "pill": {
+   "label": "Pill",
+   "sm": 14,
+   "md": 24,
+   "lg": 34,
+   "field": 999,
+   "button": 999
   }
  }
 }
