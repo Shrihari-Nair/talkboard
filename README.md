@@ -27,15 +27,15 @@ A whiteboard you talk to. Gemini Live draws, changes things and walks you throug
 
 ## Screens and posters
 
-Click **Talk** and say what you need, or type it. You can also start from a template or an empty sheet. The design builds up step by step while the assistant works, and you can keep editing meanwhile: if you both change the same thing, your version stays.
+Click **Talk** and say what you need, or type it. You can also start from a template or an empty sheet: there are 10 screen templates, such as a dashboard, a chat and a checkout, and 11 poster templates, such as a concert, a bake sale and a job ad. The design builds up step by step while the assistant works, and you can keep editing meanwhile: if you both change the same thing, your version stays.
 
 - **Talk and type in the same call.** Select a part and say "Make this bigger", or type it. What you say and what Gemini answers also appear in the chat. You can mute the microphone, turn off Gemini's voice, or interrupt it.
-- **Many looks.** Screens have 22 themes, each with its own colors, fonts and corners, and 28 components, from tab bars and charts to chat bubbles. Posters have 24 themes, 21 fonts and 10 formats, from print to story and banner.
-- **Your brand color.** Pick it in the panel or just say it. Text and buttons stay readable on it.
+- **Many looks.** Screens have 22 themes, each with its own colors, fonts and corners, and 28 components, from tab bars and charts to chat bubbles. Posters have 24 themes, 21 fonts and 10 formats, from print to story and banner. Both can use more than 300 icons.
+- **Your brand color.** Pick it in the panel or just say it. Text and buttons stay readable on it. On a screen you can also change the theme's font and corners.
 - **Edit everything by hand.** Drag parts around, change any setting in the panel, or use the keyboard. On a poster you can also draw freehand.
 - **One undo per request.** Undo takes back everything the assistant did for one request, spoken or typed.
 - **Built-in checks.** Talkboard points out text that is hard to read, small buttons, missing labels, overlapping text and more. Many problems have a one-click fix.
-- **Not limited to ready-made shapes.** The assistant draws poster artwork as free-form paths, so it can make a lighthouse or a swimmer, not only circles.
+- **Not limited to ready-made shapes.** The assistant draws poster artwork as free-form paths, so it can make a lighthouse or a swimmer. There are also more than 40 ready-made shapes and patterns.
 - **Clean exports.** Screens become TypeScript React components that need nothing but React. Posters become PNG, also in print size, or SVG with the fonts inside.
 
 Without an API key, everything here works except talking and the chat.
@@ -80,6 +80,20 @@ You can also select a box and say "Make this red".
 | Diamond | `D` or `3` | Laser pointer | `K` |
 | Ellipse | `O` or `4` | Eraser | `E` or `0` |
 | Arrow | `A` or `5` | | |
+
+## Keys on screens and posters
+
+On a Mac, use `Cmd` instead of `Ctrl`.
+
+| Keys | What they do |
+| --- | --- |
+| `Ctrl+Z` | Undo |
+| `Ctrl+Shift+Z` or `Ctrl+Y` | Redo |
+| `Ctrl+D` | Duplicate the selected part |
+| `Delete` or `Backspace` | Remove the selected part |
+| `Esc` | Select the part around it |
+| Arrow keys on a poster | Move the selected part; with `Shift`, resize it |
+| `Up` and `Down` on a screen | Select the previous or next part; with `Alt`, move the selected part up or down |
 
 ## Settings
 
@@ -251,7 +265,7 @@ npm test
 npm run e2e       # a real browser and no API key; needs Google Chrome
 ```
 
-After `npm ci`, `uv run pytest` also compiles 20 exported designs with TypeScript and checks messages against the A2UI schemas. Without it, those two checks are skipped.
+After `npm ci`, `uv run pytest` also compiles 27 exported designs with TypeScript and checks messages against the A2UI schemas. Without it, those two checks are skipped.
 
 To change how Gemini behaves on the canvas:
 
